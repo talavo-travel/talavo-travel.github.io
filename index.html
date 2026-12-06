@@ -548,7 +548,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
       </div>
     </div>
   </div>
-  <div class="hdr-bot">
+<div class="hdr-bot">
     <div class="cp">
       <a id="b1" href="meine-hotelsuche.html" class="seg locked">
         <span class="lock-ico">🔒 </span>
@@ -655,7 +655,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
         <span class="gnum">5</span>
         <img src="infinityPool.jpg" alt="Empfehlung 5">
       </a>
-      <a href="#f2" class="gitem sm">
+  <a href="#f2" class="gitem sm">
         <span class="gnum">2</span>
         <img src="Strand.jpg" alt="Empfehlung 2">
       </a>
@@ -958,6 +958,7 @@ function startBgm(){
   updBgmLabel();
   const a=document.getElementById("bgm");
   if(a){
+    if(!a.getAttribute("src"))a.setAttribute("src","musik.mp3");
     a.volume=1.0;
     a.play().catch(function(){});
   }
@@ -968,8 +969,7 @@ function stopBgm(){
     localStorage.setItem("pab_bgm","off");
   }catch(e){}
   updBgmLabel();
-  const a=document.getElementById("bgm");
-  if(a)a.pause();
+  releaseAudioSession();
 }
 function toggleBgm(){
   if(bgmOn){stopBgm();}else{startBgm();}
@@ -1114,9 +1114,40 @@ function installTalavoApp(){
     );
   }
 }
+function releaseAudioSession(){
+  const a=document.getElementById("bgm");
+  if(!a)return;
+  a.pause();
+  a.removeAttribute("src");
+  a.load();
+  if("mediaSession" in navigator){
+    navigator.mediaSession.playbackState="none";
+  }
+}
+window.addEventListener("pagehide",releaseAudioSession);
+window.addEventListener("beforeunload",releaseAudioSession);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){
+    releaseAudioSession();
+  }else if(bgmOn){
+    const a=document.getElementById("bgm");
+    if(a){
+      a.setAttribute("src","musik.mp3");
+      a.volume=1.0;
+      a.play().catch(function(){});
+    }
+  }
+});
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js");
 }
 </script>
 </body>
 </html>
+
+
+
+  
+
+
+  
