@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f2942">
-<link rel="apple-touch-icon"
-  href="https://github.io">
+<link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
+<link rel="apple-touch-icon" href="TALAVO-Logo.png">
 <title id="pgTit">🏨 FyT Meine Hotelsuche PRO</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
@@ -17,55 +17,82 @@ html,body{
   display:flex;flex-direction:column
 }
 .welcome{
-  position:fixed;inset:0;background:rgba(15,41,66,.9);
-  display:flex;align-items:center;justify-content:center;
-  z-index:2000;padding:20px;backdrop-filter:blur(4px)
+  position:fixed;inset:0;z-index:2000;
+  padding:20px 20px 18px 20px;box-sizing:border-box;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:#071930;overflow:hidden
 }
-.w-card{
-  background:linear-gradient(180deg,#fff 0%,#f0f9ff 100%);
-  border:2px solid #38bdf8;border-radius:18px;
-  padding:28px 24px;text-align:center;max-width:450px;width:100%;
-  box-shadow:0 16px 40px rgba(0,0,0,.5)
+.welcome-bg-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:35% center;z-index:0;
+  pointer-events:none;user-select:none
 }
-.w-card h2{
-  margin:0 0 18px 0;color:#0f2942;font-size:1.35rem;
-  line-height:1.25
+.welcome::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(
+    circle at center,rgba(7,25,48,.22) 0%,rgba(7,25,48,.76) 100%
+  )
 }
-.w-sub-tit{
-  display:block;font-size:.98rem;font-weight:bold;
-  color:#0369a1;margin-top:4px
+@keyframes orbitSmooth{
+  0%{offset-distance:0%}
+  100%{offset-distance:100%}
 }
-@keyframes iconFloat{
-  0%,100%{transform:translateY(0) rotate(-3deg)}
-  50%{transform:translateY(-3px) rotate(3deg)}
+.talavo-svg{width:100%;height:100%;display:block}
+.w-stage{
+  position:relative;z-index:2;max-width:520px;width:100%;
+  padding:20px 20px;border-radius:20px;text-align:center;
+  background:rgba(10,34,66,.78);border:2px solid #7dd3fc;
+  box-shadow:0 18px 46px rgba(0,0,0,.75)
 }
-.w-btn{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  width:100%;max-width:390px;margin:0 auto;box-sizing:border-box;
+.w-logo-box{
+  width:180px;height:100px;margin:0 auto 12px auto;
+  border-radius:14px;overflow:hidden;border:2px solid #bae6fd;
+  box-shadow:0 6px 18px rgba(0,0,0,.6);background:#0a2a5e
+}
+.w-stage h2{
+  margin:0 0 8px 0;color:#ffffff;font-size:1.5rem;font-weight:900;
+  text-shadow:0 2px 10px rgba(0,0,0,.85)
+}
+.w-stage p{
+  margin:0 0 16px 0;color:#e0f2fe;font-size:.94rem;
+  line-height:1.42;font-weight:bold;text-shadow:0 1px 6px rgba(0,0,0,.85)
+}
+.w-sub-en{display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px}
+.wing-start-btn{
+  position:relative;overflow:hidden;display:flex;align-items:center;
+  justify-content:center;gap:10px;width:100%;max-width:420px;
+  min-height:60px;margin:0 auto;box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;border:2px solid #7dd3fc;border-radius:14px;
-  padding:13px 16px;font-size:.98rem;font-weight:bold;
-  cursor:pointer;text-align:left;line-height:1.28;
-  box-shadow:0 8px 20px rgba(2,132,199,.45);
-  transition:transform .15s,box-shadow .15s;
+  color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
+  padding:14px 22px;font-size:1.05rem;font-weight:900;
+  cursor:pointer;text-align:center;font-family:inherit;
+  box-shadow:0 10px 26px rgba(2,132,199,.6);
   touch-action:manipulation;user-select:none
 }
-.w-btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 24px rgba(29,78,216,.55)
+.wing-start-btn:hover{
+  box-shadow:0 14px 30px rgba(56,189,248,.8)
 }
-.w-btn:active{transform:scale(.98)}
-.w-icon{
-  display:flex;align-items:center;justify-content:center;
-  width:42px;height:42px;border-radius:11px;flex-shrink:0;
-  background:rgba(255,255,255,.18);border:1px solid #bae6fd;
-  font-size:1.45rem;animation:iconFloat 2.4s infinite ease-in-out
+.wing-btn-txt{
+  position:relative;z-index:3;pointer-events:none;
+  text-shadow:0 2px 6px rgba(0,0,0,.6)
 }
-.w-txt{display:flex;flex-direction:column}
-.w-line{white-space:nowrap}
-.w-btn-en{
-  display:block;font-size:.82rem;font-weight:bold;
-  color:#bae6fd;margin-top:3px;white-space:nowrap
+.btn-p{
+  position:absolute;top:0;left:0;margin:0;font-size:.98rem;
+  pointer-events:none;user-select:none;offset-path:inset(5px round 12px);
+  offset-rotate:auto 45deg;opacity:.92;
+  animation:orbitSmooth 22s infinite linear;z-index:2
+}
+.btn-p.p1{animation-delay:0s}
+.btn-p.p2{animation-delay:-5.5s}
+.btn-p.p3{animation-delay:-11s}
+.btn-p.p4{animation-delay:-16.5s}
+@media(max-width:600px){
+  .welcome{padding:12px 12px 14px 12px}
+  .w-stage{padding:16px 14px}
+  .w-logo-box{width:136px;height:76px}
+  .w-stage h2{font-size:1.22rem}
+  .w-stage p{font-size:.84rem}
+  .wing-start-btn{font-size:.94rem;padding:12px 14px}
 }
 </style>
 <style>
@@ -124,8 +151,17 @@ input,select{
   border-radius:8px;box-sizing:border-box;font-size:.96rem;
   background:#f8fafc;color:var(--t);width:100%
 }
-</style>
-<style>
+.f.req label{color:#b91c1c}
+.f.req select,.f.req input{
+  border:2.5px solid #dc2626;background:#fef2f2;
+  color:#7f1d1d;font-weight:bold;
+  box-shadow:0 0 10px rgba(220,38,38,.35)
+}
+.f.ab-ok label{color:#15803d}
+.f.ab-ok select{
+  border:2px solid #16a34a;background:#f0fdf4;
+  color:#14532d;font-weight:bold
+}
 .ac{
   position:absolute;top:63px;left:0;right:0;background:#fff;
   border:1px solid #0284c7;border-radius:8px;z-index:99;
@@ -256,24 +292,41 @@ input,select{
 </head>
 <body>
 <div class="welcome" id="wOverlay">
-  <div class="w-card">
-    <h2>
-      🏡 Meine Hotelsuche
-      <span class="w-sub-tit">My Hotel Search</span>
-    </h2>
-    <button type="button" class="w-btn" id="wBtn"
+  <img src="Flügel.jpg" alt="" class="welcome-bg-img"
+    fetchpriority="high" decoding="sync">
+  <div class="w-stage">
+    <div class="w-logo-box">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+        <rect width="360" height="200" fill="#0a2a5e"/>
+        <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+        <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="68" letter-spacing="2">TALAVO</text>
+        <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+          font-family="sans-serif" font-weight="bold" font-size="16">
+          Finde dein(en) Hotel / Flug
+        </text>
+      </svg>
+    </div>
+    <h2>🏡 Meine Hotelsuche</h2>
+    <p>
+      Finde weltweit dein Hotel oder deine Airbnb-Unterkunft.
+      <span class="w-sub-en">My Hotel Search</span>
+    </p>
+    <button type="button" class="wing-start-btn" id="wBtn"
       onclick="enterHotel()">
-      <span class="w-icon">🏡</span>
-      <span class="w-txt">
-        <span class="w-line">Hotelsuche aktivieren ➡️</span>
-        <span class="w-btn-en">Activate Hotel Search ➡️</span>
+      <span class="btn-p p1" aria-hidden="true">✈️</span>
+      <span class="btn-p p2" aria-hidden="true">✈️</span>
+      <span class="btn-p p3" aria-hidden="true">✈️</span>
+      <span class="btn-p p4" aria-hidden="true">✈️</span>
+      <span class="wing-btn-txt">
+        Hotelsuche aktivieren ➡️
       </span>
     </button>
   </div>
 </div>
-<audio id="bgm"
-  src="https://github.io"
-  loop preload="auto"></audio>
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <script>
 function enterHotel(){
   var w=document.getElementById("wOverlay");
@@ -295,7 +348,7 @@ try{
     <div class="seg" id="dt">29.11.2026</div>
     <div class="seg" id="nt">1 NACHT</div>
     <span class="seg act" id="navAct">🏨 HOTELSUCHE (AKTIV)</span>
-    <a href="index.html" class="seg nav" id="navFlt">✈️ Flugsuche</a>
+    <a href="flugsuche.html" class="seg nav" id="navFlt">✈️ Flugsuche</a>
     <a href="meine-flugbuchungen.html" class="seg upg" id="navBkg">
       ✈️ Meine aktuellen Buchungen ➡️
     </a>
@@ -306,7 +359,7 @@ try{
 </div>
 <div class="row">
   <div class="card">
-    <div class="ct" id="c1Tit">📍 Zielort & Reisedaten</div>
+    <div class="ct" id="c1Tit">📍 Zielort &amp; Reisedaten</div>
     <div class="f">
       <label id="lblCity">Reiseziel (beliebige Stadt weltweit)</label>
       <input type="text" id="city"
@@ -324,7 +377,7 @@ try{
     </div>
   </div>
   <div class="card">
-    <div class="ct" id="c2Tit">🛏️ Gäste, Zimmer & Hotel-Filter</div>
+    <div class="ct" id="c2Tit">🛏️ Gäste, Zimmer &amp; Hotel-Filter</div>
     <div class="f2">
       <div class="f" style="margin:0">
         <label for="px" id="lblPx">Personenzahl</label>
@@ -335,16 +388,27 @@ try{
           <option value="4" id="px4">4 Erwachsene</option>
         </select>
       </div>
-      <div class="f" style="margin:0">
+      <div class="f" id="rmBox" style="margin:0">
         <label for="rm" id="lblRm">Zimmer</label>
         <select id="rm">
           <option value="1" id="rm1" selected>1 Zimmer</option>
           <option value="2" id="rm2">2 Zimmer</option>
           <option value="3" id="rm3">3 Zimmer</option>
         </select>
+        <select id="abType" style="display:none">
+          <option value="" id="abOpt0" selected>
+            ⚠️ Bitte wählen: Zimmer / Gesamte Unterkunft
+          </option>
+          <option value="room" id="abOpt1">
+            🛏️ Ein Zimmer (Privatzimmer)
+          </option>
+          <option value="entire" id="abOpt2">
+            🏠 Gesamte Unterkunft
+          </option>
+        </select>
       </div>
     </div>
- <div class="f">
+<div class="f">
       <label for="st" id="lblSt">Mindest-Sterne</label>
       <select id="st">
         <option value="0" id="st0">Alle Kategorien</option>
@@ -425,7 +489,7 @@ try{
       </span>
     </a>
     <a id="h8" href="#" target="_blank"
-      class="btn b8 off">Airbnb</a>
+      class="btn b8 off" onclick="return checkAirbnbGo()">Airbnb</a>
   </div>
   <div class="hint" id="hintBox">
     <div>
@@ -441,7 +505,7 @@ try{
       Beim Absprung auf die Seite von
       <span class="b-ag">AGODA</span> oder
       <span class="b-tr">TRIVAGO</span> brauchen Sie dann nur noch
-      die gewünschte Stadt dort einzutragen und die Suche zu starten.
+      die gewünschte Stadt einzutragen und die Suche zu starten.
       Wir bitten, diese technische Einschränkung der Anbieter zu
       entschuldigen! Wir hätten gern mehr geliefert, aber die mögen
       uns nicht. 🤣
@@ -514,6 +578,17 @@ function makeBadge(cls,txt){
   var sp=document.createElement("span");
   sp.className=cls;sp.textContent=txt;return sp;
 }
+function checkAirbnbGo(){
+  if(!$("ab").checked)return false;
+  var abVal=$("abType").value;
+  if(!abVal){
+    $("rmBox").classList.add("req");
+    $("abType").focus();
+    upd();
+    return false;
+  }
+  return true;
+}
 function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
@@ -558,10 +633,18 @@ function applyLang(){
   $("px2").textContent=e?"2 Adults":"2 Erwachsene";
   $("px3").textContent=e?"3 Adults":"3 Erwachsene";
   $("px4").textContent=e?"4 Adults":"4 Erwachsene";
-  $("lblRm").textContent=e?"Rooms":"Zimmer";
   $("rm1").textContent=e?"1 Room":"1 Zimmer";
   $("rm2").textContent=e?"2 Rooms":"2 Zimmer";
   $("rm3").textContent=e?"3 Rooms":"3 Zimmer";
+  $("abOpt0").textContent=e
+    ?"\u26A0\uFE0F Select: Private Room / Entire Place"
+    :"\u26A0\uFE0F Bitte w\u00e4hlen: Zimmer / Gesamte Unterkunft";
+  $("abOpt1").textContent=e
+    ?"\uD83D\uDECF\uFE0F Private Room"
+    :"\uD83D\uDECF\uFE0F Ein Zimmer (Privatzimmer)";
+  $("abOpt2").textContent=e
+    ?"\uD83C\uDFE0 Entire Place"
+    :"\uD83C\uDFE0 Gesamte Unterkunft";
   $("lblSt").textContent=e?"Minimum Stars":"Mindest-Sterne";
   $("st0").textContent=e?"All Categories":"Alle Kategorien";
   $("st3").textContent=e
@@ -578,7 +661,7 @@ function applyLang(){
   $("h2").textContent="Expedia Hotels";
   $("h3").textContent="Momondo";
   $("h8").textContent="Airbnb";
-  var tMsg=e
+var tMsg=e
     ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
     :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
   document.querySelectorAll(".agTick,.trTick").forEach(function(el){
@@ -692,16 +775,40 @@ function upd(){
   }else{$("co").min=t;}
   var px=+$("px").value||2,rm=+$("rm").value||1;
   var st=+$("st").value||0,ab=$("ab").checked;
+  var abVal=$("abType").value;
+  var rmBox=$("rmBox");
+  if(ab){
+    $("rm").style.display="none";
+    $("abType").style.display="block";
+    $("lblRm").textContent=e
+      ?"\uD83D\uDD34 Airbnb Accommodation Type (Required)"
+      :"\uD83D\uDD34 Airbnb Unterkunftsart (Pflichtwahl)";
+    rmBox.classList.toggle("req",!abVal);
+    rmBox.classList.toggle("ab-ok",Boolean(abVal));
+  }else{
+    $("rm").style.display="block";
+    $("abType").style.display="none";
+    $("lblRm").textContent=e?"Rooms":"Zimmer";
+    rmBox.classList.remove("req");
+    rmBox.classList.remove("ab-ok");
+  }
   var aid=getAid(city),bid=getBid(city),tid=getTid(city);
   $("f4").action=P+H_BK+"/searchresults.html";
   document.querySelectorAll(".htl").forEach(function(el){
     el.classList.toggle("off",ab);
   });
-  $("h8").classList.toggle("off",!ab);
-    var bad=(ci&&ci<t)||(co&&co<=t)||(ci&&co&&co<=ci);
+  var abReady=ab&&Boolean(abVal);
+  $("h8").classList.toggle("off",!abReady);
+  var bad=(ci&&ci<t)||(co&&co<=t)||(ci&&co&&co<=ci);
   $("cib").classList.toggle("err",Boolean(ci&&ci<t));
   $("cob").classList.toggle("err",Boolean(bad));
-  if(ci&&co&&!bad){
+  if(ab&&!abVal){
+    $("info").style.background="#fef2f2";
+    $("info").style.color="#991b1b";
+    $("info").textContent=e
+      ?"\uD83D\uDD34 Please choose Private Room or Entire Place first!"
+      :"\uD83D\uDD34 Bitte zuerst Zimmer oder Gesamte Unterkunft ausw\u00e4hlen!";
+  }else if(ci&&co&&!bad){
     var dA=new Date(ci+"T12:00:00"),dB=new Date(co+"T12:00:00");
     var n=Math.max(1,Math.round((dB-dA)/86400000));
     $("nt").textContent=e
@@ -709,13 +816,20 @@ function upd(){
       :n+(n===1?" NACHT":" N\u00c4CHTE");
     $("info").style.background="#eff6ff";
     $("info").style.color="#1e3a8a";
+    var unitTxt=ab
+      ?(abVal==="room"
+        ?(e?"Private Room":"Ein Zimmer")
+        :(e?"Entire Place":"Gesamte Unterkunft"))
+      :(rm+(e?" Rm.":" Zi."));
     $("info").textContent=e
       ?("Selection: "+(fullCity||"Destination")+" \u2022 "+n+
         (n===1?" Night":" Nights")+" \u2022 "+px+
-        " Guests \u2022 "+rm+" Rm.")
+        " Guests \u2022 "+unitTxt)
       :("Auswahl: "+(fullCity||"Ziel")+" \u2022 "+n+
         (n===1?" Nacht":" N\u00e4chte")+" \u2022 "+px+
-        " Pers. \u2022 "+rm+" Zi.");
+        " Pers. \u2022 "+unitTxt);
+  }
+ if(ci&&co&&!bad){
     var q=encodeURIComponent(city);
     var qMom=encodeURIComponent(normCity(city));
     var qFull=encodeURIComponent(fullCity);
@@ -752,11 +866,17 @@ function upd(){
     $("h6").href=P+trHost+trBase+"/lm/hotels-"+trSlug+
       "?search="+trTid+";dr-"+dt1+"-"+dt2+";drs-40;rc-"+
       rm+"-"+px+(st>0?";st-"+st:"");
+    var abParam="";
+    if(abVal==="room"){
+      abParam="&room_types%5B%5D=Private%20room";
+    }else if(abVal==="entire"){
+      abParam="&room_types%5B%5D=Entire%20home%2Fapt";
+    }
     $("h8").href=P+"www.airbnb"+dom+"/s/"+qFull+
       "/homes?tab_id=home_tab&checkin="+ci+
-      "&checkout="+co+"&adults="+px+
+      "&checkout="+co+"&adults="+px+abParam+
       (e?"&locale=en":"&locale=de");
-  }else{
+  }else if(!(ab&&!abVal)){
     $("nt").textContent=e
       ?(bad?"CHECK DATES":"DATES")
       :(bad?"DATUM PR\u00dcFEN":"ZEITRAUM");
@@ -771,7 +891,7 @@ function upd(){
   try{
     localStorage.setItem("rk_hotel",JSON.stringify({
       city:$("city").value,country:selCountry,cc:cc,ci:ci,co:co,
-      px:px,rm:rm,st:st,ab:ab
+      px:px,rm:rm,st:st,ab:ab,abType:abVal
     }));
   }catch(err){}
 }
@@ -871,6 +991,7 @@ try{
     if(saved.rm)$("rm").value=saved.rm;
     if(saved.st)$("st").value=saved.st;
     if(saved.ab!==undefined)$("ab").checked=saved.ab;
+    if(saved.abType)$("abType").value=saved.abType;
   }
 }catch(err){}
 var d1=new Date();d1.setDate(d1.getDate()+1);
@@ -878,7 +999,7 @@ $("ci").min=todayStr;if(!$("ci").value)$("ci").value=iso(d1);
 var d2=new Date($("ci").value+"T12:00:00");
 d2.setDate(d2.getDate()+1);$("co").min=iso(d2);
 if(!$("co").value||$("co").value<=$("ci").value)$("co").value=iso(d2);
-"city;ci;co;px;rm;st;ab".split(";").forEach(function(id){
+"city;ci;co;px;rm;st;ab;abType".split(";").forEach(function(id){
   $(id).addEventListener("input",upd);
   $(id).addEventListener("change",upd);
 });
@@ -893,3 +1014,8 @@ setInterval(upd,1000);
 </script>
 </body>
 </html>
+
+  
+
+
+    
