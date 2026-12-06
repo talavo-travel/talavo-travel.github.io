@@ -207,50 +207,60 @@ body.unlocked .lock-ico{display:none}
 @keyframes floatAwayLogo{
   0%,18%{transform:translateY(0) scale(1);opacity:1}
   44%{transform:translateY(-4px) scale(0);opacity:0}
-  56%{transform:translateY(4px) scale(0);opacity:0}
+  56%{transform:translateY(-4px) scale(0);opacity:0}
   82%,100%{transform:translateY(0) scale(1);opacity:1}
 }
-@keyframes wingStarFlash{
-  0%,32%{transform:scale(0) rotate(0deg);opacity:0}
-  44%{transform:scale(1.75) rotate(35deg);opacity:1}
-  50%{transform:scale(1.25) rotate(65deg);opacity:.95}
-  56%{transform:scale(1.75) rotate(95deg);opacity:1}
-  68%,100%{transform:scale(0) rotate(140deg);opacity:0}
+@keyframes implosionFlash{
+  0%,43.5%{transform:translate(-50%,-50%) scale(0);opacity:0}
+  45%{transform:translate(-50%,-50%) scale(1.25);opacity:1}
+  46.8%{transform:translate(-50%,-50%) scale(.15);opacity:0}
+  100%{transform:translate(-50%,-50%) scale(0);opacity:0}
 }
-@keyframes redArrowPoint{
-  0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(-14px,6px) rotate(-4deg)}
+.gold-stars-sky{
+  position:absolute;left:4px;right:4px;top:4px;bottom:4px;
+  z-index:1;pointer-events:none;user-select:none
 }
-.gold-stars-sky{position:absolute;inset:6px;pointer-events:none;z-index:1}
-.g-star{position:absolute;animation:xmasTwinkle 5s infinite ease-in-out}
+.g-star{
+  position:absolute;transform-origin:center center;
+  filter:drop-shadow(0 0 5px rgba(254,243,199,.95)) drop-shadow(0 0 11px rgba(212,175,55,.85));
+  animation:xmasTwinkle 4.6s ease-in-out infinite
+}
 .pic-logo-slot{
-  position:absolute;right:12px;top:10px;bottom:10px;height:calc(100% - 20px);
-  aspect-ratio:1.8/1;z-index:3;display:flex;align-items:center;justify-content:center
-}
-.wing-flash{
-  position:absolute;width:110px;height:110px;pointer-events:none;z-index:1;
-  filter:drop-shadow(0 0 16px #fde047);
-  animation:wingStarFlash 11s infinite ease-in-out
+  position:absolute;right:8px;top:8px;bottom:8px;height:calc(100% - 16px);
+  aspect-ratio:1.8/1;z-index:4;display:flex;align-items:center;justify-content:center
 }
 .pic-logo-wrap{
-  position:relative;z-index:2;width:100%;height:100%;border-radius:12px;overflow:hidden;
-  border:2px solid #7dd3fc;box-shadow:0 6px 18px rgba(0,0,0,.55);
-  animation:floatAwayLogo 11s infinite ease-in-out;display:block
+  position:relative;z-index:5;width:100%;height:100%;overflow:hidden;
+  border-radius:18px;border:none;box-shadow:none;background:#0a2a5e;
+  display:block;cursor:zoom-in;text-decoration:none;
+  transform-origin:center center;animation:floatAwayLogo 14s ease-in-out infinite
+}
+.pic-logo-slot:hover .pic-logo-wrap{animation-play-state:paused}
+.wing-flash{
+  position:absolute;left:50%;top:50%;z-index:12;width:68px;height:68px;
+  pointer-events:none;user-select:none;opacity:0;
+  transform:translate(-50%,-50%) scale(0);
+  filter:drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 22px #facc15) drop-shadow(0 0 36px #f59e0b);
+  animation:implosionFlash 14s linear infinite
 }
 .ptxt{
-  position:relative;z-index:2;display:flex;flex-direction:column;
-  justify-content:center;align-items:flex-start;max-width:75%
+  position:relative;z-index:2;color:#fff;width:100%;display:flex;
+  flex-direction:column;justify-content:space-between;align-items:flex-start;gap:4px
 }
 .ptxt h2{
-  margin:0;color:#fff;font-size:clamp(1.05rem,2.1vw,1.5rem);
-  text-shadow:0 2px 8px rgba(0,0,0,.85)
+  margin:0;font-size:clamp(1.2rem,2.3vw,1.8rem);font-weight:800;
+  letter-spacing:.05em;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.55)
+}
+.fly-wide{display:inline-block;transform:scaleX(1.12);transform-origin:left center}
+@keyframes arrowPulse{
+  0%,100%{transform:translate(0,0);filter:drop-shadow(0 0 4px rgba(185,28,28,.85))}
+  50%{transform:translate(-4px,4px);filter:drop-shadow(0 0 13px rgba(239,68,68,1))}
 }
 .fly-arrow{
-  width:150px;height:36px;fill:#ef4444;stroke:#ffffff;stroke-width:1.6;
-  margin:6px 0 -4px 180px;
-  filter:drop-shadow(0 2px 8px rgba(220,38,38,.85));
-  animation:redArrowPoint 1.35s infinite ease-in-out
+  display:block;width:170px;height:42px;margin:10px 0 -12px 276px;
+  overflow:visible;animation:arrowPulse 2.2s infinite ease-in-out
 }
+.fly-arrow polygon{fill:#fff;stroke:#dc2626;stroke-width:3.5;stroke-linejoin:ro
 .cta{
   display:inline-block;background:#0284c7;color:#fff;font-weight:bold;
   text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.88rem;
@@ -515,7 +525,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
           </svg>
         </a>
       </div>
-<div class="ptxt">
+      <div class="ptxt">
         <h2>
           <span class="de-txt">
             <span class="fly-wide">Du willst fliegen? Dann klicke hier</span>
@@ -902,12 +912,3 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
 </script>
 </body>
 </html>
-
-
-
-
-
-  
-
-
-  
