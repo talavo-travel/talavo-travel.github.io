@@ -210,9 +210,16 @@ body.unlocked .lock-ico{display:none}
   56%{transform:translateY(4px) scale(0);opacity:0}
   82%,100%{transform:translateY(0) scale(1);opacity:1}
 }
-@keyframes wingFlarePulse{
-  0%,100%{transform:scale(.85);opacity:.65}
-  50%{transform:scale(1.15);opacity:1}
+@keyframes wingStarFlash{
+  0%,32%{transform:scale(0) rotate(0deg);opacity:0}
+  44%{transform:scale(1.75) rotate(35deg);opacity:1}
+  50%{transform:scale(1.25) rotate(65deg);opacity:.95}
+  56%{transform:scale(1.75) rotate(95deg);opacity:1}
+  68%,100%{transform:scale(0) rotate(140deg);opacity:0}
+}
+@keyframes redArrowPoint{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  50%{transform:translate(-14px,6px) rotate(-4deg)}
 }
 .gold-stars-sky{position:absolute;inset:6px;pointer-events:none;z-index:1}
 .g-star{position:absolute;animation:xmasTwinkle 5s infinite ease-in-out}
@@ -221,11 +228,12 @@ body.unlocked .lock-ico{display:none}
   aspect-ratio:1.8/1;z-index:3;display:flex;align-items:center;justify-content:center
 }
 .wing-flash{
-  position:absolute;width:72px;height:72px;pointer-events:none;
-  animation:wingFlarePulse 3.4s infinite ease-in-out
+  position:absolute;width:110px;height:110px;pointer-events:none;z-index:1;
+  filter:drop-shadow(0 0 16px #fde047);
+  animation:wingStarFlash 11s infinite ease-in-out
 }
 .pic-logo-wrap{
-  position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;
+  position:relative;z-index:2;width:100%;height:100%;border-radius:12px;overflow:hidden;
   border:2px solid #7dd3fc;box-shadow:0 6px 18px rgba(0,0,0,.55);
   animation:floatAwayLogo 11s infinite ease-in-out;display:block
 }
@@ -238,8 +246,10 @@ body.unlocked .lock-ico{display:none}
   text-shadow:0 2px 8px rgba(0,0,0,.85)
 }
 .fly-arrow{
-  width:150px;height:36px;fill:#facc15;stroke:#0f2942;stroke-width:2;
-  margin:6px 0 -4px 180px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))
+  width:150px;height:36px;fill:#ef4444;stroke:#ffffff;stroke-width:1.6;
+  margin:6px 0 -4px 180px;
+  filter:drop-shadow(0 2px 8px rgba(220,38,38,.85));
+  animation:redArrowPoint 1.35s infinite ease-in-out
 }
 .cta{
   display:inline-block;background:#0284c7;color:#fff;font-weight:bold;
@@ -505,7 +515,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
           </svg>
         </a>
       </div>
-      <div class="ptxt">
+<div class="ptxt">
         <h2>
           <span class="de-txt">
             <span class="fly-wide">Du willst fliegen? Dann klicke hier</span>
@@ -892,6 +902,8 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
 </script>
 </body>
 </html>
+
+
 
 
 
