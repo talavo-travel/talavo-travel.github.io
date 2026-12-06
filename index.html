@@ -431,18 +431,648 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
   margin-top:3px;font-weight:normal
 }
 .hidden-frame{display:none;width:0;height:0;border:none}
+@media(max-width:600px){
+  html,body{padding:4px;overflow-x:hidden;max-width:100vw}
+  .welcome{padding:12px 12px 14px 12px}
+  .w-stage{padding:16px 14px}
+  .w-logo-box{width:136px;height:76px}
+  .w-stage h2{font-size:1.22rem}
+  .w-stage p{font-size:.84rem}
+  .wing-start-btn{font-size:.94rem;padding:12px 14px}
+  .hdr{padding:6px 8px;gap:5px;margin-bottom:6px}
+  .tit{font-size:.95rem;gap:4px;padding-bottom:4px}
+  .tit-logo-wrap{height:28px;width:50px}
+  .seg{font-size:.66rem;padding:4px 7px}
+  .bento{gap:6px}
+  .box{padding:7px;border-radius:10px}
+  .pic{min-height:110px;padding:8px 10px;background-size:cover}
+  .gold-stars-sky{left:4px;right:4px;top:4px;bottom:4px}
+  .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
+  .fly-arrow{margin:6px 0 -8px 140px;width:120px}
+  .mob-only{display:block}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,110px)}
+  .gitem.tall{grid-row:span 2}
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="enter-chk" class="state-inp">
+<input type="radio" name="lang" id="lang-de" class="state-inp" checked>
+<input type="radio" name="lang" id="lang-en" class="state-inp">
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
+<div class="welcome" id="wOverlay">
+  <img src="Flügel.jpg" alt="" class="welcome-bg-img"
+    fetchpriority="high" decoding="sync">
+  <div class="w-stage">
+    <div class="w-logo-box">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+        <rect width="360" height="200" fill="#0a2a5e"/>
+        <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+        <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="68" letter-spacing="2">TALAVO</text>
+        <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+          font-family="sans-serif" font-weight="bold" font-size="16">
+          <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+          <tspan class="svg-en">Find your Hotel / Flight</tspan>
+        </text>
+      </svg>
+    </div>
+    <h2>Willkommen bei TALAVO!</h2>
+    <p>
+      Dein persönliches Reise-Portal für weltweite Hotels und Flüge.
+      <span class="w-sub-en">
+        Your personal travel portal for worldwide hotels and flights.
+      </span>
+    </p>
+    <button type="button" class="wing-start-btn"
+      id="wEnterBtn" onclick="enterPortal()">
+      <span class="btn-p p1" aria-hidden="true">✈️</span>
+      <span class="btn-p p2" aria-hidden="true">✈️</span>
+      <span class="btn-p p3" aria-hidden="true">✈️</span>
+      <span class="btn-p p4" aria-hidden="true">✈️</span>
+      <span class="wing-btn-txt">Jetzt starten / Enter Portal ➡️</span>
+    </button>
+  </div>
+</div>
+<div class="hdr">
+  <a href="#f_logo" class="tit-logo-wrap" title="Logo vergrößern">
+    <svg class="talavo-svg" viewBox="0 0 360 200"
+      preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+      <rect width="360" height="200" fill="#0a2a5e"/>
+      <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+      <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+        font-family="Arial Black,Impact,sans-serif" font-weight="900"
+        font-size="68" letter-spacing="2">TALAVO</text>
+      <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+        font-family="sans-serif" font-weight="bold" font-size="16">
+        <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+        <tspan class="svg-en">Find your Hotel / Flight</tspan>
+      </text>
+    </svg>
+  </a>
+  <div class="hdr-top">
+    <h1 class="tit">
+      <span class="tit-left">
+        <span class="de-txt">Suche mit</span>
+        <span class="en-txt">Search with</span>
+      </span>
+      <span class="tit-right">
+        <span class="de-txt">dein Hotel und deinen Flug weltweit ✈️</span>
+        <span class="en-txt">your hotel and your flight worldwide ✈️</span>
+      </span>
+    </h1>
+    <div class="hdr-tools">
+      <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
+        🔇 Musik Aus
+      </button>
+      <div class="langs">
+        <label for="lang-de" class="flg flg-de"
+          onclick="setLang('de')">🇩🇪</label>
+        <label for="lang-en" class="flg flg-en"
+          onclick="setLang('en')">🇬🇧</label>
+      </div>
+    </div>
+ </div>
+  <div class="hdr-bot">
+    <div class="cp">
+      <a id="b1" href="meine-hotelsuche.html" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">🏨 Hotelsuche</span>
+        <span class="en-txt">🏨 Hotel Search</span>
+      </a>
+      <a id="b2" href="meine-flugbuchungen.html" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">✈️ Meine Flugbuchungen ➡️</span>
+        <span class="en-txt">✈️ My Flight Bookings ➡️</span>
+      </a>
+      <a id="b3" href="flugsuche.html" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">✈️ Flugsuche ➡️</span>
+        <span class="en-txt">✈️ Flight Search ➡️</span>
+      </a>
+      <a id="b_feedback" href="#lb_feedback" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">💬 Lob, Hinweise &amp; Kritik</span>
+        <span class="en-txt">💬 Praise, Tips &amp; Feedback</span>
+        <span class="fb-pill" id="fbBadge">0</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="bento">
+  <div class="box wide">
+    <div class="pic">
+      <div class="gold-stars-sky" id="goldStarsSky" aria-hidden="true"></div>
+      <div class="pic-logo-slot">
+        <svg class="wing-flash" viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <radialGradient id="goldWingFlare" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="22%" stop-color="#fef08a" stop-opacity="1"/>
+              <stop offset="55%" stop-color="#facc15" stop-opacity=".85"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="40" cy="40" r="32" fill="url(#goldWingFlare)"/>
+          <line x1="4" y1="40" x2="76" y2="40"
+            stroke="#fef9c3" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="40" y1="8" x2="40" y2="72"
+            stroke="#fef9c3" stroke-width="2" stroke-linecap="round"/>
+          <line x1="18" y1="18" x2="62" y2="62"
+            stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="62" y1="18" x2="18" y2="62"
+            stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="5" fill="#ffffff"/>
+        </svg>
+        <a href="#f_logo" class="pic-logo-wrap" title="Logo vergrößern">
+          <svg class="talavo-svg" viewBox="0 0 360 200"
+            preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+            <rect width="360" height="200" fill="#0a2a5e"/>
+            <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+            <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+              font-family="Arial Black,Impact,sans-serif" font-weight="900"
+              font-size="68" letter-spacing="2">TALAVO</text>
+            <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+              font-family="sans-serif" font-weight="bold" font-size="16">
+              <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+              <tspan class="svg-en">Find your Hotel / Flight</tspan>
+            </text>
+          </svg>
+        </a>
+      </div>
+      <div class="ptxt">
+        <h2>
+          <span class="de-txt">
+            <span class="fly-wide">Du willst fliegen? Dann klicke hier</span>
+          </span>
+          <span class="en-txt">
+            <span class="fly-wide">Want to fly? Click here</span>
+          </span>
+        </h2>
+        <svg class="fly-arrow" viewBox="0 0 170 42" aria-hidden="true">
+          <polygon points="163,3 167,13 38,31 44,40 2,39 30,15 35,23"/>
+        </svg>
+        <a id="b4" href="flugsuche.html" class="cta locked">
+          <span class="lock-ico">🔒 </span>
+          <span class="de-txt">✈️ Flugkonfiguration öffnen ➡️</span>
+          <span class="en-txt">✈️ Open Flight Search ➡️</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="ct">
+      <span>
+        <span class="de-txt">🌟 Unsere Reiseempfehlung die Philippinen</span>
+        <span class="en-txt">🌟 Our Travel Recommendation: The Philippines</span>
+      </span>
+      <span class="ct-sub">
+        <span class="de-txt">(Klicken zum Vergrößern)</span>
+        <span class="en-txt">(Click to enlarge)</span>
+      </span>
+    </div>
+    <div class="gal-grid">
+      <a href="#f1" class="gitem tall">
+        <span class="gnum">1</span>
+        <img src="LiS.jpg" alt="Empfehlung 1">
+      </a>
+      <a href="#f5" class="gitem mob-only">
+        <span class="gnum">5</span>
+        <img src="infinityPool.jpg" alt="Empfehlung 5">
+      </a>
+       <a href="#f2" class="gitem sm">
+        <span class="gnum">2</span>
+        <img src="Strand.jpg" alt="Empfehlung 2">
+      </a>
+      <a href="#f3" class="gitem sm">
+        <span class="gnum">3</span>
+        <img src="Strand2.jpg" alt="Empfehlung 3">
+      </a>
+      <a href="#f4" class="gitem sm">
+        <span class="gnum">4</span>
+        <img src="20250205_181003.jpg" alt="Empfehlung 4">
+      </a>
+    </div>
+  </div>
+  <div class="box">
+    <div class="user-alert">
+      <div class="user-ct">
+        <span class="de-txt">⚠️ Wichtige Hinweise für Nutzer dieser Seite</span>
+        <span class="en-txt">⚠️ Important Notes for Users of this Site</span>
+      </div>
+      <div class="note-space">
+        <span class="de-txt">
+          Immer wenn Sie auf den nachfolgenden Seiten einen solchen roten
+          blinkenden Rahmen sehen, dann lesen Sie den Text darin bitte
+          dringend, weil er wichtige Hinweise enthält.
+        </span>
+        <span class="en-txt">
+          Whenever you see a red blinking border like this on the following
+          pages, please read the text inside urgently as it contains
+          important information.
+        </span>
+      </div>
+      <div class="pw-row">
+        <span class="pw-msg" id="pm"></span>
+        <input type="password" class="pw-inp" id="pi"
+          placeholder="Passwort..."
+          onkeydown="if(event.key==='Enter')checkPw()">
+        <button type="button" class="pw-btn" id="pb" onclick="checkPw()">
+          OK
+        </button>
+      </div>
+    </div>
+    <div class="bn">
+      <span class="de-txt">
+        ℹ️ Hinweis: Beim Klick auf Flug- oder Hotelsuche wirst du zu
+        geprüften Partnerseiten weitergeleitet.
+      </span>
+      <span class="en-txt">
+        ℹ️ Note: Clicking on flight or hotel search redirects you to
+        verified partner sites.
+      </span>
+    </div>
+    <div class="bottom-block">
+      <div class="sub-ct">
+        <span class="de-txt">ℹ️ Wichtige Reise-Hinweise (Klicken)</span>
+        <span class="en-txt">ℹ️ Important Travel Tips (Click)</span>
+      </div>
+      <details>
+        <summary>
+          <span class="de-txt">🛃 Einreise &amp; Dokumente weltweit</span>
+          <span class="en-txt">🛃 Entry &amp; Documents Worldwide</span>
+        </summary>
+        <p>
+          <span class="de-txt">
+            Prüfe vor Abflug Reisepass-Gültigkeit (meist 6 Monate) und
+            Visabestimmungen.
+          </span>
+          <span class="en-txt">
+            Check passport validity (usually 6 months) and visa rules
+            before departure.
+          </span>
+        </p>
+      </details>
+      <details>
+        <summary>
+          <span class="de-txt">🧳 Gepäck &amp; Check-in Regeln</span>
+          <span class="en-txt">🧳 Baggage &amp; Check-in Rules</span>
+        </summary>
+        <p>
+          <span class="de-txt">
+            Nutze den Online-Check-in 24h vorher und beachte die
+            Handgepäckmaße der Airline.
+          </span>
+          <span class="en-txt">
+            Use online check-in 24h in advance and observe airline cabin
+            baggage limits.
+          </span>
+        </p>
+      </details>
+      <details>
+        <summary>
+          <span class="de-txt">🩺 Gesundheit &amp; Reiseversicherung</span>
+          <span class="en-txt">🩺 Health &amp; Travel Insurance</span>
+        </summary>
+        <p>
+          <span class="de-txt">
+            Eine Auslandskrankenversicherung und Reiseapotheke gehören
+            in jedes Gepäck.
+          </span>
+          <span class="en-txt">
+            International health insurance and a basic travel medical
+            kit are essential.
+          </span>
+        </p>
+      </details>
+    </div>
+  </div>
+</div>
+<div id="f_logo" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <div class="lb-logo-big">
+    <svg class="talavo-svg" viewBox="0 0 360 200"
+      preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+      <rect width="360" height="200" fill="#0a2a5e"/>
+      <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+      <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+        font-family="Arial Black,Impact,sans-serif" font-weight="900"
+        font-size="68" letter-spacing="2">TALAVO</text>
+      <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+        font-family="sans-serif" font-weight="bold" font-size="16">
+        <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+        <tspan class="svg-en">Find your Hotel / Flight</tspan>
+      </text>
+    </svg>
+  </div>
+</div>
+<div id="f1" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="LiS.jpg" alt="1">
+</div>
+<div id="f2" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="Strand.jpg" alt="2">
+</div>
+<div id="f3" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="Strand2.jpg" alt="3">
+</div>
+<div id="f4" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="20250205_181003.jpg" alt="4">
+</div>
+<div id="f5" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="infinityPool.jpg" alt="5">
+</div>
+<iframe name="fbTarget" class="hidden-frame" title="Mail-Versand"></iframe>
+<div id="lb_feedback" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <div class="fb-box">
+    <a href="#_" class="lb-x fb-close">
+      <span class="de-txt">✖ Schließen</span>
+      <span class="en-txt">✖ Close</span>
+    </a>
+    <div class="ct">
+      <span class="de-txt">💬 Lob, Hinweise &amp; Kritik</span>
+      <span class="en-txt">💬 Praise, Tips &amp; Feedback</span>
+    </div>
+    <form id="fbForm" method="POST" target="fbTarget"
+      class="fb-form" onsubmit="handleFbSubmit(this)">
+      <input type="hidden" name="_subject"
+        value="TALAVO Feedback: Lob, Hinweise &amp; Kritik">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="name" required
+        placeholder="Name" class="fb-inp">
+      <input type="email" name="email" required
+        placeholder="Ihre E-mail Adresse / Your email:" class="fb-inp">
+      <textarea name="message" required
+        placeholder="Lob, Hinweise oder Kritik / Feedback..."
+        class="fb-txt"></textarea>
+      <button type="submit" class="fb-btn">
+        <span class="de-txt">✉️ Absenden</span>
+        <span class="en-txt">✉️ Submit</span>
+      </button>
+    </form>
+    <button type="button" class="fb-reset" onclick="resetFbCount()">
+      <span class="de-txt">🔄 Zähler zurücksetzen (0)</span>
+      <span class="en-txt">🔄 Reset counter (0)</span>
+    </button>
+  </div>
+</div>
+<div id="lb_danke" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <div class="danke-box">
+    <a href="#_" class="lb-x fb-close">✖ Close</a>
+    <div class="danke-ico">✅</div>
+    <div class="ct danke-ct">
+      Ihre E-Mail wurde versandt! Vielen Dank für deine Nachricht.
+      <span class="danke-en-title">
+        Your email has been sent! Thank you for your message.
+      </span>
+    </div>
+    <p class="danke-sub">
+      Du wirst in 5 Sekunden zur Startseite zurückgeleitet...
+      <span class="danke-en-sub">
+        You will be redirected to the start page in 5 seconds...
+      </span>
+    </p>
+  </div>
+</div>
 <script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js");
+const PASS="123";
+let ok=false;
+let bgmOn=false;
+let dankeTimer=null;
+function getFbCount(){
+  let n=0;
+  try{
+    n=parseInt(localStorage.getItem("talavo_fb_count")||"0",10)||0;
+  }catch(e){}
+  return n;
+}
+function updFbBadge(){
+  const n=getFbCount();
+  const b=document.getElementById("fbBadge");
+  if(!b)return;
+  b.textContent=String(n);
+  b.classList.toggle("show",n>0);
+}
+function incFbCount(){
+  const next=getFbCount()+1;
+  try{
+    localStorage.setItem("talavo_fb_count",String(next));
+  }catch(e){}
+  updFbBadge();
+}
+function resetFbCount(){
+  try{
+    localStorage.setItem("talavo_fb_count","0");
+  }catch(e){}
+  updFbBadge();
+}
+function handleFbSubmit(formEl){
+  incFbCount();
+  setTimeout(function(){
+    if(formEl)formEl.reset();
+    window.location.hash="#lb_danke";
+    if(dankeTimer)clearTimeout(dankeTimer);
+    dankeTimer=setTimeout(function(){
+      window.location.hash="#_";
+    },5000);
+  },150);
+}
+function isEn(){
+  const r=document.getElementById("lang-en");
+  return r&&r.checked;
+}
+function setLang(l){
+  const isE=(l==="en");
+  const rEn=document.getElementById("lang-en");
+  const rDe=document.getElementById("lang-de");
+  if(rEn)rEn.checked=isE;
+  if(rDe)rDe.checked=!isE;
+  document.documentElement.lang=isE?"en":"de";
+  const pi=document.getElementById("pi");
+  if(pi)pi.placeholder=isE?"Password...":"Passwort...";
+  try{
+    localStorage.setItem("pab_lang",isE?"en":"de");
+  }catch(e){}
+  setTimeout(updBgmLabel,10);
+}
+function updBgmLabel(){
+  const b=document.getElementById("mbtn");
+  if(!b)return;
+  b.classList.toggle("on",bgmOn);
+  if(bgmOn){
+    b.textContent=isEn()?"🔇 Music Off":"🔇 Musik Aus";
+  }else{
+    b.textContent=isEn()?"🎵 Music On":"🎵 Musik An";
   }
+}
+function startBgm(){
+  bgmOn=true;
+  try{
+    localStorage.setItem("pab_bgm","on");
+  }catch(e){}
+  updBgmLabel();
+  const a=document.getElementById("bgm");
+  if(a){
+    a.volume=1.0;
+    a.play().catch(function(){});
+  }
+}
+function stopBgm(){
+  bgmOn=false;
+  try{
+    localStorage.setItem("pab_bgm","off");
+  }catch(e){}
+  updBgmLabel();
+  const a=document.getElementById("bgm");
+  if(a)a.pause();
+}
+function toggleBgm(){
+  if(bgmOn){stopBgm();}else{startBgm();}
+}
+function enterPortal(){
+  const w=document.getElementById("wOverlay");
+  const c=document.getElementById("enter-chk");
+  if(w)w.style.display="none";
+  if(c)c.checked=true;
+  startBgm();
+}
+function unlock(){
+  ok=true;
+  document.body.classList.add("unlocked");
+  new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+    const el=document.getElementById(id);
+    if(el)el.classList.remove("locked");
+  });
+  const pm=document.getElementById("pm");
+  if(pm){
+    pm.style.color="#15803d";
+    pm.textContent=isEn()?"✅ Unlocked":"✅ Freigeschaltet";
+  }
+  const pi=document.getElementById("pi");
+  const pb=document.getElementById("pb");
+  if(pi)pi.style.display="none";
+  if(pb)pb.style.display="none";
+  try{
+    sessionStorage.setItem("pab_ok","1");
+  }catch(e){}
+}
+function checkPw(){
+  const val=(document.getElementById("pi").value||"").trim();
+  if(val===PASS){
+    unlock();
+  }else{
+    const pm=document.getElementById("pm");
+    if(pm){
+      pm.style.color="#991b1b";
+      pm.textContent=isEn()?"❌ Wrong password":"❌ Falsches Passwort";
+    }
+  }
+}
+new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+  const el=document.getElementById(id);
+  if(el){
+    el.addEventListener("click",function(e){
+      if(!ok){
+        e.preventDefault();
+        const pm=document.getElementById("pm");
+        if(pm){
+          pm.style.color="#991b1b";
+          pm.textContent=isEn()
+            ?"🔒 Enter password first"
+            :"🔒 Bitte zuerst Passwort eingeben";
+        }
+        const pi=document.getElementById("pi");
+        if(pi)pi.focus();
+      }
+    });
+  }
+});
+(function(){
+  const fbf=document.getElementById("fbForm");
+  if(fbf){
+    const u="https://formsubmit.co";
+    const s="/";
+    const m="talavo"+"@"+"gmx.de";
+    fbf.action=u+s+m;
+  }
+  const sky=document.getElementById("goldStarsSky");
+  if(sky){
+    const pts=
+      "2,18,16|3,62,20|6,85,15|9,36,22|12,12,17|15,74,19|18,48,15|"+
+      "21,24,23|24,88,16|27,56,21|30,14,18|33,70,15|36,38,24|39,84,17|"+
+      "42,20,16|45,52,21|48,78,18|51,12,16|54,42,23|57,66,19|60,26,22|"+
+      "63,86,15|66,48,20|69,16,18|72,72,19|75,34,22|78,86,15|81,12,17|"+
+      "84,56,20|87,28,16|89,78,22|92,10,18|93,48,15|96,22,21|96,66,17|"+
+      "97,88,19|64,88,14|49,88,16";
+    let html="";
+    pts.split("|").forEach(function(item,idx){
+      const p=item.split(",");
+      const dur=(4.3+(idx%5)*0.3).toFixed(1);
+      const del=(-0.4*(idx%11)).toFixed(1);
+      html+=
+        '<svg class="g-star" style="left:'+p.at(0)+'%;top:'+p.at(1)+
+        '%;width:'+p.at(2)+'px;height:'+p.at(2)+
+        'px;animation-duration:'+dur+'s;animation-delay:'+del+
+        's" viewBox="0 0 40 40">'+
+        '<path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 '+
+        'L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/>'+
+        '</svg>';
+    });
+    sky.innerHTML=html;
+  }
+  try{
+    if(sessionStorage.getItem("pab_ok")==="1")unlock();
+    const l=localStorage.getItem("pab_lang");
+    if(l==="en")setLang("en");
+  }catch(e){}
+  updFbBadge();
+})();
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js");
+}
 </script>
 </body>
 </html>
 
+
+
   
 
 
   
+
 
 
   
