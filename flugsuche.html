@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2942">
@@ -16,8 +17,7 @@ html{
 }
 body{
   margin:0;padding:0;width:100%;max-width:100vw;
-  min-height:100dvh;height:100dvh;
-  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:100dvh;display:flex;flex-direction:column;
   background:#ffffff;font-family:sans-serif;color:var(--t);
   box-sizing:border-box;gap:0;overflow-x:hidden
 }
@@ -62,7 +62,7 @@ body{
 }
 .talavo-svg{width:100%;height:100%;display:block}
 .w-stage{
-  position:relative;z-index:2;max-width:520px;width:100%;
+  position:relative;z-index:2;max-width:540px;width:100%;
   padding:20px 20px;border-radius:20px;text-align:center;
   background:rgba(10,34,66,.78);border:2px solid #7dd3fc;
   box-shadow:0 18px 46px rgba(0,0,0,.75)
@@ -83,11 +83,11 @@ body{
 .w-sub-en{display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px}
 .wing-start-btn{
   position:relative;overflow:hidden;display:flex;align-items:center;
-  justify-content:center;gap:10px;width:100%;max-width:420px;
+  justify-content:center;gap:10px;width:100%;max-width:480px;
   min-height:60px;margin:0 auto;box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
-  padding:14px 22px;font-size:1.05rem;font-weight:900;
+  padding:14px 20px;font-size:1.02rem;font-weight:900;
   cursor:pointer;text-align:center;font-family:inherit;
   box-shadow:0 10px 26px rgba(2,132,199,.6);
   touch-action:manipulation;user-select:none
@@ -95,7 +95,7 @@ body{
 .wing-start-btn:hover{box-shadow:0 14px 30px rgba(56,189,248,.8)}
 .wing-btn-txt{
   position:relative;z-index:3;pointer-events:none;
-  text-shadow:0 2px 6px rgba(0,0,0,.6)
+  white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.6)
 }
 .btn-p{
   position:absolute;top:0;left:0;margin:0;font-size:.98rem;
@@ -145,7 +145,6 @@ body{
   margin:0;padding:0;flex:0 0 auto;align-items:stretch;background:#ffffff
 }
 @media(max-width:780px){
-  body{height:auto}
   .row{grid-template-columns:1fr}
 }
 .card{
@@ -344,16 +343,15 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
 }
 .bb{
-  width:100%;box-sizing:border-box;flex:1;min-height:0;
-  display:flex;flex-direction:column;justify-content:space-between;
-  border-top:1px solid #cbd5e1;border-left:none;border-right:none;
-  border-bottom:none;background:#ffffff;border-radius:0;
-  padding:9px 12px;margin:0;gap:8px
+  width:100%;box-sizing:border-box;
+  display:flex;flex-direction:column;
+  border-top:1px solid #cbd5e1;background:#ffffff;
+  border-radius:0;padding:12px;margin:0;gap:10px
 }
 .hintbox{
-  flex:1;display:flex;align-items:center;background:#0f2942;color:#f8fafc;
+  display:block;background:#0f2942;color:#f8fafc;
   border:3px solid #991b1b;border-left:7px solid #dc2626;border-radius:8px;
-  padding:11px 16px;font-size:.96rem;line-height:1.42;
+  padding:12px 16px;font-size:.94rem;line-height:1.45;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{color:#fde047}
@@ -363,7 +361,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   .w-logo-box{width:136px;height:76px}
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
-  .wing-start-btn{font-size:.94rem;padding:12px 14px}
+  .wing-start-btn{font-size:.9rem;padding:12px 10px}
   .hintbox{font-size:.86rem}
 }
 </style>
@@ -398,7 +396,10 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
         Start your worldwide flight configuration with background music now.
       </span>
     </p>
-    <button type="button" class="wing-start-btn" onclick="enterPortal()">
+    <button type="button" class="wing-start-btn"
+      onclick="document.getElementById('wOverlay').style.display='none';
+        document.getElementById('enter-chk').checked=true;
+        if(window.startBgm)startBgm();">
       <span class="btn-p p1" aria-hidden="true">✈️</span>
       <span class="btn-p p2" aria-hidden="true">✈️</span>
       <span class="btn-p p3" aria-hidden="true">✈️</span>
@@ -594,7 +595,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       </span>
     </div>
   </div>
-  <div class="card">
+   <div class="card">
     <div class="ct">
       <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
       <span class="en-txt">✈️ Layovers &amp; Airlines</span>
@@ -660,8 +661,8 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       </div>
     </div>
   </div>
-</div>
-<div class="bb">
+  </div>
+  <div class="bb">
   <div class="port-grid">
     <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">
       🔍 Skyscanner
@@ -726,7 +727,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   onclick="if(event.target===this)closeCal()"></div>
 <div id="iataPop" class="cal-pop"
   onclick="if(event.target===this)closeIataPop()"></div>
-script>
+<script>
 let calMode="hin",calY=2026,calM=11;
 let optNonStop=false,optStop1=false,optStop2=false,optLowCost=false;
 let bgmOn=false;
@@ -799,7 +800,8 @@ const WORLD_RAW=
   "JTR|Santorin (Griechenland);"+
   "PFO|Paphos (Zypern);"+
   "LCA|Larnaka (Zypern);"+
-  "MLA|Malta (Malta);"+
+  "MLA|Malta (Malta);";
+  const MORE_RAW=
   "IST|Istanbul (Türkei);"+
   "AYT|Antalya (Türkei);"+
   "ADB|Izmir (Türkei);"+
@@ -835,8 +837,7 @@ const WORLD_RAW=
   "TAC|Tacloban (Philippinen);"+
   "IAO|Siargao (Philippinen);"+
   "ILO|Iloilo (Philippinen);"+
-  "BCD|Bacolod (Philippinen);";
-  const MORE_RAW=
+  "BCD|Bacolod (Philippinen);"+
   "BKK|Bangkok Suvarnabhumi (Thailand);"+
   "DMK|Bangkok Don Mueang (Thailand);"+
   "UTP|Pattaya / U-Tapao (Thailand);"+
@@ -885,7 +886,8 @@ const WORLD_RAW=
   "EWR|New York Newark (USA);"+
   "LAX|Los Angeles (USA);"+
   "SFO|San Francisco (USA);"+
-  "MIA|Miami (USA);"+
+  "MIA|Miami (USA);";
+  const EXTRA_RAW=
   "MCO|Orlando (USA);"+
   "LAS|Las Vegas (USA);"+
   "ORD|Chicago (USA);"+
@@ -922,7 +924,7 @@ const WORLD_RAW=
   "PER|Perth (Australien);"+
   "AKL|Auckland (Neuseeland);"+
   "NAN|Nadi / Fidschi (Fidschi)";
-const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW).split(";");
+const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW+EXTRA_RAW).split(";");
 const CITY_TO_IATA={
   "frankfurt":"FRA","muenchen":"MUC","munchen":"MUC","munich":"MUC",
   "berlin":"BER","duesseldorf":"DUS","dusseldorf":"DUS","hamburg":"HAM",
@@ -955,7 +957,9 @@ const CITY_TO_IATA={
   "el nido":"ENI","elnido":"ENI","coron":"USU","busuanga":"USU",
   "bohol":"TAG","panglao":"TAG","davao":"DVO","zamboanga":"ZAM",
   "general santos":"GES","butuan":"BXU","cagayan de oro":"CGY",
-  "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD",
+  "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD"
+};
+const MORE_CITIES={
   "bangkok":"BKK","pattaya":"UTP","rayong":"UTP","koh chang":"UTP",
   "phuket":"HKT","chiang mai":"CNX","koh samui":"USM","samui":"USM",
   "krabi":"KBV","saigon":"SGN","ho chi minh":"SGN","hanoi":"HAN",
@@ -984,6 +988,7 @@ const CITY_TO_IATA={
   "seychellen":"SEZ","sydney":"SYD","melbourne":"MEL",
   "brisbane":"BNE","perth":"PER","auckland":"AKL","fidschi":"NAN"
 };
+Object.assign(CITY_TO_IATA,MORE_CITIES);
 function byId(id){return document.getElementById(id);}
 function isEn(){const r=byId("lang-en");return r&&r.checked;}
 function markNav(){
@@ -1191,12 +1196,11 @@ function renderCal(){
      "September,October,November,December"
     :"Januar,Februar,März,April,Mai,Juni,Juli,August,"+
      "September,Oktober,November,Dezember";
-  const mArr=mStr.split(",");
-  byId("calTitle").textContent=mArr.at(calM)+" "+calY;
+  byId("calTitle").textContent=mStr.split(",").at(calM)+" "+calY;
   byId("calSub").textContent=(calMode==="hin")
     ?(e?"Select Departure Date":"Hinflug-Datum wählen")
     :(e?"Select Return Date":"Rückflug-Datum wählen");
-  const wk=byId("calWk");
+const wk=byId("calWk");
   wk.textContent="";
   (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So")
     .split(",").forEach(function(w){
@@ -1374,18 +1378,24 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const directOnly=optNonStop;
   const pfx="https"+":"+"//";
   if(type==="sky"){
-    const sDom=e?("www."+"skyscanner."+"net"):("www."+"skyscanner."+"de");
+    const sDom=e
+      ?("www."+"skyscanner."+"net")
+      :("www."+"skyscanner."+"de");
     const sCls=(cls==="premium")?"premiumeconomy":cls;
     let u=pfx+sDom+"/transport/flights/"+vLow+"/"+nLow+"/"+sHin+"/";
     if(sRueck)u+=sRueck+"/";
     u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
     u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
-    return u+(e?"&market=US&locale=en-US&currency=USD":"&market=DE&locale=de-DE&currency=EUR");
+    return u+(e
+      ?"&market=US&locale=en-US&currency=USD"
+      :"&market=DE&locale=de-DE&currency=EUR");
   }
   if(type==="kyk"||type==="mom"){
     const h=(type==="kyk")
       ?(e?("www."+"kayak."+"com/flights/"):("www."+"kayak."+"de/flights/"))
-      :(e?("www."+"momondo."+"com/flight-search/"):("www."+"momondo."+"de/flight-search/"));
+      :(e
+        ?("www."+"momondo."+"com/flight-search/")
+        :("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
     u+="/"+pax+"adults?sort=bestflight_a";
     const fs=new Array();
@@ -1402,15 +1412,20 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
   }
   if(type==="trp"){
     const tHost=e?("www."+"trip."+"com"):("de."+"trip."+"com");
-    const tCls=(cls==="premium")?"Y_S":(cls==="business")?"C":(cls==="first")?"F":"Y";
-    let u=pfx+tHost+"/flights/"+vLow+"-to-"+nLow+"/tickets-"+vLow+"-"+nLow;
-    u+="?dcity="+vLow+"&acity="+nLow+"&ddate="+hin+"&adult="+pax+"&class="+tCls;
+    const tCls=(cls==="premium")?"Y_S"
+      :(cls==="business")?"C"
+      :(cls==="first")?"F":"Y";
+    let u=pfx+tHost+"/flights/"+vLow+"-to-"+nLow;
+    u+="/tickets-"+vLow+"-"+nLow;
+    u+="?dcity="+vLow+"&acity="+nLow+"&ddate="+hin;
+    u+="&adult="+pax+"&class="+tCls;
     if(e)u+="&locale=en-XX";
     if(directOnly)u+="&nonstoponly=on";
     return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
   }
   if(type==="kwi"){
-    let u=pfx+"www."+"kiwi."+"com"+(e?"/en":"")+"/deep?from="+von+"&to="+nach+"&departure="+hin;
+    let u=pfx+"www."+"kiwi."+"com"+(e?"/en":"")+"/deep?from="+von;
+    u+="&to="+nach+"&departure="+hin;
     if(rueck)u+="&return="+rueck;
     u+="&adults="+pax;
     if(directOnly)u+="&stopNumber=0";
@@ -1419,8 +1434,10 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     return u;
   }
   const eDom=e?("www."+"expedia."+"com"):("www."+"expedia."+"de");
-  const eHin=e?enDate(hin):deDate(hin),eRueck=e?enDate(rueck):deDate(rueck);
-  let u=pfx+eDom+"/Flights-Search?trip="+(rueck?"roundtrip":"oneway")+"&leg1=from:"+von+",to:"+nach+",departure:"+eHin+"TANYT";
+  const eHin=e?enDate(hin):deDate(hin);
+  const eRueck=e?enDate(rueck):deDate(rueck);
+  let u=pfx+eDom+"/Flights-Search?trip="+(rueck?"roundtrip":"oneway");
+  u+="&leg1=from:"+von+",to:"+nach+",departure:"+eHin+"TANYT";
   if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+eRueck+"TANYT";
   if(directOnly)u+="&options=maxhops:0";
   else if(optStop1&&!optStop2)u+="&options=maxhops:1";
@@ -1537,5 +1554,9 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
 </html>
-      
+
+
+  
+
+
   
