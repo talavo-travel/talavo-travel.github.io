@@ -139,6 +139,14 @@ html,body{
 .hdr-tools{
   display:flex;align-items:center;gap:5px;flex-shrink:0;margin-left:18px
 }
+.inst-btn{
+  background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);
+  color:#fff;border:1px solid #86efac;border-radius:6px;
+  padding:4px 9px;font-size:.72rem;font-weight:bold;
+  cursor:pointer;white-space:nowrap;display:none;
+  box-shadow:0 0 10px rgba(34,197,94,.45)
+}
+.inst-btn.show{display:inline-flex;align-items:center;gap:4px}
 .mbtn{
   background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
   padding:4px 8px;font-size:.72rem;font-weight:bold;
@@ -524,6 +532,11 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
       </span>
     </h1>
     <div class="hdr-tools">
+      <button type="button" class="inst-btn" id="instBtn"
+        onclick="installTalavoApp()">
+        <span class="de-txt">📲 App installieren</span>
+        <span class="en-txt">📲 Install App</span>
+      </button>
       <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
         🔇 Musik Aus
       </button>
@@ -534,7 +547,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
           onclick="setLang('en')">🇬🇧</label>
       </div>
     </div>
- </div>
+  </div>
   <div class="hdr-bot">
     <div class="cp">
       <a id="b1" href="meine-hotelsuche.html" class="seg locked">
@@ -642,7 +655,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
         <span class="gnum">5</span>
         <img src="infinityPool.jpg" alt="Empfehlung 5">
       </a>
-       <a href="#f2" class="gitem sm">
+      <a href="#f2" class="gitem sm">
         <span class="gnum">2</span>
         <img src="Strand.jpg" alt="Empfehlung 2">
       </a>
@@ -1059,20 +1072,51 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
   }catch(e){}
   updFbBadge();
 })();
+let deferredPrompt=null;
+const instBtn=document.getElementById("instBtn");
+const isStandalone=(
+  window.matchMedia("(display-mode: standalone)").matches||
+  window.navigator.standalone===true
+);
+if(!isStandalone&&instBtn){
+  instBtn.classList.add("show");
+}
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  if(!isStandalone&&instBtn)instBtn.classList.add("show");
+});
+window.addEventListener("appinstalled",function(){
+  deferredPrompt=null;
+  if(instBtn)instBtn.classList.remove("show");
+});
+function installTalavoApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(res){
+      if(res&&res.outcome==="accepted"&&instBtn){
+        instBtn.classList.remove("show");
+      }
+      deferredPrompt=null;
+    });
+    return;
+  }
+  const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIos){
+    alert(isEn()
+      ?"To install TALAVO on iPhone/iPad: Tap the Share icon at the bottom of Safari and choose 'Add to Home Screen'."
+      :"So installierst du TALAVO auf iPhone/iPad: Tippe unten in Safari auf das Teilen-Symbol und wähle 'Zum Home-Bildschirm'."
+    );
+  }else{
+    alert(isEn()
+      ?"To install TALAVO in this browser: Tap the menu icon (three dots) and select 'Install' or 'Add to Home screen'."
+      :"So installierst du TALAVO in diesem Browser (z.B. Firefox): Tippe auf das Drei-Punkte-Menü und wähle 'Installieren' oder 'Zum Startbildschirm hinzufügen'."
+    );
+  }
+}
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js");
 }
 </script>
 </body>
 </html>
-
-
-
-  
-
-
-  
-
-
-
-  
