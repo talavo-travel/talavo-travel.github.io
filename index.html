@@ -274,7 +274,7 @@ body.unlocked .lock-ico{display:none}
   animation:implosionFlash 14s linear infinite
 }
 .ptxt{
-  position:relative;z-index:2;color:#fff;width:100%;display:flex;
+  position:relative;z-index:8;color:#fff;width:100%;display:flex;
   flex-direction:column;justify-content:space-between;
   align-items:flex-start;gap:4px
 }
@@ -304,10 +304,11 @@ body.unlocked .lock-ico{display:none}
   fill:#fff;stroke:#dc2626;stroke-width:3.5;stroke-linejoin:round
 }
 .cta{
-  position:relative;z-index:6;display:inline-block;
+  position:relative;z-index:20;display:inline-block;
   background:#0284c7;color:#fff;font-weight:bold;
   text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.88rem;
-  border:1px solid #7dd3fc;touch-action:manipulation
+  border:1px solid #7dd3fc;touch-action:manipulation;
+  pointer-events:auto;font-family:inherit
 }
 .ct{
   font-weight:bold;font-size:.96rem;color:var(--d);
@@ -630,11 +631,12 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
         <svg class="fly-arrow" viewBox="0 0 170 42" aria-hidden="true">
           <polygon points="163,3 167,13 38,31 44,40 2,39 30,15 35,23"/>
         </svg>
-        <a id="b4" href="flugsuche.html" class="cta locked">
+        <button type="button" id="b4" data-href="flugsuche.html"
+          class="cta locked" onclick="openNavTarget(this)">
           <span class="lock-ico">🔒 </span>
           <span class="de-txt">✈️ Flugkonfiguration öffnen ➡️</span>
           <span class="en-txt">✈️ Open Flight Search ➡️</span>
-        </a>
+        </button>
       </div>
     </div>
   </div>
@@ -658,7 +660,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
         <span class="gnum">5</span>
         <img src="infinityPool.jpg" alt="Empfehlung 5">
       </a>
-      <a href="#f2" class="gitem sm">
+       <a href="#f2" class="gitem sm">
         <span class="gnum">2</span>
         <img src="Strand.jpg" alt="Empfehlung 2">
       </a>
@@ -787,7 +789,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
       </text>
     </svg>
   </div>
-</div>
+  </div>
 <div id="f1" class="lb">
   <a href="#_" class="lb-bg"></a>
   <a href="#_" class="lb-x">
@@ -887,6 +889,7 @@ const PASS="123";
 let ok=false;
 let bgmOn=false;
 let dankeTimer=null;
+let navInProgress=false;
 function getFbCount(){
   let n=0;
   try{
@@ -1002,7 +1005,27 @@ function unlock(){
   if(pb)pb.style.display="none";
   try{
     sessionStorage.setItem("pab_ok","1");
-    localStorage.setItem("pab_ok","1");
+  }catch(e){}
+}
+function lockPortal(){
+  ok=false;
+  document.body.classList.remove("unlocked");
+  new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+    const el=document.getElementById(id);
+    if(el)el.classList.add("locked");
+  });
+  const pm=document.getElementById("pm");
+  if(pm)pm.textContent="";
+  const pi=document.getElementById("pi");
+  const pb=document.getElementById("pb");
+  if(pi){
+    pi.value="";
+    pi.style.display="inline-block";
+  }
+  if(pb)pb.style.display="inline-block";
+  try{
+    sessionStorage.removeItem("pab_ok");
+    localStorage.removeItem("pab_ok");
   }catch(e){}
 }
 function checkPw(){
@@ -1017,27 +1040,40 @@ function checkPw(){
     }
   }
 }
-new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+function openNavTarget(el){
+  if(!ok){
+    const pm=document.getElementById("pm");
+    if(pm){
+      pm.style.color="#991b1b";
+      pm.textContent=isEn()
+        ?"🔒 Enter password first"
+        :"🔒 Bitte zuerst Passwort eingeben";
+    }
+    const pi=document.getElementById("pi");
+    if(pi)pi.focus();
+    return false;
+  }
+  const dest=el.getAttribute("data-href")||el.getAttribute("href");
+  if(dest&&dest.charAt(0)!=="#"){
+    navInProgress=true;
+    window.location.assign("./"+dest);
+  }
+  return false;
+}
+new Array("b1","b2","b3","b_feedback").forEach(function(id){
   const el=document.getElementById(id);
   if(el){
     el.addEventListener("click",function(e){
       if(!ok){
         e.preventDefault();
-        const pm=document.getElementById("pm");
-        if(pm){
-          pm.style.color="#991b1b";
-          pm.textContent=isEn()
-            ?"🔒 Enter password first"
-            :"🔒 Bitte zuerst Passwort eingeben";
-        }
-        const pi=document.getElementById("pi");
-        if(pi)pi.focus();
+        openNavTarget(el);
         return;
       }
       const dest=el.getAttribute("href");
       if(dest&&dest.charAt(0)!=="#"){
         e.preventDefault();
-        window.location.href=dest;
+        navInProgress=true;
+        window.location.assign("./"+dest);
       }
     });
   }
@@ -1076,10 +1112,8 @@ new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
     sky.innerHTML=html;
   }
   try{
-    if(sessionStorage.getItem("pab_ok")==="1"||
-      localStorage.getItem("pab_ok")==="1"){
-      unlock();
-    }
+    localStorage.removeItem("pab_ok");
+    if(sessionStorage.getItem("pab_ok")==="1")unlock();
     const l=localStorage.getItem("pab_lang");
     if(l==="en")setLang("en");
   }catch(e){}
@@ -1137,11 +1171,18 @@ function releaseAudioSession(){
     navigator.mediaSession.playbackState="none";
   }
 }
-window.addEventListener("pagehide",releaseAudioSession);
-window.addEventListener("beforeunload",releaseAudioSession);
+window.addEventListener("pagehide",function(){
+  releaseAudioSession();
+  if(!navInProgress)lockPortal();
+});
+window.addEventListener("beforeunload",function(){
+  releaseAudioSession();
+  if(!navInProgress)lockPortal();
+});
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){
     releaseAudioSession();
+    if(!navInProgress)lockPortal();
   }else if(bgmOn){
     const a=document.getElementById("bgm");
     if(a){
@@ -1157,3 +1198,9 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
+
+  
+
+
+
+  
