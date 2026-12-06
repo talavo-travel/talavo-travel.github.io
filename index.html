@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>🌴 Suche mit TALAVO dein Hotel und deinen Flug weltweit</title>
 <link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
 <link rel="manifest" href="manifest.json">
@@ -11,7 +11,9 @@
 <style>
 :root{--d:#0c4a6e;--t:#0f172a;--b:#bae6fd;--v:#0284c7}
 html,body{
-  margin:0;padding:8px;
+  margin:0;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  width:100%;max-width:100vw;
   background:linear-gradient(180deg,#dbeafe 0%,#f0f9ff 100%);
   height:100vh;min-height:100vh;font-family:sans-serif;color:var(--t);
   box-sizing:border-box;display:flex;flex-direction:column;overflow-x:hidden
@@ -111,8 +113,9 @@ html,body{
 .hdr{
   position:relative;display:flex;flex-direction:column;gap:8px;
   background:linear-gradient(180deg,#0f2942 0%,#0c2238 100%);
-  padding:9px 16px;border-radius:12px;margin-bottom:8px;flex-shrink:0;
-  border:1px solid #1e3a8a;box-shadow:0 4px 14px rgba(15,41,66,.22)
+  padding:9px 14px;border-radius:0;margin-bottom:6px;flex-shrink:0;
+  width:100%;box-sizing:border-box;
+  border-bottom:1px solid #1e3a8a;box-shadow:0 4px 14px rgba(15,41,66,.22)
 }
 .hdr-top{
   display:flex;align-items:center;justify-content:space-between;
@@ -201,17 +204,18 @@ html,body{
 body.unlocked .lock-ico{display:none}
 .bento{
   display:grid;grid-template-columns:1fr 1fr;
-  grid-template-rows:auto 1fr;gap:10px;flex:1;min-height:0
+  grid-template-rows:auto 1fr;gap:8px;flex:1;min-height:0;
+  width:100%;padding:0 6px 6px 6px;box-sizing:border-box
 }
 .box{
-  background:#fff;border:1px solid #93c5fd;border-radius:12px;padding:10px;
+  background:#fff;border:1px solid #93c5fd;border-radius:10px;padding:8px;
   box-shadow:0 4px 12px rgba(3,105,161,.08);display:flex;
   flex-direction:column;height:100%;box-sizing:border-box;min-height:0
 }
 .box.wide{grid-column:span 2}
 @media(max-width:740px){
   html,body{height:auto}
-  .bento{grid-template-columns:1fr;grid-template-rows:auto}
+  .bento{grid-template-columns:1fr;grid-template-rows:auto;padding:0 4px 6px 4px}
   .box.wide{grid-column:span 1}
 }
 .pic{
@@ -444,19 +448,19 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
 }
 .hidden-frame{display:none;width:0;height:0;border:none}
 @media(max-width:600px){
-  html,body{padding:4px;overflow-x:hidden;max-width:100vw}
+  html,body{padding:0;overflow-x:hidden;max-width:100vw;width:100%}
   .welcome{padding:12px 12px 14px 12px}
   .w-stage{padding:16px 14px}
   .w-logo-box{width:136px;height:76px}
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
   .wing-start-btn{font-size:.94rem;padding:12px 14px}
-  .hdr{padding:6px 8px;gap:5px;margin-bottom:6px}
+  .hdr{padding:6px 8px;gap:5px;margin-bottom:4px;border-radius:0}
   .tit{font-size:.95rem;gap:4px;padding-bottom:4px}
   .tit-logo-wrap{height:28px;width:50px}
   .seg{font-size:.66rem;padding:4px 7px}
-  .bento{gap:6px}
-  .box{padding:7px;border-radius:10px}
+  .bento{gap:6px;padding:0}
+  .box{padding:7px;border-radius:0;border-left:none;border-right:none}
   .pic{min-height:110px;padding:8px 10px;background-size:cover}
   .gold-stars-sky{left:4px;right:4px;top:4px;bottom:4px}
   .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
@@ -660,7 +664,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
         <span class="gnum">5</span>
         <img src="infinityPool.jpg" alt="Empfehlung 5">
       </a>
-       <a href="#f2" class="gitem sm">
+        <a href="#f2" class="gitem sm">
         <span class="gnum">2</span>
         <img src="Strand.jpg" alt="Empfehlung 2">
       </a>
@@ -789,7 +793,7 @@ details p{margin:3px 0 0 0;font-size:.77rem;line-height:1.3;color:#1e293b}
       </text>
     </svg>
   </div>
-  </div>
+</div>
 <div id="f1" class="lb">
   <a href="#_" class="lb-bg"></a>
   <a href="#_" class="lb-x">
@@ -964,6 +968,7 @@ function startBgm(){
   updBgmLabel();
   const a=document.getElementById("bgm");
   if(a){
+    a.muted=false;
     if(!a.getAttribute("src"))a.setAttribute("src","musik.mp3");
     a.volume=1.0;
     a.play().catch(function(){});
@@ -975,7 +980,7 @@ function stopBgm(){
     localStorage.setItem("pab_bgm","off");
   }catch(e){}
   updBgmLabel();
-  releaseAudioSession();
+  hardKillAudio();
 }
 function toggleBgm(){
   if(bgmOn){stopBgm();}else{startBgm();}
@@ -1056,6 +1061,7 @@ function openNavTarget(el){
   const dest=el.getAttribute("data-href")||el.getAttribute("href");
   if(dest&&dest.charAt(0)!=="#"){
     navInProgress=true;
+    try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
     window.location.assign("./"+dest);
   }
   return false;
@@ -1073,6 +1079,7 @@ new Array("b1","b2","b3","b_feedback").forEach(function(id){
       if(dest&&dest.charAt(0)!=="#"){
         e.preventDefault();
         navInProgress=true;
+        try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
         window.location.assign("./"+dest);
       }
     });
@@ -1113,7 +1120,13 @@ new Array("b1","b2","b3","b_feedback").forEach(function(id){
   }
   try{
     localStorage.removeItem("pab_ok");
-    if(sessionStorage.getItem("pab_ok")==="1")unlock();
+    const hasNav=sessionStorage.getItem("talavo_nav")==="1";
+    sessionStorage.removeItem("talavo_nav");
+    if(hasNav&&sessionStorage.getItem("pab_ok")==="1"){
+      unlock();
+    }else{
+      lockPortal();
+    }
     const l=localStorage.getItem("pab_lang");
     if(l==="en")setLang("en");
   }catch(e){}
@@ -1161,35 +1174,36 @@ function installTalavoApp(){
     );
   }
 }
-function releaseAudioSession(){
+function hardKillAudio(){
   const a=document.getElementById("bgm");
   if(!a)return;
   a.pause();
+  a.muted=true;
+  a.currentTime=0;
   a.removeAttribute("src");
   a.load();
   if("mediaSession" in navigator){
     navigator.mediaSession.playbackState="none";
   }
 }
-window.addEventListener("pagehide",function(){
-  releaseAudioSession();
-  if(!navInProgress)lockPortal();
-});
-window.addEventListener("beforeunload",function(){
-  releaseAudioSession();
-  if(!navInProgress)lockPortal();
-});
+function handleAppHide(){
+  hardKillAudio();
+  if(!navInProgress){
+    lockPortal();
+  }
+}
+window.addEventListener("pagehide",handleAppHide);
+window.addEventListener("beforeunload",handleAppHide);
+window.addEventListener("freeze",handleAppHide);
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){
-    releaseAudioSession();
-    if(!navInProgress)lockPortal();
-  }else if(bgmOn){
-    const a=document.getElementById("bgm");
-    if(a){
-      a.setAttribute("src","musik.mp3");
-      a.volume=1.0;
-      a.play().catch(function(){});
-    }
+    handleAppHide();
+  }
+});
+window.addEventListener("pageshow",function(e){
+  if(e.persisted){
+    lockPortal();
+    hardKillAudio();
   }
 });
 if("serviceWorker" in navigator){
@@ -1198,6 +1212,10 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
+
+
+  
+
 
   
 
