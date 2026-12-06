@@ -64,8 +64,8 @@ html,body{
   position:fixed;
   inset:0;
   z-index:2000;
+  padding:20px 20px 18px 20px;
   box-sizing:border-box;
-  padding:16px 16px 7.5vh 16px;
   display:flex;
   align-items:flex-end;
   justify-content:center;
@@ -78,7 +78,7 @@ html,body{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 24%;
+  object-position:35% center;
   z-index:0;
   pointer-events:none;
   user-select:none
@@ -88,11 +88,8 @@ html,body{
   position:absolute;
   inset:0;
   z-index:1;
-  background:linear-gradient(
-    180deg,
-    rgba(7,25,48,.10) 0%,
-    rgba(7,25,48,.30) 58%,
-    rgba(7,25,48,.80) 100%
+  background:radial-gradient(
+    circle at center,rgba(7,25,48,.22) 0%,rgba(7,25,48,.76) 100%
   )
 }
 @keyframes orbitSmooth{
@@ -107,45 +104,45 @@ html,body{
 .w-stage{
   position:relative;
   z-index:2;
-  max-width:395px;
+  max-width:520px;
   width:100%;
-  padding:14px 16px;
-  border-radius:16px;
+  padding:20px 20px;
+  border-radius:20px;
   text-align:center;
-  background:rgba(10,34,66,.83);
+  background:rgba(10,34,66,.78);
   border:2px solid #7dd3fc;
-  box-shadow:0 14px 36px rgba(0,0,0,.75)
+  box-shadow:0 18px 46px rgba(0,0,0,.75)
 }
 .w-logo-box{
-  width:124px;
-  height:68px;
-  margin:0 auto 8px auto;
-  border-radius:10px;
+  width:180px;
+  height:100px;
+  margin:0 auto 12px auto;
+  border-radius:14px;
   overflow:hidden;
-  border:1.5px solid #bae6fd;
-  box-shadow:0 4px 12px rgba(0,0,0,.6);
+  border:2px solid #bae6fd;
+  box-shadow:0 6px 18px rgba(0,0,0,.6);
   background:#0a2a5e
 }
 .w-stage h2{
-  margin:0 0 4px 0;
+  margin:0 0 8px 0;
   color:#ffffff;
-  font-size:1.16rem;
+  font-size:1.5rem;
   font-weight:900;
-  text-shadow:0 2px 8px rgba(0,0,0,.85)
+  text-shadow:0 2px 10px rgba(0,0,0,.85)
 }
 .w-stage p{
-  margin:0 0 12px 0;
+  margin:0 0 16px 0;
   color:#e0f2fe;
-  font-size:.82rem;
-  line-height:1.35;
+  font-size:.94rem;
+  line-height:1.42;
   font-weight:bold;
-  text-shadow:0 1px 5px rgba(0,0,0,.85)
+  text-shadow:0 1px 6px rgba(0,0,0,.85)
 }
 .w-sub-en{
   display:block;
   color:#7dd3fc;
-  font-size:.76rem;
-  margin-top:2px
+  font-size:.86rem;
+  margin-top:4px
 }
 .wing-start-btn{
   position:relative;
@@ -153,28 +150,28 @@ html,body{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:10px;
   width:100%;
-  max-width:335px;
-  min-height:47px;
+  max-width:420px;
+  min-height:60px;
   margin:0 auto;
   box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;
-  border:2px solid #7dd3fc;
-  border-radius:13px;
-  padding:9px 15px;
-  font-size:.91rem;
+  border:2.5px solid #7dd3fc;
+  border-radius:16px;
+  padding:14px 22px;
+  font-size:1.05rem;
   font-weight:900;
   cursor:pointer;
   text-align:center;
   font-family:inherit;
-  box-shadow:0 8px 20px rgba(2,132,199,.6);
+  box-shadow:0 10px 26px rgba(2,132,199,.6);
   touch-action:manipulation;
   user-select:none
 }
 .wing-start-btn:hover{
-  box-shadow:0 12px 26px rgba(56,189,248,.85)
+  box-shadow:0 14px 30px rgba(56,189,248,.8)
 }
 .wing-btn-txt{
   position:relative;
@@ -187,10 +184,10 @@ html,body{
   top:0;
   left:0;
   margin:0;
-  font-size:.88rem;
+  font-size:.98rem;
   pointer-events:none;
   user-select:none;
-  offset-path:inset(4px round 10px);
+  offset-path:inset(5px round 12px);
   offset-rotate:auto 45deg;
   opacity:.92;
   animation:orbitSmooth 22s infinite linear;
@@ -450,6 +447,15 @@ label{
 }
 .sw-box.on .sw-knob{
   transform:translateX(18px)
+}
+.lcc-note{
+  background:#f0f9ff;
+  border:1px solid #bae6fd;
+  border-radius:7px;
+  padding:7px 10px;
+  font-size:.77rem;
+  color:#0f172a;
+  line-height:1.35
 }
 .bn{
   background:#eff6ff;
@@ -751,12 +757,12 @@ label{
   color:#fde047
 }
 @media(max-width:600px){
-  .welcome{padding-bottom:6vh}
-  .w-stage{max-width:340px;padding:11px 12px}
-  .w-logo-box{width:108px;height:60px}
-  .w-stage h2{font-size:1.04rem}
-  .w-stage p{font-size:.78rem}
-  .wing-start-btn{font-size:.86rem;padding:8px 12px}
+  .welcome{padding:12px 12px 14px 12px}
+  .w-stage{padding:16px 14px}
+  .w-logo-box{width:136px;height:76px}
+  .w-stage h2{font-size:1.22rem}
+  .w-stage p{font-size:.84rem}
+  .wing-start-btn{font-size:.94rem;padding:12px 14px}
   .hintbox{font-size:.86rem}
 }
 </style>
@@ -767,10 +773,12 @@ label{
 <input type="radio" name="lang" id="lang-en" class="state-inp">
 <audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <div class="welcome" id="wOverlay">
-  <img src="Flügel.jpg" alt="" class="welcome-bg-img" fetchpriority="high">
+  <img src="Flügel.jpg" alt="" class="welcome-bg-img"
+    fetchpriority="high" decoding="sync">
   <div class="w-stage">
     <div class="w-logo-box">
-      <svg class="talavo-svg" viewBox="0 0 360 200" preserveAspectRatio="none">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
         <rect width="360" height="200" fill="#0a2a5e"/>
         <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
         <text x="180" y="116" text-anchor="middle" fill="#ffffff"
@@ -783,7 +791,7 @@ label{
         </text>
       </svg>
     </div>
-    <h2>TALAVO Flugsuche!</h2>
+    <h2>✈️ TALAVO Flugsuche!</h2>
     <p>
       Starte jetzt deine weltweite Flugkonfiguration mit Hintergrundmusik.
       <span class="w-sub-en">
@@ -791,10 +799,10 @@ label{
       </span>
     </p>
     <button type="button" class="wing-start-btn" onclick="enterPortal()">
-      <span class="btn-p p1">✈️</span>
-      <span class="btn-p p2">✈️</span>
-      <span class="btn-p p3">✈️</span>
-      <span class="btn-p p4">✈️</span>
+      <span class="btn-p p1" aria-hidden="true">✈️</span>
+      <span class="btn-p p2" aria-hidden="true">✈️</span>
+      <span class="btn-p p3" aria-hidden="true">✈️</span>
+      <span class="btn-p p4" aria-hidden="true">✈️</span>
       <span class="wing-btn-txt">
         Flugsuche starten / Start Flight Search ➡️
       </span>
@@ -984,7 +992,7 @@ label{
       </span>
     </div>
   </div>
- <div class="card">
+  <div class="card">
     <div class="ct">
       <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
       <span class="en-txt">✈️ Layovers &amp; Airlines</span>
@@ -1002,7 +1010,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-        <div class="f">
+         <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 1</span>
             <span class="en-txt">Stopover 1</span>
@@ -1027,14 +1035,26 @@ label{
       </div>
       <div class="f">
         <label>
-          <span class="de-txt">Low-Cost-Airlines (Ein/Aus)</span>
-          <span class="en-txt">Low-Cost Airlines (On/Off)</span>
+          <span class="de-txt">💸 Low-Cost Airlines einbeziehen</span>
+          <span class="en-txt">💸 Include Low-Cost Airlines</span>
         </label>
         <div id="btnLowCost" class="sw-box" tabindex="0"
           onclick="toggleOpt('lowcost')">
           <span id="txtLowCost" class="sw-txt">Low-Cost: AUS</span>
           <span class="sw-track"><span class="sw-knob"></span></span>
         </div>
+      </div>
+      <div class="lcc-note">
+        <span class="de-txt">
+          🛫 <b>Sichere Low-Cost-Airlines (bei EIN auf Kayak &amp; Momondo):</b>
+          Inkl. Ryanair, easyJet, Wizz Air, Eurowings, AirAsia-Gruppe, Cebu
+          Pacific, VietJet Air, Scoot &amp; geprüfte Regional-Carrier.
+        </span>
+        <span class="en-txt">
+          🛫 <b>Safe Low-Cost Airlines (when ON at Kayak &amp; Momondo):</b>
+          Incl. Ryanair, easyJet, Wizz Air, Eurowings, AirAsia Group, Cebu
+          Pacific, VietJet Air, Scoot &amp; verified regional carriers.
+        </span>
       </div>
     </div>
   </div>
@@ -1108,197 +1128,195 @@ label{
 let calMode="hin",calY=2026,calM=11;
 let optNonStop=false,optStop1=false,optStop2=false,optLowCost=false;
 let bgmOn=false;
-const SAFE_LCC=[
-  "FR","U2","W6","EW","VY","DY","HV","PC","FZ","G9",
-  "AK","D7","Z2","FD","XJ","QZ","KT",
-  "5J","DG","2R","VJ","BL","VU","QH",
-  "TR","JQ","3K","MM","ZG","7C","LJ","TW","BX","6E","QP",
-  "9C","HO","KN","8L","JD","GS","PN","AQ","UQ"
-];
-const WORLD_AIRPORTS=[
-  ["FRA","Frankfurt am Main (Deutschland)"],
-  ["MUC","München (Deutschland)"],
-  ["BER","Berlin Brandenburg (Deutschland)"],
-  ["DUS","Düsseldorf (Deutschland)"],
-  ["HAM","Hamburg (Deutschland)"],
-  ["LEJ","Leipzig / Halle (Deutschland)"],
-  ["FMO","Münster / Osnabrück (Deutschland)"],
-  ["DTM","Dortmund (Deutschland)"],
-  ["CGN","Köln / Bonn (Deutschland)"],
-  ["STR","Stuttgart (Deutschland)"],
-  ["HAJ","Hannover (Deutschland)"],
-  ["BRE","Bremen (Deutschland)"],
-  ["NUE","Nürnberg (Deutschland)"],
-  ["DRS","Dresden (Deutschland)"],
-  ["FMM","Memmingen / Allgäu (Deutschland)"],
-  ["VIE","Wien / Vienna (Österreich)"],
-  ["SZG","Salzburg (Österreich)"],
-  ["INN","Innsbruck (Österreich)"],
-  ["ZRH","Zürich (Schweiz)"],
-  ["GVA","Genf / Geneva (Schweiz)"],
-  ["BSL","Basel / Mulhouse (Schweiz)"],
-  ["AMS","Amsterdam (Niederlande)"],
-  ["BRU","Brüssel (Belgien)"],
-  ["LHR","London Heathrow (Großbritannien)"],
-  ["LGW","London Gatwick (Großbritannien)"],
-  ["MAN","Manchester (Großbritannien)"],
-  ["DUB","Dublin (Irland)"],
-  ["CDG","Paris Charles de Gaulle (Frankreich)"],
-  ["NCE","Nizza / Côte d'Azur (Frankreich)"],
-  ["MAD","Madrid (Spanien)"],
-  ["BCN","Barcelona (Spanien)"],
-  ["PMI","Palma de Mallorca (Spanien)"],
-  ["IBZ","Ibiza (Spanien)"],
-  ["AGP","Málaga / Costa del Sol (Spanien)"],
-  ["ALC","Alicante (Spanien)"],
-  ["LPA","Gran Canaria (Kanaren)"],
-  ["TFS","Teneriffa Süd (Kanaren)"],
-  ["ACE","Lanzarote (Kanaren)"],
-  ["FUE","Fuerteventura (Kanaren)"],
-  ["LIS","Lissabon (Portugal)"],
-  ["OPO","Porto (Portugal)"],
-  ["FAO","Faro / Algarve (Portugal)"],
-  ["FNC","Funchal / Madeira (Portugal)"],
-  ["FCO","Rom Fiumicino (Italien)"],
-  ["MXP","Mailand Malpensa (Italien)"],
-  ["VCE","Venedig (Italien)"],
-  ["NAP","Neapel (Italien)"],
-  ["CTA","Catania / Sizilien (Italien)"],
-  ["OLB","Olbia / Sardinien (Italien)"],
-  ["ATH","Athen (Griechenland)"],
-  ["HER","Heraklion / Kreta (Griechenland)"],
-  ["RHO","Rhodos (Griechenland)"],
-  ["KGS","Kos (Griechenland)"],
-  ["CFU","Korfu (Griechenland)"],
-  ["JTR","Santorin (Griechenland)"],
-  ["PFO","Paphos (Zypern)"],
-  ["LCA","Larnaka (Zypern)"],
-  ["MLA","Malta (Malta)"],
-  ["IST","Istanbul (Türkei)"],
-  ["AYT","Antalya (Türkei)"],
-  ["ADB","Izmir (Türkei)"],
-  ["CPH","Kopenhagen (Dänemark)"],
-  ["ARN","Stockholm Arlanda (Schweden)"],
-  ["OSL","Oslo (Norwegen)"],
-  ["HEL","Helsinki (Finnland)"],
-  ["WAW","Warschau (Polen)"],
-  ["PRG","Prag (Tschechien)"],
-  ["BUD","Budapest (Ungarn)"],
-  ["SPU","Split (Kroatien)"],
-  ["DBV","Dubrovnik (Kroatien)"],
-  ["DXB","Dubai (VAE)"],
-  ["AUH","Abu Dhabi (VAE)"],
-  ["DOH","Doha (Katar)"],
-  ["MCT","Maskat (Oman)"],
-  ["MNL","Manila Ninoy Aquino (Philippinen)"],
-  ["CRK","Clark / Angeles (Philippinen)"],
-  ["CEB","Cebu Mactan (Philippinen)"],
-  ["PAG","Pagadian (Philippinen)"],
-  ["DGT","Dumaguete (Philippinen)"],
-  ["MPH","Boracay / Caticlan (Philippinen)"],
-  ["KLO","Kalibo / Boracay (Philippinen)"],
-  ["PPS","Puerto Princesa / Palawan (Philippinen)"],
-  ["ENI","El Nido / Palawan (Philippinen)"],
-  ["USU","Coron / Busuanga (Philippinen)"],
-  ["TAG","Panglao / Bohol (Philippinen)"],
-  ["DVO","Davao (Philippinen)"],
-  ["ZAM","Zamboanga (Philippinen)"],
-  ["GES","General Santos (Philippinen)"],
-  ["BXU","Butuan (Philippinen)"],
-  ["CGY","Cagayan de Oro (Philippinen)"],
-  ["TAC","Tacloban (Philippinen)"],
-  ["IAO","Siargao (Philippinen)"],
-  ["ILO","Iloilo (Philippinen)"],
-  ["BCD","Bacolod (Philippinen)"]
-];
-const MORE_AIRPORTS=[
-  ["BKK","Bangkok Suvarnabhumi (Thailand)"],
-  ["DMK","Bangkok Don Mueang (Thailand)"],
-  ["UTP","Pattaya / U-Tapao (Thailand)"],
-  ["HKT","Phuket (Thailand)"],
-  ["CNX","Chiang Mai (Thailand)"],
-  ["USM","Koh Samui (Thailand)"],
-  ["KBV","Krabi (Thailand)"],
-  ["SGN","Ho-Chi-Minh-Stadt / Saigon (Vietnam)"],
-  ["HAN","Hanoi (Vietnam)"],
-  ["DAD","Da Nang (Vietnam)"],
-  ["PQC","Phu Quoc (Vietnam)"],
-  ["CXR","Nha Trang (Vietnam)"],
-  ["SIN","Singapur Changi (Singapur)"],
-  ["KUL","Kuala Lumpur (Malaysia)"],
-  ["PEN","Penang (Malaysia)"],
-  ["LGK","Langkawi (Malaysia)"],
-  ["CGK","Jakarta (Indonesien)"],
-  ["DPS","Denpasar / Bali (Indonesien)"],
-  ["LOP","Lombok (Indonesien)"],
-  ["PNH","Phnom Penh (Kambodscha)"],
-  ["SAI","Siem Reap / Angkor (Kambodscha)"],
-  ["HKG","Hongkong (China)"],
-  ["MFM","Macau (China)"],
-  ["PEK","Peking Capital (China)"],
-  ["PKX","Peking Daxing (China)"],
-  ["PVG","Shanghai Pudong (China)"],
-  ["CAN","Guangzhou / Kanton (China)"],
-  ["SZX","Shenzhen (China)"],
-  ["CTU","Chengdu (China)"],
-  ["CKG","Chongqing (China)"],
-  ["XIY","Xi'an (China)"],
-  ["SYX","Sanya / Hainan (China)"],
-  ["TPE","Taipeh Taoyuan (Taiwan)"],
-  ["HND","Tokio Haneda (Japan)"],
-  ["NRT","Tokio Narita (Japan)"],
-  ["KIX","Osaka Kansai (Japan)"],
-  ["ICN","Seoul Incheon (Südkorea)"],
-  ["PUS","Busan (Südkorea)"],
-  ["DEL","Neu-Delhi (Indien)"],
-  ["BOM","Mumbai / Bombay (Indien)"],
-  ["GOI","Goa (Indien)"],
-  ["CMB","Colombo (Sri Lanka)"],
-  ["MLE","Malé (Malediven)"],
-  ["KTM","Kathmandu (Nepal)"],
-  ["JFK","New York JFK (USA)"],
-  ["EWR","New York Newark (USA)"],
-  ["LAX","Los Angeles (USA)"],
-  ["SFO","San Francisco (USA)"],
-  ["MIA","Miami (USA)"],
-  ["MCO","Orlando (USA)"],
-  ["LAS","Las Vegas (USA)"],
-  ["ORD","Chicago O'Hare (USA)"],
-  ["BOS","Boston (USA)"],
-  ["IAD","Washington Dulles (USA)"],
-  ["HNL","Honolulu / Hawaii (USA)"],
-  ["YYZ","Toronto Pearson (Kanada)"],
-  ["YVR","Vancouver (Kanada)"],
-  ["YUL","Montreal (Kanada)"],
-  ["YYC","Calgary (Kanada)"],
-  ["CUN","Cancún (Mexiko)"],
-  ["MEX","Mexiko-Stadt (Mexiko)"],
-  ["PUJ","Punta Cana (Dom. Republik)"],
-  ["HAV","Havanna (Kuba)"],
-  ["GRU","São Paulo (Brasilien)"],
-  ["GIG","Rio de Janeiro (Brasilien)"],
-  ["EZE","Buenos Aires (Argentinien)"],
-  ["BOG","Bogotá (Kolumbien)"],
-  ["LIM","Lima (Peru)"],
-  ["SCL","Santiago de Chile (Chile)"],
-  ["CPT","Kapstadt (Südafrika)"],
-  ["JNB","Johannesburg (Südafrika)"],
-  ["CAI","Kairo (Ägypten)"],
-  ["HRG","Hurghada (Ägypten)"],
-  ["RMF","Marsa Alam (Ägypten)"],
-  ["RAK","Marrakesch (Marokko)"],
-  ["NBO","Nairobi (Kenia)"],
-  ["ZNZ","Sansibar (Tansania)"],
-  ["MRU","Mauritius (Mauritius)"],
-  ["SEZ","Mahé (Seychellen)"],
-  ["SYD","Sydney (Australien)"],
-  ["MEL","Melbourne (Australien)"],
-  ["BNE","Brisbane (Australien)"],
-  ["PER","Perth (Australien)"],
-  ["AKL","Auckland (Neuseeland)"],
-  ["NAN","Nadi (Fidschi)"]
-];
-const ALL_AIRPORTS=WORLD_AIRPORTS.concat(MORE_AIRPORTS);
+const SAFE_LCC=(
+  "FR,U2,W6,EW,VY,DY,HV,PC,FZ,G9,"+
+  "AK,D7,Z2,FD,XJ,QZ,KT,"+
+  "5J,DG,2R,VJ,BL,VU,QH,"+
+  "TR,JQ,3K,MM,ZG,7C,LJ,TW,BX,6E,QP,"+
+  "9C,HO,KN,8L,JD,GS,PN,AQ,UQ"
+).split(",");
+const WORLD_RAW=
+  "FRA|Frankfurt am Main (Deutschland);"+
+  "MUC|München (Deutschland);"+
+  "BER|Berlin Brandenburg (Deutschland);"+
+  "DUS|Düsseldorf (Deutschland);"+
+  "HAM|Hamburg (Deutschland);"+
+  "LEJ|Leipzig / Halle (Deutschland);"+
+  "FMO|Münster / Osnabrück (Deutschland);"+
+  "DTM|Dortmund (Deutschland);"+
+  "CGN|Köln / Bonn (Deutschland);"+
+  "STR|Stuttgart (Deutschland);"+
+  "HAJ|Hannover (Deutschland);"+
+  "BRE|Bremen (Deutschland);"+
+  "NUE|Nürnberg (Deutschland);"+
+  "DRS|Dresden (Deutschland);"+
+  "FMM|Memmingen / Allgäu (Deutschland);"+
+  "VIE|Wien / Vienna (Österreich);"+
+  "SZG|Salzburg (Österreich);"+
+  "INN|Innsbruck (Österreich);"+
+  "ZRH|Zürich (Schweiz);"+
+  "GVA|Genf / Geneva (Schweiz);"+
+  "BSL|Basel / Mulhouse (Schweiz);"+
+  "AMS|Amsterdam (Niederlande);"+
+  "BRU|Brüssel (Belgien);"+
+  "LHR|London Heathrow (Großbritannien);"+
+  "LGW|London Gatwick (Großbritannien);"+
+  "MAN|Manchester (Großbritannien);"+
+  "DUB|Dublin (Irland);"+
+  "CDG|Paris Charles de Gaulle (Frankreich);"+
+  "NCE|Nizza / Côte d'Azur (Frankreich);"+
+  "MAD|Madrid (Spanien);"+
+  "BCN|Barcelona (Spanien);"+
+  "PMI|Palma de Mallorca (Spanien);"+
+  "IBZ|Ibiza (Spanien);"+
+  "AGP|Málaga / Costa del Sol (Spanien);"+
+  "ALC|Alicante (Spanien);"+
+  "LPA|Gran Canaria (Kanaren);"+
+  "TFS|Teneriffa Süd (Kanaren);"+
+  "ACE|Lanzarote (Kanaren);"+
+  "FUE|Fuerteventura (Kanaren);"+
+  "LIS|Lissabon (Portugal);"+
+  "OPO|Porto (Portugal);"+
+  "FAO|Faro / Algarve (Portugal);"+
+  "FNC|Funchal / Madeira (Portugal);"+
+  "FCO|Rom Fiumicino (Italien);"+
+  "MXP|Mailand Malpensa (Italien);"+
+  "VCE|Venedig (Italien);"+
+  "NAP|Neapel (Italien);"+
+  "CTA|Catania / Sizilien (Italien);"+
+  "OLB|Olbia / Sardinien (Italien);"+
+  "ATH|Athen (Griechenland);"+
+  "HER|Heraklion / Kreta (Griechenland);"+
+  "RHO|Rhodos (Griechenland);"+
+  "KGS|Kos (Griechenland);"+
+  "CFU|Korfu (Griechenland);"+
+  "JTR|Santorin (Griechenland);"+
+  "PFO|Paphos (Zypern);"+
+  "LCA|Larnaka (Zypern);"+
+  "MLA|Malta (Malta);"+
+  "IST|Istanbul (Türkei);"+
+  "AYT|Antalya (Türkei);"+
+  "ADB|Izmir (Türkei);"+
+  "CPH|Kopenhagen (Dänemark);"+
+  "ARN|Stockholm Arlanda (Schweden);"+
+  "OSL|Oslo (Norwegen);"+
+  "HEL|Helsinki (Finnland);"+
+  "WAW|Warschau (Polen);"+
+  "PRG|Prag (Tschechien);"+
+  "BUD|Budapest (Ungarn);"+
+  "SPU|Split (Kroatien);"+
+  "DBV|Dubrovnik (Kroatien);"+
+  "DXB|Dubai (VAE);"+
+  "AUH|Abu Dhabi (VAE);"+
+  "DOH|Doha (Katar);"+
+  "MCT|Maskat (Oman);"+
+  "MNL|Manila Ninoy Aquino (Philippinen);"+
+  "CRK|Clark / Angeles (Philippinen);"+
+  "CEB|Cebu Mactan (Philippinen);"+
+  "PAG|Pagadian (Philippinen);"+
+  "DGT|Dumaguete (Philippinen);"+
+  "MPH|Boracay / Caticlan (Philippinen);"+
+  "KLO|Kalibo / Boracay (Philippinen);"+
+  "PPS|Puerto Princesa / Palawan (Philippinen);"+
+  "ENI|El Nido / Palawan (Philippinen);"+
+  "USU|Coron / Busuanga (Philippinen);"+
+  "TAG|Panglao / Bohol (Philippinen);"+
+  "DVO|Davao (Philippinen);"+
+  "ZAM|Zamboanga (Philippinen);"+
+  "GES|General Santos (Philippinen);"+
+  "BXU|Butuan (Philippinen);"+
+  "CGY|Cagayan de Oro (Philippinen);"+
+  "TAC|Tacloban (Philippinen);"+
+  "IAO|Siargao (Philippinen);"+
+  "ILO|Iloilo (Philippinen);"+
+  "BCD|Bacolod (Philippinen);";
+const MORE_RAW=
+  "BKK|Bangkok Suvarnabhumi (Thailand);"+
+  "DMK|Bangkok Don Mueang (Thailand);"+
+  "UTP|Pattaya / U-Tapao (Thailand);"+
+  "HKT|Phuket (Thailand);"+
+  "CNX|Chiang Mai (Thailand);"+
+  "USM|Koh Samui (Thailand);"+
+  "KBV|Krabi (Thailand);"+
+  "SGN|Ho-Chi-Minh-Stadt / Saigon (Vietnam);"+
+  "HAN|Hanoi (Vietnam);"+
+  "DAD|Da Nang (Vietnam);"+
+  "PQC|Phu Quoc (Vietnam);"+
+  "CXR|Nha Trang (Vietnam);"+
+  "SIN|Singapur Changi (Singapur);"+
+  "KUL|Kuala Lumpur (Malaysia);"+
+  "PEN|Penang (Malaysia);"+
+  "LGK|Langkawi (Malaysia);"+
+  "CGK|Jakarta (Indonesien);"+
+  "DPS|Denpasar / Bali (Indonesien);"+
+  "LOP|Lombok (Indonesien);"+
+  "PNH|Phnom Penh (Kambodscha);"+
+  "SAI|Siem Reap / Angkor (Kambodscha);"+
+  "HKG|Hongkong (China);"+
+  "MFM|Macau (China);"+
+  "PEK|Peking Capital (China);"+
+  "PKX|Peking Daxing (China);"+
+  "PVG|Shanghai Pudong (China);"+
+  "CAN|Guangzhou / Kanton (China);"+
+  "SZX|Shenzhen (China);"+
+  "CTU|Chengdu (China);"+
+  "CKG|Chongqing (China);"+
+  "XIY|Xi'an (China);"+
+  "SYX|Sanya / Hainan (China);"+
+  "TPE|Taipeh Taoyuan (Taiwan);"+
+  "HND|Tokio Haneda (Japan);"+
+  "NRT|Tokio Narita (Japan);"+
+  "KIX|Osaka Kansai (Japan);"+
+  "ICN|Seoul Incheon (Südkorea);"+
+  "PUS|Busan (Südkorea);"+
+  "DEL|Neu-Delhi (Indien);"+
+  "BOM|Mumbai / Bombay (Indien);"+
+  "GOI|Goa (Indien);"+
+  "CMB|Colombo (Sri Lanka);"+
+  "MLE|Malé (Malediven);"+
+  "KTM|Kathmandu (Nepal);"+
+  "JFK|New York JFK (USA);"+
+  "EWR|New York Newark (USA);"+
+  "LAX|Los Angeles (USA);"+
+  "SFO|San Francisco (USA);"+
+  "MIA|Miami (USA);"+
+  "MCO|Orlando (USA);"+
+  "LAS|Las Vegas (USA);"+
+  "ORD|Chicago (USA);"+
+  "BOS|Boston (USA);"+
+  "IAD|Washington (USA);"+
+  "HNL|Honolulu / Hawaii (USA);"+
+  "YYZ|Toronto (Kanada);"+
+  "YVR|Vancouver (Kanada);"+
+  "YUL|Montreal (Kanada);"+
+  "YYC|Calgary (Kanada);"+
+  "CUN|Cancún (Mexiko);"+
+  "MEX|Mexiko-Stadt (Mexiko);"+
+  "PUJ|Punta Cana (Dom. Republik);"+
+  "HAV|Havanna (Kuba);"+
+  "GRU|São Paulo (Brasilien);"+
+  "GIG|Rio de Janeiro (Brasilien);"+
+  "EZE|Buenos Aires (Argentinien);"+
+  "BOG|Bogotá (Kolumbien);"+
+  "LIM|Lima (Peru);"+
+  "SCL|Santiago de Chile (Chile);"+
+  "CPT|Kapstadt (Südafrika);"+
+  "JNB|Johannesburg (Südafrika);"+
+  "CAI|Kairo (Ägypten);"+
+  "HRG|Hurghada (Ägypten);"+
+  "RMF|Marsa Alam (Ägypten);"+
+  "RAK|Marrakesch (Marokko);"+
+  "NBO|Nairobi (Kenia);"+
+  "ZNZ|Sansibar (Tansania);"+
+  "MRU|Mauritius (Mauritius);"+
+  "SEZ|Seychellen (Seychellen);"+
+  "SYD|Sydney (Australien);"+
+  "MEL|Melbourne (Australien);"+
+  "BNE|Brisbane (Australien);"+
+  "PER|Perth (Australien);"+
+  "AKL|Auckland (Neuseeland);"+
+  "NAN|Nadi / Fidschi (Fidschi)";
+const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW).split(";");
 const CITY_TO_IATA={
   "frankfurt":"FRA","muenchen":"MUC","munchen":"MUC","munich":"MUC",
   "berlin":"BER","duesseldorf":"DUS","dusseldorf":"DUS","hamburg":"HAM",
@@ -1468,7 +1486,7 @@ function todayIso(){
 function fmtDisp(iso){
   if(!iso)return "";
   const p=iso.split("-");
-  return p.length===3?(p[2]+"."+p[1]+"."+p[0]):iso;
+  return p.length===3?(p.at(2)+"."+p.at(1)+"."+p.at(0)):iso;
 }
 function updDateDisplays(){
   byId("hinDisp").value=fmtDisp(byId("hin").value);
@@ -1495,8 +1513,8 @@ function openCal(mode){
   calMode=mode;
   const base=(byId(mode).value||byId("hin").value||todayIso());
   const p=base.split("-");
-  calY=parseInt(p[0],10);
-  calM=parseInt(p[1],10)-1;
+  calY=parseInt(p.at(0),10);
+  calM=parseInt(p.at(1),10)-1;
   renderCal();
   byId("calPop").classList.add("open");
 }
@@ -1536,7 +1554,7 @@ function renderCal(){
     :"Januar,Februar,März,April,Mai,Juni,Juli,August,"+
      "September,Oktober,November,Dezember";
   const mArr=mStr.split(",");
-  byId("calTitle").textContent=mArr[calM]+" "+calY;
+  byId("calTitle").textContent=mArr.at(calM)+" "+calY;
   byId("calSub").textContent=(calMode==="hin")
     ?(e?"Select Departure Date":"Hinflug-Datum wählen")
     :(e?"Select Return Date":"Rückflug-Datum wählen");
@@ -1619,7 +1637,10 @@ function filterIataList(){
   res.textContent="";
   let count=0;
   for(let i=0;i<ALL_AIRPORTS.length;i++){
-    const code=ALL_AIRPORTS[i][0],name=ALL_AIRPORTS[i][1];
+    const entry=ALL_AIRPORTS.at(i);
+    if(!entry)continue;
+    const parts=entry.split("|");
+    const code=parts.at(0),name=parts.at(1);
     if(!q||normTxt(code+" "+name).indexOf(q)!==-1){
       const row=document.createElement("div");
       row.className="iata-item";
@@ -1674,13 +1695,17 @@ function cleanIata(val){
   const raw=(val||"").trim();
   if(!raw)return "";
   const mCode=raw.match(/^([A-Za-z]{3})(?:\b|\s|-)/);
-  if(mCode&&raw.length===3)return mCode[1].toUpperCase();
-  if(mCode&&raw.indexOf("-")>0)return mCode[1].toUpperCase();
+  if(mCode&&raw.length===3)return mCode.at(1).toUpperCase();
+  if(mCode&&raw.indexOf("-")>0)return mCode.at(1).toUpperCase();
   const norm=normTxt(raw);
-  if(CITY_TO_IATA[norm])return CITY_TO_IATA[norm];
+  const exact=Object.getOwnPropertyDescriptor(CITY_TO_IATA,norm);
+  if(exact)return exact.value;
   const keys=Object.keys(CITY_TO_IATA);
   for(let i=0;i<keys.length;i++){
-    if(norm.indexOf(keys[i])!==-1)return CITY_TO_IATA[keys[i]];
+    const k=keys.at(i);
+    if(norm.indexOf(k)!==-1){
+      return Object.getOwnPropertyDescriptor(CITY_TO_IATA,k).value;
+    }
   }
   const letters=raw.replace(/[^A-Za-z]/g,"").toUpperCase();
   return letters.length===3?letters:"";
@@ -1689,7 +1714,7 @@ function cleanCityLabel(val){
   const raw=(val||"").trim();
   if(!raw)return "";
   const mFull=raw.match(/^[A-Za-z]{3}\s*-\s*([^(]+)/);
-  if(mFull)return mFull[1].trim();
+  if(mFull)return mFull.at(1).trim();
   return raw;
 }
 function skyDate(d){
@@ -1698,12 +1723,12 @@ function skyDate(d){
 function deDate(d){
   if(!d)return "";
   const p=d.split("-");
-  return p.length===3?(p[2]+"/"+p[1]+"/"+p[0]):"";
+  return p.length===3?(p.at(2)+"/"+p.at(1)+"/"+p.at(0)):"";
 }
 function enDate(d){
   if(!d)return "";
   const p=d.split("-");
-  return p.length===3?(p[1]+"/"+p[2]+"/"+p[0]):"";
+  return p.length===3?(p.at(1)+"/"+p.at(2)+"/"+p.at(0)):"";
 }
 function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const e=isEn();
@@ -1735,7 +1760,7 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
         :("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
     u+="/"+pax+"adults?sort=bestflight_a";
-    const fs=[];
+    const fs=new Array();
     if(directOnly)fs.push("stops=0");
     else if(optStop1&&!optStop2)fs.push("stops=1");
     else if(optStop2&&!optStop1)fs.push("stops=2");
@@ -1860,7 +1885,7 @@ function restoreState(){
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     const savedBgm=localStorage.getItem("pab_bgm");
     if(savedBgm==="off")bgmPref="off";
-    const keys=["von","nach","hin","rueck","pax"];
+    const keys="von;nach;hin;rueck;pax".split(";");
     keys.forEach(function(k){
       const v=localStorage.getItem("fyt_"+k);
       if(v&&byId(k))byId(k).value=v;
@@ -1880,5 +1905,34 @@ restoreState();
 </html>
 
 
+
   
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+
+
+
+  
+
+
+
+  
+
+
+
   
