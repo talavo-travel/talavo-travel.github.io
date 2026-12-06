@@ -143,15 +143,20 @@ body{
 }
 .row{
   display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;
-  margin:0;padding:0;flex:0 0 auto;align-items:stretch;background:#ffffff
+  margin:0;padding:0;flex:1;min-height:0;
+  align-items:stretch;background:#ffffff
 }
 @media(max-width:780px){
-  .row{grid-template-columns:1fr}
+  body{height:auto}
+  .row{grid-template-columns:1fr;flex:0 0 auto}
 }
 .card{
   box-sizing:border-box;border:1px solid #cbd5e1;border-top:none;
   border-radius:0;padding:9px 12px;background:#ffffff;
   display:flex;flex-direction:column;justify-content:space-between
+}
+.card > div:first-child{
+  flex:1;display:flex;flex-direction:column;justify-content:space-around
 }
 @media(max-width:780px){
   .card{border-left:none;border-right:none}
@@ -344,15 +349,15 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
 }
 .bb{
-  width:100%;box-sizing:border-box;
+  width:100%;box-sizing:border-box;flex-shrink:0;
   display:flex;flex-direction:column;
   border-top:1px solid #cbd5e1;background:#ffffff;
-  border-radius:0;padding:12px;margin:0;gap:10px
+  border-radius:0;padding:10px 12px;margin:0;gap:8px
 }
 .hintbox{
   display:block;background:#0f2942;color:#f8fafc;
   border:3px solid #991b1b;border-left:7px solid #dc2626;border-radius:8px;
-  padding:12px 16px;font-size:.94rem;line-height:1.45;
+  padding:10px 14px;font-size:.92rem;line-height:1.4;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{color:#fde047}
@@ -526,7 +531,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
             placeholder="z.B. Pattaya, Pagadian" oninput="updLinks()">
         </div>
       </div>
-      <div class="grid2">
+       <div class="grid2">
         <div class="f req">
           <label for="hinDisp">
             <span class="de-txt">📅 Hinflug-Datum</span>
@@ -596,7 +601,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       </span>
     </div>
   </div>
-   <div class="card">
+  <div class="card">
     <div class="ct">
       <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
       <span class="en-txt">✈️ Layovers &amp; Airlines</span>
@@ -614,7 +619,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-        <div class="f">
+<div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 1</span>
             <span class="en-txt">Stopover 1</span>
@@ -662,8 +667,8 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       </div>
     </div>
   </div>
-  </div>
-  <div class="bb">
+</div>
+<div class="bb">
   <div class="port-grid">
     <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">
       🔍 Skyscanner
@@ -692,7 +697,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       🔍 Expedia
     </a>
   </div>
-  <div class="hintbox">
+<div class="hintbox">
     <span class="de-txt">
       <strong>ℹ️ Wichtiger Hinweis zur Datenübergabe:</strong>
       <strong>Direkt übernommen werden:</strong> Abflug, Ziel (auch kleinere
@@ -859,7 +864,8 @@ const WORLD_RAW=
   "DPS|Denpasar / Bali (Indonesien);"+
   "LOP|Lombok (Indonesien);"+
   "PNH|Phnom Penh (Kambodscha);"+
-  "SAI|Siem Reap / Angkor (Kambodscha);"+
+  "SAI|Siem Reap / Angkor (Kambodscha);";
+  const EXTRA_RAW=
   "HKG|Hongkong (China);"+
   "MFM|Macau (China);"+
   "PEK|Peking Capital (China);"+
@@ -887,8 +893,7 @@ const WORLD_RAW=
   "EWR|New York Newark (USA);"+
   "LAX|Los Angeles (USA);"+
   "SFO|San Francisco (USA);"+
-  "MIA|Miami (USA);";
-  const EXTRA_RAW=
+  "MIA|Miami (USA);"+
   "MCO|Orlando (USA);"+
   "LAS|Las Vegas (USA);"+
   "ORD|Chicago (USA);"+
@@ -926,7 +931,7 @@ const WORLD_RAW=
   "AKL|Auckland (Neuseeland);"+
   "NAN|Nadi / Fidschi (Fidschi)";
 const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW+EXTRA_RAW).split(";");
-const CITY_TO_IATA={
+  const CITY_TO_IATA={
   "frankfurt":"FRA","muenchen":"MUC","munchen":"MUC","munich":"MUC",
   "berlin":"BER","duesseldorf":"DUS","dusseldorf":"DUS","hamburg":"HAM",
   "leipzig":"LEJ","halle":"LEJ","muenster":"FMO","munster":"FMO",
@@ -960,7 +965,7 @@ const CITY_TO_IATA={
   "general santos":"GES","butuan":"BXU","cagayan de oro":"CGY",
   "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD"
 };
-const MORE_CITIES={
+  const MORE_CITIES={
   "bangkok":"BKK","pattaya":"UTP","rayong":"UTP","koh chang":"UTP",
   "phuket":"HKT","chiang mai":"CNX","koh samui":"USM","samui":"USM",
   "krabi":"KBV","saigon":"SGN","ho chi minh":"SGN","hanoi":"HAN",
@@ -1201,7 +1206,7 @@ function renderCal(){
   byId("calSub").textContent=(calMode==="hin")
     ?(e?"Select Departure Date":"Hinflug-Datum wählen")
     :(e?"Select Return Date":"Rückflug-Datum wählen");
-const wk=byId("calWk");
+  const wk=byId("calWk");
   wk.textContent="";
   (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So")
     .split(",").forEach(function(w){
@@ -1556,8 +1561,9 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </body>
 </html>
 
-
   
 
+
+        
 
   
