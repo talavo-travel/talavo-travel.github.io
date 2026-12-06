@@ -1010,7 +1010,7 @@ label{
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-         <div class="f">
+        <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 1</span>
             <span class="en-txt">Stopover 1</span>
@@ -1900,19 +1900,15 @@ function restoreState(){
   updLinks();
 }
 restoreState();
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js");
+}
 </script>
 </body>
 </html>
 
-
-
   
 
-
-  
-
-
-  
 
 
   
@@ -1922,17 +1918,5 @@ restoreState();
 
 
   
-
-
-
-
-
-  
-
-
-
-  
-
-
 
   
