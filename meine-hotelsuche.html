@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport"
   content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f2942">
+<link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
 <link rel="apple-touch-icon" href="TALAVO-Logo.png">
-<title>🏨 TALAVO Hotelsuche &amp; Unterkünfte</title>
+<title id="pgTit">🏨 TALAVO Meine Hotelsuche PRO</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html{
@@ -18,27 +18,9 @@ html{
 body{
   margin:0;padding:0;width:100%;max-width:100vw;
   min-height:100dvh;height:100dvh;
-  display:flex;flex-direction:column;
   background:#ffffff;font-family:sans-serif;color:var(--t);
-  box-sizing:border-box;gap:0;overflow-x:hidden
-}
-.state-inp{position:fixed;opacity:0;pointer-events:none}
-#enter-chk:checked ~ .welcome{display:none}
-.en-txt,.svg-en{display:none}
-#lang-en:checked ~ .hdr .de-txt,
-#lang-en:checked ~ .row .de-txt,
-#lang-en:checked ~ .bb .de-txt,
-#lang-en:checked ~ .welcome .svg-de,
-#lang-en:checked ~ .hdr .svg-de{display:none}
-#lang-en:checked ~ .hdr .en-txt,
-#lang-en:checked ~ .row .en-txt,
-#lang-en:checked ~ .bb .en-txt,
-#lang-en:checked ~ .welcome .svg-en,
-#lang-en:checked ~ .hdr .svg-en{display:inline}
-#lang-de:checked ~ .hdr .flg-de,
-#lang-en:checked ~ .hdr .flg-en{
-  background:#0284c7;border-color:#7dd3fc;
-  box-shadow:0 0 8px rgba(125,211,252,.5)
+  box-sizing:border-box;display:flex;flex-direction:column;
+  gap:0;overflow-x:hidden
 }
 .welcome{
   position:fixed;inset:0;z-index:2000;
@@ -93,7 +75,9 @@ body{
   box-shadow:0 10px 26px rgba(2,132,199,.6);
   touch-action:manipulation;user-select:none
 }
-.wing-start-btn:hover{box-shadow:0 14px 30px rgba(56,189,248,.8)}
+.wing-start-btn:hover{
+  box-shadow:0 14px 30px rgba(56,189,248,.8)
+}
 .wing-btn-txt{
   position:relative;z-index:3;pointer-events:none;
   white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.6)
@@ -108,39 +92,47 @@ body{
 .btn-p.p2{animation-delay:-5.5s}
 .btn-p.p3{animation-delay:-11s}
 .btn-p.p4{animation-delay:-16.5s}
+@media(max-width:600px){
+  .welcome{padding:12px 12px 14px 12px}
+  .w-stage{padding:16px 14px}
+  .w-logo-box{width:136px;height:76px}
+  .w-stage h2{font-size:1.22rem}
+  .w-stage p{font-size:.84rem}
+  .wing-start-btn{font-size:.9rem;padding:12px 10px}
+}
 .hdr{
   display:flex;justify-content:space-between;align-items:center;
   background:#0f2942;padding:8px 12px;border-radius:0;margin:0;
   width:100%;box-sizing:border-box;border-bottom:2px solid #0284c7;
   flex-wrap:wrap;gap:6px;flex-shrink:0
 }
+.tit-box{
+  display:flex;align-items:center;gap:9px
+}
+.hdr-logo{
+  width:62px;height:35px;border-radius:7px;overflow:hidden;
+  flex-shrink:0;background:#0a2a5e;border:1px solid #38bdf8
+}
 .tit{font-weight:bold;color:#fff;font-size:1.08rem;margin:0}
 .cp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .seg{
-  font-size:.69rem;padding:4px 8px;border-radius:6px;font-weight:bold;
-  color:#fff;text-transform:uppercase;background:#0284c7;
-  text-decoration:none;border:1px solid #38bdf8;white-space:nowrap
+  font-size:.69rem;padding:5px 8px;border-radius:6px;
+  font-weight:bold;color:#fff;text-transform:uppercase;
+  background:#0284c7;text-decoration:none;border:1px solid #38bdf8;
+  white-space:nowrap
 }
-.seg.nav{background:#1e40af}
-.seg.upg{background:#0369a1}
+.seg.nav{background:#1e40af;padding:5px 8px}
+.seg.upg{background:#0369a1;padding:5px 8px}
 .seg.act{
   background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
-  border:2px solid #e0f2fe;padding:3px 9px;cursor:default
+  border:2px solid #e0f2fe;padding:4px 9px;cursor:default
 }
 .mbtn{
-  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
-  padding:4px 8px;font-size:.72rem;font-weight:bold;
-  cursor:pointer;white-space:nowrap
+  background:#0284c7;color:#fff;border:1px solid #7dd3fc;
+  border-radius:6px;padding:5px 8px;font-size:.69rem;
+  font-weight:bold;cursor:pointer;white-space:nowrap
 }
-.mbtn.on{
-  background:#0284c7;border-color:#7dd3fc;
-  box-shadow:0 0 8px rgba(125,211,252,.5)
-}
-.flg{
-  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
-  padding:4px 8px;font-size:.75rem;font-weight:bold;
-  cursor:pointer;user-select:none
-}
+.mbtn.off{background:#1e3a8a;border-color:#60a5fa}
 .row{
   display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;
   margin:0;padding:0;flex:1;min-height:0;
@@ -152,173 +144,176 @@ body{
 }
 .card{
   box-sizing:border-box;border:1px solid #cbd5e1;border-top:none;
-  border-radius:0;padding:9px 12px;background:#ffffff;
-  display:flex;flex-direction:column;justify-content:space-between
-}
-.card > div:first-child{
-  flex:1;display:flex;flex-direction:column;justify-content:space-around
+  border-radius:0;padding:12px 16px;background:#ffffff;
+  display:flex;flex-direction:column;justify-content:space-around
 }
 @media(max-width:780px){
   .card{border-left:none;border-right:none}
 }
 .ct{
-  font-weight:bold;font-size:.96rem;color:var(--d);
-  border-bottom:2px solid #e0f2fe;padding-bottom:4px;margin-bottom:6px
+  font-weight:bold;font-size:1.02rem;color:var(--d);
+  border-bottom:2px solid #e0f2fe;padding-bottom:5px;
+  margin-bottom:8px
 }
-.f{margin-bottom:6px;display:flex;flex-direction:column}
+.f{
+  margin-bottom:8px;display:flex;
+  flex-direction:column;position:relative
+}
 .f:last-child{margin-bottom:0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-@media(max-width:600px){
-  .grid2,.grid3{grid-template-columns:1fr}
+.f2{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin-bottom:8px
 }
-label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
+label{
+  font-weight:bold;font-size:.82rem;
+  margin-bottom:3px;color:#1e3a8a
+}
+input,select{
+  height:36px;padding:0 11px;border:1px solid #93c5fd;
+  border-radius:8px;box-sizing:border-box;font-size:.92rem;
+  background:#f8fafc;color:var(--t);width:100%
+}
 .f.req label{color:#b91c1c}
-.txt-inp,.date-inp,.sel-inp{
-  height:32px;padding:0 9px;border:1px solid #93c5fd;border-radius:7px;
-  box-sizing:border-box;font-size:.86rem;background:#f8fafc;
-  color:var(--t);width:100%
+.f.req select,.f.req input{
+  border:2.5px solid #dc2626;background:#fef2f2;
+  color:#7f1d1d;font-weight:bold;
+  box-shadow:0 0 10px rgba(220,38,38,.35)
 }
-.date-inp{
-  cursor:pointer;background:#f0f9ff;font-weight:bold;color:#0c4a6e
+.f.ab-ok label{color:#15803d}
+.f.ab-ok select{
+  border:2px solid #16a34a;background:#f0fdf4;
+  color:#14532d;font-weight:bold
 }
-.f.req .txt-inp,.f.req .date-inp{
-  border:2px solid #dc2626;background:#fef2f2;
-  color:#7f1d1d;font-weight:bold
+.ac{
+  position:absolute;top:60px;left:0;right:0;background:#fff;
+  border:1px solid #0284c7;border-radius:8px;z-index:99;
+  max-height:180px;overflow-y:auto;display:none;
+  box-shadow:0 8px 20px rgba(12,74,110,.18)
 }
-.sw-box{
-  height:32px;padding:0 7px;border:1px solid #93c5fd;border-radius:7px;
-  background:#f8fafc;display:flex;align-items:center;
-  justify-content:space-between;gap:4px;cursor:pointer;
-  user-select:none;box-sizing:border-box
+.ac div{
+  padding:9px 12px;cursor:pointer;
+  border-bottom:1px solid #f1f5f9
 }
-.sw-txt{
-  font-size:.73rem;font-weight:bold;color:#0c4a6e;white-space:nowrap
+.ac div:hover{
+  background:#e0f2fe;font-weight:bold;color:var(--d)
 }
-.sw-track{
-  position:relative;width:36px;height:18px;border-radius:999px;
-  background:#94a3b8;transition:background .2s;flex-shrink:0
-}
-.sw-knob{
-  position:absolute;top:2px;left:2px;width:14px;height:14px;
-  border-radius:50%;background:#fff;
-  box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s
-}
-.sw-box.on .sw-track{background:#16a34a}
-.sw-box.on .sw-knob{transform:translateX(18px)}
 .bn{
-  background:#eff6ff;border:1px solid #93c5fd;border-left:5px solid #0284c7;
-  border-radius:7px;padding:6px 10px;color:#1e3a8a;
-  font-weight:bold;font-size:.79rem;margin-top:6px
-}
-.port-grid{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:7px;flex-shrink:0
-}
-@media(max-width:960px){
-  .port-grid{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:520px){
-  .port-grid{grid-template-columns:repeat(2,1fr)}
-}
-.pbtn{
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;min-height:38px;border-radius:8px;
-  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;text-decoration:none;font-weight:bold;font-size:.84rem;
-  line-height:1.15;border:1px solid #38bdf8;text-align:center;
-  padding:3px 6px;box-shadow:0 3px 8px rgba(2,132,199,.25)
-}
-.pbtn small{font-size:.66rem;font-weight:bold;color:#fde047;display:block}
-.pbtn:hover{background:#0369a1}
-.cal-pop{
-  position:fixed;inset:0;background:rgba(15,41,66,.65);display:none;
-  align-items:center;justify-content:center;z-index:2500;padding:16px
-}
-.cal-pop.open{display:flex}
-.cal-box{
-  background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
-  border:2px solid #0284c7;border-radius:14px;width:100%;max-width:330px;
-  box-shadow:0 14px 34px rgba(15,41,66,.45);overflow:hidden
-}
-.cal-hdr{
-  background:linear-gradient(135deg,#0f2942 0%,#0369a1 100%);
-  color:#fff;padding:10px 12px;display:flex;align-items:center;
-  justify-content:space-between;font-weight:bold
-}
-.cal-nav{
-  background:#0284c7;color:#fff;border:1px solid #7dd3fc;border-radius:6px;
-  width:30px;height:28px;font-weight:bold;cursor:pointer;display:flex;
-  align-items:center;justify-content:center;user-select:none
-}
-.cal-sub{
-  background:#e0f2fe;color:#0c4a6e;font-size:.78rem;font-weight:bold;
-  text-align:center;padding:5px;border-bottom:1px solid #bae6fd
-}
-.cal-wk,.cal-days{
-  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 10px
-}
-.cal-wk span{
-  text-align:center;font-size:.75rem;font-weight:bold;color:#0369a1
-}
-.cal-day{
-  height:34px;border-radius:7px;border:1px solid #bae6fd;background:#fff;
-  color:#0f172a;font-weight:bold;font-size:.84rem;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;user-select:none
-}
-.cal-day:hover{background:#bae6fd;color:#0c4a6e}
-.cal-day.sel{
-  background:#0284c7;color:#fff;border-color:#0f2942;
-  box-shadow:0 0 8px rgba(2,132,199,.5)
-}
-.cal-day.dis{
-  background:#cbd5e1;color:#64748b;border-color:#94a3b8;
-  text-decoration:line-through;cursor:not-allowed;
-  pointer-events:none;opacity:.52
-}
-.cal-day.emp{border:none;background:transparent;pointer-events:none}
-.cal-ft{
-  display:flex;justify-content:space-between;gap:8px;
-  padding:8px 10px 10px 10px;border-top:1px solid #bae6fd
-}
-.cal-btn{
-  flex:1;height:30px;border-radius:6px;border:1px solid #38bdf8;
-  background:#0284c7;color:#fff;font-weight:bold;font-size:.78rem;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  user-select:none
-}
-.cal-btn.clr{background:#64748b;border-color:#94a3b8}
-@keyframes pulseHint{
-  0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
-  50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
+  background:#eff6ff;border:1px solid #93c5fd;
+  border-left:5px solid #0284c7;border-radius:8px;
+  padding:7px 11px;color:#1e3a8a;font-weight:bold;font-size:.85rem
 }
 .bb{
-  width:100%;box-sizing:border-box;flex-shrink:0;
-  display:flex;flex-direction:column;
   border-top:1px solid #cbd5e1;background:#ffffff;
-  border-radius:0;padding:10px 12px;margin:0;gap:8px
+  border-radius:0;padding:10px 12px;margin:0;
+  width:100%;box-sizing:border-box;
+  flex-shrink:0;display:flex;flex-direction:column;gap:8px
 }
-.hintbox{
-  display:block;background:#0f2942;color:#f8fafc;
-  border:3px solid #991b1b;border-left:7px solid #dc2626;border-radius:8px;
-  padding:10px 14px;font-size:.92rem;line-height:1.4;
+.bf{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:8px;flex-shrink:0
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;
+  height:42px;color:#fff;font-weight:bold;border-radius:8px;
+  font-size:.82rem;text-transform:uppercase;text-decoration:none;
+  border:none;cursor:pointer;width:100%;overflow:hidden
+}
+.b1{background:#0284c7}.b2{background:#1d4ed8}
+.b3{background:#0369a1}.b4{background:#1e3a8a}
+.b5{background:#2563eb}.b6{background:#0077b6}.b8{background:#0ea5e9}
+.btn-warn{
+  flex-direction:column;justify-content:center;gap:2px;
+  padding:2px 0;box-sizing:border-box
+}
+.btn-main{
+  font-size:.8rem;line-height:1.05;letter-spacing:.4px
+}
+.btn-tick{
+  width:100%;overflow:hidden;white-space:nowrap;
+  background:rgba(15,23,42,.36);padding:2px 0;
+  font-size:.62rem;font-weight:bold;text-transform:none;
+  color:#fde047;line-height:1.1;
+  -webkit-mask-image:linear-gradient(
+    90deg,transparent 0%,#000 10%,#000 90%,transparent 100%
+  );
+  mask-image:linear-gradient(
+    90deg,transparent 0%,#000 10%,#000 90%,transparent 100%
+  )
+}
+.btn-track{
+  display:inline-flex;width:max-content;
+  will-change:transform;
+  animation:btnLoop 24s linear infinite
+}
+.btn-track span{
+  display:inline-block;padding-right:36px
+}
+.btn-warn:hover .btn-track{animation-play-state:paused}
+@keyframes btnLoop{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(-50%,0,0)}
+}
+.off{opacity:.28;pointer-events:none;filter:grayscale(80%)}
+.err{opacity:.4}
+.swc{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#f0f9ff;padding:0 12px;border:1px solid #bae6fd;
+  border-radius:8px;min-height:36px
+}
+.sw{position:relative;display:inline-block;width:42px;height:24px}
+.sw input{opacity:0;width:0;height:0}
+.sl{
+  position:absolute;cursor:pointer;inset:0;
+  background:#cbd5e1;border-radius:20px;transition:.3s
+}
+.sl:before{
+  position:absolute;content:"";height:18px;width:18px;
+  left:3px;bottom:3px;background:#fff;
+  border-radius:50%;transition:.3s
+}
+.sw input:checked+.sl{background:#0284c7!important}
+.sw input:checked+.sl:before{transform:translateX(18px)}
+@keyframes pulseHint{
+  0%,100%{border-color:#b91c1c;box-shadow:0 0 6px rgba(220,38,38,.35)}
+  50%{border-color:#ef4444;box-shadow:0 0 18px rgba(239,68,68,.85)}
+}
+@keyframes pulseTitle{
+  0%,100%{
+    text-shadow:-1px -1px 0 #b91c1c,1px -1px 0 #b91c1c,
+      -1px 1px 0 #b91c1c,1px 1px 0 #b91c1c,
+      0 0 6px rgba(220,38,38,.45)
+  }
+  50%{
+    text-shadow:-1.5px -1.5px 0 #ef4444,1.5px -1.5px 0 #ef4444,
+      -1.5px 1.5px 0 #ef4444,1.5px 1.5px 0 #ef4444,
+      0 0 16px rgba(239,68,68,.95)
+  }
+}
+.hint{
+  margin-top:2px;background:#0f2942;color:#fff;
+  border:3px solid #dc2626;border-left:9px solid #b91c1c;
+  border-radius:10px;padding:9px 14px;
+  font-size:.92rem;line-height:1.38;
+  display:block;
   animation:pulseHint 2.2s infinite ease-in-out
 }
-.hintbox strong{color:#fde047}
-@media(max-width:600px){
-  .welcome{padding:12px 12px 14px 12px}
-  .w-stage{padding:16px 14px}
-  .w-logo-box{width:136px;height:76px}
-  .w-stage h2{font-size:1.22rem}
-  .w-stage p{font-size:.84rem}
-  .wing-start-btn{font-size:.9rem;padding:12px 10px}
-  .hintbox{font-size:.86rem}
+.hint-tit{
+  display:block;font-size:1.12rem;font-weight:900;
+  color:#fff;margin-bottom:3px;line-height:1.18;
+  animation:pulseTitle 2.2s infinite ease-in-out
+}
+.b-ag{
+  background:#38bdf8;color:#0f172a;font-weight:900;
+  padding:1px 6px;border-radius:5px;letter-spacing:.4px
+}
+.b-tr{
+  background:#fb923c;color:#0f172a;font-weight:900;
+  padding:1px 6px;border-radius:5px;letter-spacing:.4px
 }
 </style>
 </head>
 <body>
-<input type="checkbox" id="enter-chk" class="state-inp">
-<input type="radio" name="lang" id="lang-de" class="state-inp" checked>
-<input type="radio" name="lang" id="lang-en" class="state-inp">
 <div class="welcome" id="wOverlay">
   <img src="Flügel.jpg" alt="" class="welcome-bg-img"
     fetchpriority="high" decoding="sync">
@@ -333,308 +328,450 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
           font-size="68" letter-spacing="2">TALAVO</text>
         <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
           font-family="sans-serif" font-weight="bold" font-size="16">
-          <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
-          <tspan class="svg-en">Find your Hotel / Flight</tspan>
+          Finde dein(en) Hotel / Flug
         </text>
       </svg>
     </div>
-    <h2>🏨 TALAVO Hotelsuche!</h2>
+    <h2>🏡 Meine Hotelsuche</h2>
     <p>
-      Finde jetzt weltweit dein Traumhotel mit entspannter Musik.
-      <span class="w-sub-en">
-        Find your dream hotel worldwide with relaxing background music now.
-      </span>
+      Finde weltweit dein Hotel oder deine Airbnb-Unterkunft.
+      <span class="w-sub-en">My Hotel Search</span>
     </p>
-    <button type="button" class="wing-start-btn"
+    <button type="button" class="wing-start-btn" id="wBtn"
       onclick="document.getElementById('wOverlay').style.display='none';
-        document.getElementById('enter-chk').checked=true;
-        if(window.startBgm)startBgm();">
+        if(typeof playBgm==='function')playBgm();">
       <span class="btn-p p1" aria-hidden="true">✈️</span>
       <span class="btn-p p2" aria-hidden="true">✈️</span>
       <span class="btn-p p3" aria-hidden="true">✈️</span>
       <span class="btn-p p4" aria-hidden="true">✈️</span>
       <span class="wing-btn-txt">
-        Hotelsuche starten / Start Hotel Search ➡️
+        Hotelsuche aktivieren / Start Hotel Search ➡️
       </span>
     </button>
   </div>
 </div>
 <div class="hdr">
-  <h1 class="tit">
-    <span class="de-txt">🏨 TALAVO Hotelsuche &amp; Unterkünfte</span>
-    <span class="en-txt">🏨 TALAVO Hotel Search &amp; Accommodation</span>
-  </h1>
+  <div class="tit-box">
+    <div class="hdr-logo">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+        <rect width="360" height="200" fill="#0a2a5e"/>
+        <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+        <text x="180" y="126" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="78" letter-spacing="2">TALAVO</text>
+      </svg>
+    </div>
+    <h1 class="tit" id="hTit">TALAVO Meine Hotelsuche PRO</h1>
+  </div>
   <div class="cp">
-    <a id="lnkFlg" href="flugsuche.html" class="seg upg"
+    <button type="button" class="mbtn off" id="mbtn"
+      onclick="toggleBgm()">🎵 Musik An</button>
+    <div class="seg" id="dt">29.11.2026</div>
+    <div class="seg" id="nt">1 NACHT</div>
+    <span class="seg act" id="navAct">🏨 HOTELSUCHE (AKTIV)</span>
+    <a href="flugsuche.html" class="seg nav" id="navFlt"
+      onclick="markNav()">✈️ Flugsuche</a>
+    <a href="meine-flugbuchungen.html" class="seg upg" id="navBkg"
       onclick="markNav()">
-      <span class="de-txt">✈️ Flugsuche ➡️</span>
-      <span class="en-txt">✈️ Flight Search ➡️</span>
+      ✈️ Meine aktuellen Buchungen ➡️
     </a>
-    <span class="seg act">
-      <span class="de-txt">🏨 HOTELSUCHE (AKTIV)</span>
-      <span class="en-txt">🏨 HOTEL SEARCH (ACTIVE)</span>
-    </span>
-    <a href="meine-flugbuchungen.html" class="seg nav"
+    <a href="./index.html" class="seg nav" id="navHome"
       onclick="markNav()">
-      <span class="de-txt">✈️ Meine Flugbuchungen</span>
-      <span class="en-txt">✈️ My Flight Bookings</span>
+      🏠 Zurück zur Startseite
     </a>
-    <a href="index.html" class="seg nav" onclick="markNav()">
-      <span class="de-txt">🏠 Zurück zur Startseite</span>
-      <span class="en-txt">🏠 Back to Home</span>
-    </a>
-    <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
-      🔇 Musik Aus
-    </button>
-    <label for="lang-de" class="flg flg-de" onclick="setLang('de')">🇩🇪</label>
-    <label for="lang-en" class="flg flg-en" onclick="setLang('en')">🇬🇧</label>
   </div>
 </div>
-<datalist id="cityList">
-  <option value="Manila (Philippinen)">
-  <option value="Cebu City (Philippinen)">
-  <option value="Pagadian (Philippinen)">
-  <option value="Boracay / Malay (Philippinen)">
-  <option value="El Nido / Palawan (Philippinen)">
-  <option value="Coron / Palawan (Philippinen)">
-  <option value="Panglao / Bohol (Philippinen)">
-  <option value="Dumaguete (Philippinen)">
-  <option value="Siargao (Philippinen)">
-  <option value="Davao (Philippinen)">
-  <option value="Bangkok (Thailand)">
-  <option value="Pattaya (Thailand)">
-  <option value="Phuket (Thailand)">
-  <option value="Koh Samui (Thailand)">
-  <option value="Chiang Mai (Thailand)">
-  <option value="Ho-Chi-Minh-Stadt (Vietnam)">
-  <option value="Phu Quoc (Vietnam)">
-  <option value="Da Nang (Vietnam)">
-  <option value="Singapur (Singapur)">
-  <option value="Kuala Lumpur (Malaysia)">
-  <option value="Bali / Denpasar (Indonesien)">
-  <option value="Hongkong (China)">
-  <option value="Dubai (VAE)">
-  <option value="Paphos (Zypern)">
-  <option value="Palma de Mallorca (Spanien)">
-  <option value="Frankfurt am Main (Deutschland)">
-  <option value="München (Deutschland)">
-  <option value="Berlin (Deutschland)">
-  <option value="Münster (Deutschland)">
-  <option value="Wien (Österreich)">
-  <option value="Zürich (Schweiz)">
-  <option value="New York (USA)">
-</datalist>
 <div class="row">
   <div class="card">
-    <div>
-      <div class="ct">
-        <span class="de-txt">🏨 Reiseziel &amp; Reisedaten</span>
-        <span class="en-txt">🏨 Destination &amp; Travel Dates</span>
-      </div>
-      <div class="f req">
-        <label for="ziel">
-          <span class="de-txt">Reiseziel / Stadt / Region / Insel</span>
-          <span class="en-txt">Destination / City / Region / Island</span>
-        </label>
-        <input type="text" id="ziel" class="txt-inp" list="cityList"
-          placeholder="z.B. Pattaya, Pagadian, Boracay" oninput="updLinks()">
-      </div>
-      <div class="grid2">
-        <div class="f req">
-          <label for="hinDisp">
-            <span class="de-txt">📅 Check-in (Anreise)</span>
-            <span class="en-txt">📅 Check-in Date</span>
-          </label>
-          <input type="text" id="hinDisp" class="date-inp" readonly
-            placeholder="Datum wählen..." onclick="openCal('hin')">
-          <input type="hidden" id="hin">
-        </div>
-        <div class="f req">
-          <label for="rueckDisp">
-            <span class="de-txt">📅 Check-out (Abreise)</span>
-            <span class="en-txt">📅 Check-out Date</span>
-          </label>
-          <input type="text" id="rueckDisp" class="date-inp" readonly
-            placeholder="Datum wählen..." onclick="openCal('rueck')">
-          <input type="hidden" id="rueck">
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="f">
-          <label for="pax">
-            <span class="de-txt">Gäste (Erwachsene)</span>
-            <span class="en-txt">Guests (Adults)</span>
-          </label>
-          <select id="pax" class="sel-inp" onchange="updLinks()">
-            <option value="1">1 Erwachsener / Adult</option>
-            <option value="2" selected>2 Erwachsene / Adults</option>
-            <option value="3">3 Personen / Guests</option>
-            <option value="4">4 Personen / Guests</option>
-            <option value="5">5 Personen / Guests</option>
-            <option value="6">6 Personen / Guests</option>
-          </select>
-        </div>
-        <div class="f">
-          <label for="rooms">
-            <span class="de-txt">Zimmeranzahl</span>
-            <span class="en-txt">Rooms</span>
-          </label>
-          <select id="rooms" class="sel-inp" onchange="updLinks()">
-            <option value="1" selected>1 Zimmer / Room</option>
-            <option value="2">2 Zimmer / Rooms</option>
-            <option value="3">3 Zimmer / Rooms</option>
-          </select>
-        </div>
-      </div>
+    <div class="ct" id="c1Tit">📍 Zielort &amp; Reisedaten</div>
+    <div class="f">
+      <label id="lblCity">Reiseziel (beliebige Stadt weltweit)</label>
+      <input type="text" id="city"
+        placeholder="z.B. Mailand, Pagadian, Bangkok"
+        autocomplete="off">
+      <div id="lc" class="ac"></div>
     </div>
-    <div class="bn" id="statusBox">
-      <span class="de-txt">
-        🔴 Bitte Reiseziel, Check-in und Check-out eingeben.
-      </span>
-      <span class="en-txt">
-        🔴 Please enter destination, check-in and check-out dates.
-      </span>
+    <div class="f" id="cib">
+      <label id="lblCi">Check-in (Anreise)</label>
+      <input type="date" id="ci" min="2026-11-29">
+    </div>
+    <div class="f" id="cob">
+      <label id="lblCo">Check-out (Abreise)</label>
+      <input type="date" id="co" min="2026-11-30">
     </div>
   </div>
-<div class="card">
-    <div>
-      <div class="ct">
-        <span class="de-txt">⭐ Komfort, Verpflegung &amp; Filter</span>
-        <span class="en-txt">⭐ Comfort, Board &amp; Filters</span>
+  <div class="card">
+    <div class="ct" id="c2Tit">🛏️ Gäste, Zimmer &amp; Hotel-Filter</div>
+    <div class="f2">
+      <div class="f" style="margin:0">
+        <label for="px" id="lblPx">Personenzahl</label>
+        <select id="px">
+          <option value="1" id="px1">1 Erwachsener</option>
+          <option value="2" id="px2" selected>2 Erwachsene</option>
+          <option value="3" id="px3">3 Erwachsene</option>
+          <option value="4" id="px4">4 Erwachsene</option>
+        </select>
       </div>
-      <div class="grid2">
-        <div class="f">
-          <label for="stars">
-            <span class="de-txt">Sterne-Kategorie</span>
-            <span class="en-txt">Star Rating</span>
-          </label>
-          <select id="stars" class="sel-inp" onchange="updLinks()">
-            <option value="all">Alle Kategorien / All</option>
-            <option value="3">Ab 3 Sterne / 3+ Stars</option>
-            <option value="4">Ab 4 Sterne / 4+ Stars</option>
-            <option value="5">5 Sterne Luxus / 5 Stars</option>
-          </select>
-        </div>
-        <div class="f">
-          <label for="board">
-            <span class="de-txt">Verpflegung</span>
-            <span class="en-txt">Board / Meal Plan</span>
-          </label>
-          <select id="board" class="sel-inp" onchange="updLinks()">
-            <option value="any">Beliebig / Any</option>
-            <option value="bb">Frühstück / Breakfast</option>
-            <option value="hb">Halbpension / Half Board</option>
-            <option value="ai">All Inclusive</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid3">
-        <div class="f">
-          <label>
-            <span class="de-txt">Kostenlos stornierbar</span>
-            <span class="en-txt">Free Cancellation</span>
-          </label>
-          <div id="btnCancel" class="sw-box" tabindex="0"
-            onclick="toggleOpt('cancel')">
-            <span id="txtCancel" class="sw-txt">Storno: AUS</span>
-            <span class="sw-track"><span class="sw-knob"></span></span>
-          </div>
-        </div>
-        <div class="f">
-          <label>
-            <span class="de-txt">Pool / Strandnähe</span>
-            <span class="en-txt">Pool / Beachfront</span>
-          </label>
-          <div id="btnPool" class="sw-box" tabindex="0"
-            onclick="toggleOpt('pool')">
-            <span id="txtPool" class="sw-txt">Pool/Strand: AUS</span>
-            <span class="sw-track"><span class="sw-knob"></span></span>
-          </div>
-        </div>
-        <div class="f">
-          <label>
-            <span class="de-txt">WLAN inklusive</span>
-            <span class="en-txt">Free Wi-Fi</span>
-          </label>
-          <div id="btnWifi" class="sw-box" tabindex="0"
-            onclick="toggleOpt('wifi')">
-            <span id="txtWifi" class="sw-txt">WLAN: AUS</span>
-            <span class="sw-track"><span class="sw-knob"></span></span>
-          </div>
-        </div>
+      <div class="f" id="rmBox" style="margin:0">
+        <label for="rm" id="lblRm">Zimmer</label>
+        <select id="rm">
+          <option value="1" id="rm1" selected>1 Zimmer</option>
+          <option value="2" id="rm2">2 Zimmer</option>
+          <option value="3" id="rm3">3 Zimmer</option>
+        </select>
+        <select id="abType" style="display:none">
+          <option value="" id="abOpt0" selected>
+            ⚠️ Bitte wählen: Zimmer / Gesamte Unterkunft
+          </option>
+          <option value="room" id="abOpt1">
+            🛏️ Ein Zimmer (Privatzimmer)
+          </option>
+          <option value="entire" id="abOpt2">
+            🏠 Gesamte Unterkunft
+          </option>
+        </select>
       </div>
     </div>
+    <div class="f">
+      <label for="st" id="lblSt">Mindest-Sterne</label>
+      <select id="st">
+        <option value="0" id="st0">Alle Kategorien</option>
+        <option value="3" id="st3">Ab 3 Sterne ⭐⭐⭐</option>
+        <option value="4" id="st4">Ab 4 Sterne ⭐⭐⭐⭐</option>
+        <option value="5" id="st5">5 Sterne ⭐⭐⭐⭐⭐</option>
+      </select>
+    </div>
+    <div class="f">
+      <div class="swc">
+        <label for="ab" id="lblAb" style="margin:0;cursor:pointer">
+          Nur Airbnb
+        </label>
+        <label class="sw">
+          <input type="checkbox" id="ab"><span class="sl"></span>
+        </label>
+      </div>
+    </div>
+    <div class="bn" id="info">Bitte Reiseziel und Daten wählen.</div>
   </div>
 </div>
 <div class="bb">
-  <div class="port-grid">
-    <a id="lnkBkg" href="#" class="pbtn" onclick="return goPortal('bkg')">
-      🏨 Booking.com
+  <div class="bf">
+    <a id="h1" href="#" target="_blank"
+      class="btn b1 htl">Kayak Hotels</a>
+    <a id="h2" href="#" target="_blank"
+      class="btn b2 htl">Expedia Hotels</a>
+    <a id="h3" href="#" target="_blank"
+      class="btn b3 htl">Momondo</a>
+    <form id="f4" action="#"
+      method="get" target="_blank" class="htl" style="margin:0">
+      <input type="hidden" name="ss" id="b_ss">
+      <input type="hidden" name="ssne" id="b_ssne">
+      <input type="hidden" name="ssne_untouched" id="b_ssu">
+      <input type="hidden" name="dest_id" id="b_did" disabled>
+      <input type="hidden" name="dest_type" id="b_dty" disabled>
+      <input type="hidden" name="checkin" id="b_ci">
+      <input type="hidden" name="checkout" id="b_co">
+      <input type="hidden" name="group_adults" id="b_px">
+      <input type="hidden" name="group_children" value="0">
+      <input type="hidden" name="no_rooms" id="b_rm">
+      <input type="hidden" name="efdco" value="1">
+      <input type="hidden" name="nflt" id="b_flt" disabled>
+      <input type="hidden" name="lang" id="b_lng" value="de">
+      <input type="hidden" name="selected_currency" value="EUR">
+      <button type="submit" class="btn b4">Booking.com</button>
+    </form>
+    <a id="h5" href="#" target="_blank" rel="noreferrer noopener"
+      class="btn b5 htl btn-warn">
+      <span class="btn-main">⚠️ Agoda</span>
+      <span class="btn-tick">
+        <span class="btn-track">
+          <span class="agTick">
+            Beachten Sie dringend die unten stehenden Hinweise in
+            dieser Suche &nbsp;&bull;&nbsp;
+          </span>
+          <span class="agTick" aria-hidden="true">
+            Beachten Sie dringend die unten stehenden Hinweise in
+            dieser Suche &nbsp;&bull;&nbsp;
+          </span>
+        </span>
+      </span>
     </a>
-    <a id="lnkAgd" href="#" class="pbtn" onclick="return goPortal('agd')">
-      🏨 Agoda
-      <small>
-        <span class="de-txt">Top für Asien &amp; Philippinen</span>
-        <span class="en-txt">Best for Asia &amp; Philippines</span>
-      </small>
+    <a id="h6" href="#" target="_blank" rel="noreferrer noopener"
+      class="btn b6 htl btn-warn">
+      <span class="btn-main">⚠️ Trivago</span>
+      <span class="btn-tick">
+        <span class="btn-track">
+          <span class="trTick">
+            Beachten Sie dringend die unten stehenden Hinweise in
+            dieser Suche &nbsp;&bull;&nbsp;
+          </span>
+          <span class="trTick" aria-hidden="true">
+            Beachten Sie dringend die unten stehenden Hinweise in
+            dieser Suche &nbsp;&bull;&nbsp;
+          </span>
+        </span>
+      </span>
     </a>
-    <a id="lnkHtl" href="#" class="pbtn" onclick="return goPortal('htl')">
-      🏨 Hotels.com
-    </a>
-    <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">
-      🏨 Trip.com
-    </a>
-    <a id="lnkTrv" href="#" class="pbtn" onclick="return goPortal('trv')">
-      🔍 Trivago
-    </a>
-    <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">
-      🏨 Expedia
-    </a>
+    <a id="h8" href="#" target="_blank"
+      class="btn b8 off" onclick="return checkAirbnbGo()">Airbnb</a>
   </div>
-  <div class="hintbox">
-    <span class="de-txt">
-      <strong>ℹ️ Wichtiger Hinweis zur Hotel-Datenübergabe:</strong>
-      <strong>Direkt übernommen werden:</strong> Reiseziel (Stadt, Insel oder
-      Region), Check-in &amp; Check-out Datum, Gästeanzahl, Zimmeranzahl sowie
-      Unterkunfts-Suchbegriffe.<br>
-      <strong>Bitte auf der Zielseite selbst feinjustieren:</strong> Spezielle
-      Zimmerausstattung, Bettentyp, Storno-Tarif oder exakte Lagefilter.<br>
-      <strong>Begründung:</strong> Hotelportale aktualisieren Preise und
-      Verfügbarkeiten in Echtzeit, weshalb Detailfilter direkt nach dem
-      Öffnen auf dem jeweiligen Portal gesetzt werden müssen.
-    </span>
-    <span class="en-txt">
-      <strong>ℹ️ Important Note on Hotel Data Transfer:</strong>
-      <strong>Automatically transferred:</strong> Destination (city, island or
-      region), check-in &amp; check-out dates, guests, rooms and property
-      keywords.<br>
-      <strong>Please fine-tune on the target website:</strong> Specific room
-      amenities, bed type, cancellation rate or exact location filters.<br>
-      <strong>Reason:</strong> Hotel portals update prices and availability in
-      real time, requiring detail filters to be set directly on the portal.
-    </span>
+<div class="hint" id="hintBox">
+    <div>
+      <span class="hint-tit">ℹ️ Wichtiger Hinweis zur Hotelsuche:</span>
+      Leider übernehmen
+      <span class="b-ag">AGODA</span> und
+      <span class="b-tr">TRIVAGO</span> die Reiseziele nicht direkt.
+      Deshalb lassen Sie bei Ihrer Suche mit
+      <span class="b-ag">AGODA</span> und
+      <span class="b-tr">TRIVAGO</span> auf unserer Seite das
+      Reiseziel einfach offen (geben Sie nichts ein!!!). Ihre
+      Reisedaten und die Personenanzahl füllen Sie aber immer aus.
+      Beim Absprung auf die Seite von
+      <span class="b-ag">AGODA</span> oder
+      <span class="b-tr">TRIVAGO</span> brauchen Sie dann nur noch
+      die gewünschte Stadt einzutragen und die Suche zu starten.
+      Wir bitten, diese technische Einschränkung der Anbieter zu
+      entschuldigen! Wir hätten gern mehr geliefert, aber die mögen
+      uns nicht. 🤣
+    </div>
   </div>
 </div>
-<div id="calPop" class="cal-pop"
-  onclick="if(event.target===this)closeCal()"></div>
 <script>
-let calMode="hin",calY=2026,calM=11;
-let optCancel=false,optPool=false,optWifi=false;
-let bgmOn=false,navInProgress=false;
-let audioCtx=null,audioSrcNode=null,audioBuf=null;
-function byId(id){return document.getElementById(id);}
-function isEn(){const r=byId("lang-en");return r&&r.checked;}
+var $=function(id){return document.getElementById(id);};
+var P="https:"+String.fromCharCode(47,47);
+var H_AG="www."+String.fromCharCode(97,103,111,100,97)+".com";
+var H_BK="www."+String.fromCharCode(98,111,111,107,105,110,103)+".com";
+var H_TR="www."+String.fromCharCode(116,114,105,118,97,103,111);
+var H_OM="geocoding-api."+
+  String.fromCharCode(111,112,101,110,45,109,101,116,101,111)+".com";
+var acT=null,cc="de",selCountry="",bgmOn=false,lang="de";
+var navInProgress=false,audioCtx=null,audioSrcNode=null,audioBuf=null;
 function markNav(){
   navInProgress=true;
   try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
 }
-function updBgmLabel(){
-  const b=byId("mbtn");
-  if(!b)return;
-  b.classList.toggle("on",bgmOn);
+function readLang(){
+  try{lang=(localStorage.getItem("pab_lang")==="en")?"en":"de";}catch(e){}
+}
+readLang();
+function isEn(){return lang==="en";}
+function iso(d){
+  var m=String(d.getMonth()+1),t=String(d.getDate());
+  if(m.length<2)m="0"+m;if(t.length<2)t="0"+t;
+  return d.getFullYear()+"-"+m+"-"+t;
+}
+function normCity(s){
+  return String(s||"").toLowerCase().trim()
+    .replace(/\u00e4/g,"ae").replace(/\u00f6/g,"oe")
+    .replace(/\u00fc/g,"ue").replace(/\u00df/g,"ss");
+}
+function slugify(s){
+  return normCity(s).replace(/^-+|-+$/g,"")
+    .split(" ").join("-").split(".").join("-");
+}
+function findId(raw,k){
+  var p=raw.split(";"),i,kv;
+  for(i=0;i<p.length;i++){
+    kv=p.slice(i,i+1).pop().split(":");
+    if(kv.shift()===k)return kv.join(":");
+  }
+  return"";
+}
+var AG_DB="seevetal:71402;bangkok:9395;mailand:4894;milan:4894;"+
+  "manila:15644;cebu:4001;cebu city:4001;dumaguete:14925;"+
+  "pagadian:85509;phuket:16056;singapur:4064;singapore:4064;"+
+  "tokio:5085;tokyo:5085;london:233;new york:318";
+var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
+  "palermo:-123798;berlin:-1746443;hamburg:-1785434;"+
+  "muenchen:-1829149;munich:-1829149;frankfurt:-1771148;"+
+  "frankfurt am main:-1771148;koeln:-1810561;cologne:-1810561;"+
+  "duesseldorf:-1762467;stuttgart:-1871728;wien:-1995499;"+
+  "vienna:-1995499;zuerich:-2554935;zurich:-2554935;"+
+  "paris:-1456928;london:-2601889;rom:-126693;rome:-126693;"+
+  "barcelona:-372490;madrid:-390625;lissabon:-2167973;"+
+  "lisbon:-2167973;dubai:-782831;istanbul:-755070;"+
+  "amsterdam:-2140479;prag:-553173;prague:-553173;"+
+  "warschau:-534433;warsaw:-534433;phuket:-3250083;"+
+  "chiang mai:-3247138;koh samui:-3248292;ko samui:-3248292;"+
+  "krabi:-3248996;da nang:-3712045;danang:-3712045;"+
+  "hoi an:-3715584;ho-chi-minh-stadt:-3730078;saigon:-3730078;"+
+  "hanoi:-3714993;singapur:-73635;singapore:-73635;"+
+  "kuala lumpur:-2403010;tokio:-246227;tokyo:-246227;"+
+  "manila:-2437894;cebu:-2421265;dumaguete:-2424739;"+
+  "pagadian:-2443809;goeteborg:-2482949;gothenburg:-2482949";
+var TR_DB="seevetal:200-5994;bangkok:200-15893;goeteborg:200-13702";
+function getAid(c){return findId(AG_DB,normCity(c));}
+function getBid(c){return findId(BK_DB,normCity(c));}
+function getTid(c){return findId(TR_DB,normCity(c));}
+function makeBadge(cls,txt){
+  var sp=document.createElement("span");
+  sp.className=cls;sp.textContent=txt;return sp;
+}
+function checkAirbnbGo(){
+  if(!$("ab").checked)return false;
+  var abVal=$("abType").value;
+  if(!abVal){
+    $("rmBox").classList.add("req");
+    $("abType").focus();
+    upd();
+    return false;
+  }
+  return true;
+}
+function applyLang(){
+  readLang();var e=isEn();
+  document.documentElement.lang=e?"en":"de";
+  $("pgTit").textContent=e
+    ?"\uD83C\uDFE8 TALAVO My Hotel Search PRO"
+    :"\uD83C\uDFE8 TALAVO Meine Hotelsuche PRO";
+  $("hTit").textContent=e
+    ?"TALAVO My Hotel Search PRO"
+    :"TALAVO Meine Hotelsuche PRO";
+  $("navAct").textContent=e
+    ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
+    :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
+  $("navHome").textContent=e
+    ?"\uD83C\uDFE0 Back to Home"
+    :"\uD83C\uDFE0 Zur\u00fcck zur Startseite";
+  $("navFlt").textContent=e
+    ?"\u2708\uFE0F Flight Search"
+    :"\u2708\uFE0F Flugsuche";
+  $("navBkg").textContent=e
+    ?"\u2708\uFE0F My Current Bookings \u27A1\uFE0F"
+    :"\u2708\uFE0F Meine aktuellen Buchungen \u27A1\uFE0F";
+$("c1Tit").textContent=e
+    ?"\uD83D\uDCCD Destination & Travel Dates"
+    :"\uD83D\uDCCD Zielort & Reisedaten";
+  $("lblCity").textContent=e
+    ?"Destination (any city worldwide)"
+    :"Reiseziel (beliebige Stadt weltweit)";
+  $("city").placeholder=e
+    ?"e.g. Milan, Pagadian, Bangkok"
+    :"z.B. Mailand, Pagadian, Bangkok";
+  $("lblCi").textContent=e
+    ?"Check-in (Arrival)"
+    :"Check-in (Anreise)";
+  $("lblCo").textContent=e
+    ?"Check-out (Departure)"
+    :"Check-out (Abreise)";
+  $("c2Tit").textContent=e
+    ?"\uD83D\uDECF\uFE0F Guests, Rooms & Hotel Filters"
+    :"\uD83D\uDECF\uFE0F G\u00e4ste, Zimmer & Hotel-Filter";
+  $("lblPx").textContent=e?"Guests":"Personenzahl";
+  $("px1").textContent=e?"1 Adult":"1 Erwachsener";
+  $("px2").textContent=e?"2 Adults":"2 Erwachsene";
+  $("px3").textContent=e?"3 Adults":"3 Erwachsene";
+  $("px4").textContent=e?"4 Adults":"4 Erwachsene";
+  $("rm1").textContent=e?"1 Room":"1 Zimmer";
+  $("rm2").textContent=e?"2 Rooms":"2 Zimmer";
+  $("rm3").textContent=e?"3 Rooms":"3 Zimmer";
+  $("abOpt0").textContent=e
+    ?"\u26A0\uFE0F Select: Private Room / Entire Place"
+    :"\u26A0\uFE0F Bitte w\u00e4hlen: Zimmer / Gesamte Unterkunft";
+  $("abOpt1").textContent=e
+    ?"\uD83D\uDECF\uFE0F Private Room"
+    :"\uD83D\uDECF\uFE0F Ein Zimmer (Privatzimmer)";
+  $("abOpt2").textContent=e
+    ?"\uD83C\uDFE0 Entire Place"
+    :"\uD83C\uDFE0 Gesamte Unterkunft";
+  $("lblSt").textContent=e?"Minimum Stars":"Mindest-Sterne";
+  $("st0").textContent=e?"All Categories":"Alle Kategorien";
+  $("st3").textContent=e
+    ?"From 3 Stars \u2B50\u2B50\u2B50"
+    :"Ab 3 Sterne \u2B50\u2B50\u2B50";
+  $("st4").textContent=e
+    ?"From 4 Stars \u2B50\u2B50\u2B50\u2B50"
+    :"Ab 4 Sterne \u2B50\u2B50\u2B50\u2B50";
+  $("st5").textContent=e
+    ?"5 Stars \u2B50\u2B50\u2B50\u2B50\u2B50"
+    :"5 Sterne \u2B50\u2B50\u2B50\u2B50\u2B50";
+  $("lblAb").textContent=e?"Airbnb Only":"Nur Airbnb";
+  $("h1").textContent="Kayak Hotels";
+  $("h2").textContent="Expedia Hotels";
+  $("h3").textContent="Momondo";
+  $("h8").textContent="Airbnb";
+  var tMsg=e
+    ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
+    :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
+  document.querySelectorAll(".agTick,.trTick").forEach(function(el){
+    el.textContent=tMsg;
+  });
+  var hb=$("hintBox");hb.textContent="";
+  var wrap=document.createElement("div");
+  var b1=document.createElement("span");
+  b1.className="hint-tit";
+  b1.textContent=e
+    ?"\u2139\uFE0F Important Note on Hotel Search:"
+    :"\u2139\uFE0F Wichtiger Hinweis zur Hotelsuche:";
+  wrap.appendChild(b1);
+   if(e){
+    wrap.appendChild(document.createTextNode(
+      "Unfortunately, "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" and "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      " do not transfer destinations directly. Therefore, when "+
+      "searching with "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" and "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      " on our page, simply leave the destination field empty "+
+      "(do not enter anything!!!). However, always fill in your "+
+      "travel dates and number of guests. Once redirected to "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" or "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      ", you only need to enter your desired city there and start "+
+      "the search. We apologize for this technical limitation of "+
+      "the providers! We would have loved to deliver more, but "+
+      "they don't like us. \uD83E\uDD23"
+    ));
+  }else{
+    wrap.appendChild(document.createTextNode(
+      "Leider \u00fcbernehmen "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" und "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      " die Reiseziele nicht direkt. Deshalb lassen Sie bei "+
+      "Ihrer Suche mit "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" und "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      " auf unserer Seite das Reiseziel einfach offen (geben "+
+      "Sie nichts ein!!!). Ihre Reisedaten und die Personenanzahl "+
+      "f\u00fcllen Sie aber immer aus. Beim Absprung auf die Seite von "
+    ));
+    wrap.appendChild(makeBadge("b-ag","AGODA"));
+    wrap.appendChild(document.createTextNode(" oder "));
+    wrap.appendChild(makeBadge("b-tr","TRIVAGO"));
+    wrap.appendChild(document.createTextNode(
+      " brauchen Sie dann nur noch die gew\u00fcnschte Stadt "+
+      "einzutragen und die Suche zu starten. Wir bitten, diese "+
+      "technische Einschr\u00e4nkung der Anbieter zu entschuldigen! "+
+      "Wir h\u00e4tten gern mehr geliefert, aber die m\u00f6gen uns "+
+      "nicht. \uD83E\uDD23"
+    ));
+  }
+  hb.appendChild(wrap);
+  $("b_lng").value=e?"en-gb":"de";updBgmBtn();
+}
+function updBgmBtn(){
+  var b=$("mbtn");if(!b)return;
   b.textContent=bgmOn
-    ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
-    :(isEn()?"🎵 Music On":"🎵 Musik An");
+    ?(isEn()?"\uD83D\uDD07 Music Off":"\uD83D\uDD07 Musik Aus")
+    :(isEn()?"\uD83C\uDFB5 Music On":"\uD83C\uDFB5 Musik An");
+  b.classList.toggle("off",!bgmOn);
 }
 function playWebAudioBuffer(buf){
   if(!bgmOn||!audioCtx||!buf)return;
@@ -642,18 +779,16 @@ function playWebAudioBuffer(buf){
     try{audioSrcNode.stop();}catch(e){}
     audioSrcNode=null;
   }
-  const src=audioCtx.createBufferSource();
-  src.buffer=buf;
-  src.loop=true;
+  var src=audioCtx.createBufferSource();
+  src.buffer=buf;src.loop=true;
   src.connect(audioCtx.destination);
-  src.start(0);
-  audioSrcNode=src;
+  src.start(0);audioSrcNode=src;
 }
-function startBgm(){
+function playBgm(){
   bgmOn=true;
   try{localStorage.setItem("pab_bgm","on");}catch(e){}
-  updBgmLabel();
-  const Ctx=window.AudioContext||window.webkitAudioContext;
+  updBgmBtn();
+  var Ctx=window.AudioContext||window.webkitAudioContext;
   if(!Ctx)return;
   if(!audioCtx)audioCtx=new Ctx();
   if(audioCtx.state==="suspended")audioCtx.resume().catch(function(){});
@@ -667,277 +802,16 @@ function startBgm(){
 function stopBgm(){
   bgmOn=false;
   try{localStorage.setItem("pab_bgm","off");}catch(e){}
-  updBgmLabel();
+  updBgmBtn();
   hardKillAudio();
 }
-function toggleBgm(){if(bgmOn)stopBgm();else startBgm();}
-function enterPortal(){
-  const w=byId("wOverlay"),c=byId("enter-chk");
-  if(w)w.style.display="none";
-  if(c)c.checked=true;
-  startBgm();
-}
-function skipPortal(){
-  const w=byId("wOverlay"),c=byId("enter-chk");
-  if(w)w.style.display="none";
-  if(c)c.checked=true;
-  bgmOn=false;
-  updBgmLabel();
-}
-function setLang(l){
-  const isE=(l==="en");
-  byId("lang-en").checked=isE;
-  byId("lang-de").checked=!isE;
-  document.documentElement.lang=isE?"en":"de";
-  try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
-  updDateDisplays();
-  updOptButtons();
-  updLinks();
-  setTimeout(updBgmLabel,10);
-}
-function updOptButtons(){
-  const e=isEn();
-  const bC=byId("btnCancel"),tC=byId("txtCancel");
-  const bP=byId("btnPool"),tP=byId("txtPool");
-  const bW=byId("btnWifi"),tW=byId("txtWifi");
-  if(bC&&tC){
-    bC.classList.toggle("on",optCancel);
-    tC.textContent=optCancel
-      ?(e?"Free Cancel: ON":"Storno: EIN")
-      :(e?"Free Cancel: OFF":"Storno: AUS");
-  }
-  if(bP&&tP){
-    bP.classList.toggle("on",optPool);
-    tP.textContent=optPool
-      ?(e?"Pool/Beach: ON":"Pool/Strand: EIN")
-      :(e?"Pool/Beach: OFF":"Pool/Strand: AUS");
-  }
-  if(bW&&tW){
-    bW.classList.toggle("on",optWifi);
-    tW.textContent=optWifi
-      ?(e?"Wi-Fi: ON":"WLAN: EIN")
-      :(e?"Wi-Fi: OFF":"WLAN: AUS");
-  }
-}
-function toggleOpt(w){
-  if(w==="cancel")optCancel=!optCancel;
-  if(w==="pool")optPool=!optPool;
-  if(w==="wifi")optWifi=!optWifi;
-  updOptButtons();
-  updLinks();
-}
-function pad2(n){return n<10?"0"+n:""+n;}
-function todayIso(){
-  const d=new Date();
-  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
-}
-function fmtDisp(iso){
-  if(!iso)return "";
-  const p=iso.split("-");
-  return p.length===3?(p.at(2)+"."+p.at(1)+"."+p.at(0)):iso;
-}
-function updDateDisplays(){
-  byId("hinDisp").value=fmtDisp(byId("hin").value);
-  byId("rueckDisp").value=fmtDisp(byId("rueck").value);
-}
-function buildCalDom(){
-  const pop=byId("calPop");
-  if(!pop||pop.firstChild)return;
-  pop.innerHTML=
-    '<div class="cal-box"><div class="cal-hdr">'+
-    '<span class="cal-nav" onclick="stepMonth(-1)">◀</span>'+
-    '<span id="calTitle"></span>'+
-    '<span class="cal-nav" onclick="stepMonth(1)">▶</span>'+
-    '</div><div class="cal-sub" id="calSub"></div>'+
-    '<div class="cal-wk" id="calWk"></div>'+
-    '<div class="cal-days" id="calDays"></div>'+
-    '<div class="cal-ft">'+
-    '<span class="cal-btn clr" onclick="clearCal()">🗑️ Clear</span>'+
-    '<span class="cal-btn" onclick="closeCal()">✖ OK</span>'+
-    '</div></div>';
-}
-function openCal(mode){
-  buildCalDom();
-  calMode=mode;
-  const base=(byId(mode).value||byId("hin").value||todayIso());
-  const p=base.split("-");
-  calY=parseInt(p.at(0),10);
-  calM=parseInt(p.at(1),10)-1;
-  renderCal();
-  byId("calPop").classList.add("open");
-}
-function closeCal(){byId("calPop").classList.remove("open");}
-function stepMonth(d){
-  calM+=d;
-  if(calM>11){calM=0;calY++;}
-  if(calM<0){calM=11;calY--;}
-  renderCal();
-}
-function clearCal(){
-  byId(calMode).value="";
-  if(calMode==="hin")byId("rueck").value="";
-  updDateDisplays();
-  updLinks();
-  closeCal();
-}
-function pickDate(iso){
-  if(calMode==="hin"){
-    if(iso<todayIso())return;
-    byId("hin").value=iso;
-    if(byId("rueck").value&&byId("rueck").value<=iso)byId("rueck").value="";
-  }else{
-    const minRet=(byId("hin").value||todayIso());
-    if(iso<=minRet)return;
-    byId("rueck").value=iso;
-  }
-  updDateDisplays();
-  updLinks();
-  closeCal();
-}
-function renderCal(){
-  const e=isEn();
-  const mStr=e
-    ?"January,February,March,April,May,June,July,August,"+
-     "September,October,November,December"
-    :"Januar,Februar,März,April,Mai,Juni,Juli,August,"+
-     "September,Oktober,November,Dezember";
-  byId("calTitle").textContent=mStr.split(",").at(calM)+" "+calY;
-  byId("calSub").textContent=(calMode==="hin")
-    ?(e?"Select Check-in Date":"Check-in Datum wählen")
-    :(e?"Select Check-out Date":"Check-out Datum wählen");
-  const wk=byId("calWk");
-  wk.textContent="";
-  (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So")
-    .split(",").forEach(function(w){
-      const s=document.createElement("span");
-      s.textContent=w;
-      wk.appendChild(s);
-    });
-  const daysBox=byId("calDays");
-  daysBox.textContent="";
-  const firstDow=(new Date(calY,calM,1).getDay()+6)%7;
-  const maxDays=new Date(calY,calM+1,0).getDate();
-  const minIso=(calMode==="rueck")
-    ?(byId("hin").value||todayIso())
-    :todayIso();
-  const selIso=byId(calMode).value;
-  for(let i=0;i<firstDow;i++){
-    const emp=document.createElement("span");
-    emp.className="cal-day emp";
-    daysBox.appendChild(emp);
-  }
-  for(let d=1;d<=maxDays;d++){
-    const iso=calY+"-"+pad2(calM+1)+"-"+pad2(d);
-    const btn=document.createElement("span");
-    btn.className="cal-day";
-    btn.textContent=""+d;
-    const isBlocked=(calMode==="rueck")?(iso<=minIso):(iso<minIso);
-    if(isBlocked)btn.classList.add("dis");
-    else{
-      if(iso===selIso)btn.classList.add("sel");
-      btn.onclick=function(){pickDate(iso);};
-    }
-    daysBox.appendChild(btn);
-  }
-}
-function cleanZiel(val){
-  return (val||"").replace(/\s*\([^)]*\)/g,"").trim();
-}
-function buildHotelUrl(type,ziel,hin,rueck,pax,rooms){
-  const e=isEn(),q=encodeURIComponent(ziel),pfx="https"+":"+"//";
-  if(type==="bkg"){
-    return pfx+"www."+"booking."+"com/searchresults."+(e?"en-gb":"de")+
-      ".html?ss="+q+"&checkin="+hin+"&checkout="+rueck+
-      "&group_adults="+pax+"&no_rooms="+rooms;
-  }
-  if(type==="agd"){
-    return pfx+"www."+"agoda."+"com/search?city="+q+
-      "&checkIn="+hin+"&checkOut="+rueck+
-      "&adults="+pax+"&rooms="+rooms;
-  }
-  if(type==="htl"){
-    return pfx+(e?("www."+"hotels."+"com"):("de."+"hotels."+"com"))+
-      "/Hotel-Search?destination="+q+"&startDate="+hin+
-      "&endDate="+rueck+"&adults="+pax+"&rooms="+rooms;
-  }
-  if(type==="trp"){
-    return pfx+(e?("www."+"trip."+"com"):("de."+"trip."+"com"))+
-      "/hotels/list?cityName="+q+"&checkin="+hin+
-      "&checkout="+rueck+"&adult="+pax+"&crn="+rooms;
-  }
-  if(type==="trv"){
-    return pfx+(e?("www."+"trivago."+"com"):("www."+"trivago."+"de"))+
-      "/?sQuery="+q;
-  }
-  return pfx+(e?("www."+"expedia."+"com"):("www."+"expedia."+"de"))+
-    "/Hotel-Search?destination="+q+"&startDate="+hin+
-    "&endDate="+rueck+"&adults="+pax+"&rooms="+rooms;
-}
-function updLinks(){
-  const rawZiel=byId("ziel").value||"",ziel=cleanZiel(rawZiel);
-  let hin=byId("hin").value||"",rueck=byId("rueck").value||"";
-  if(hin&&hin<todayIso()){
-    hin="";byId("hin").value="";rueck="";byId("rueck").value="";
-    updDateDisplays();
-  }
-  if(hin&&rueck&&rueck<=hin){
-    rueck="";byId("rueck").value="";updDateDisplays();
-  }
-  const pax=byId("pax").value||"2",rooms=byId("rooms").value||"1";
-  try{
-    localStorage.setItem("htl_ziel",rawZiel.trim());
-    localStorage.setItem("htl_hin",hin);
-    localStorage.setItem("htl_rueck",rueck);
-    localStorage.setItem("htl_pax",pax);
-    localStorage.setItem("htl_rooms",rooms);
-  }catch(e){}
-  const sb=byId("statusBox");
-  if(ziel&&hin&&rueck){
-    byId("lnkBkg").href=buildHotelUrl("bkg",ziel,hin,rueck,pax,rooms);
-    byId("lnkAgd").href=buildHotelUrl("agd",ziel,hin,rueck,pax,rooms);
-    byId("lnkHtl").href=buildHotelUrl("htl",ziel,hin,rueck,pax,rooms);
-    byId("lnkTrp").href=buildHotelUrl("trp",ziel,hin,rueck,pax,rooms);
-    byId("lnkTrv").href=buildHotelUrl("trv",ziel,hin,rueck,pax,rooms);
-    byId("lnkExp").href=buildHotelUrl("exp",ziel,hin,rueck,pax,rooms);
-    if(sb){
-      sb.style.borderColor="#16a34a";
-      sb.style.background="#f0fdf4";
-      sb.style.color="#166534";
-      sb.innerHTML=isEn()
-        ?("🟢 Hotel search ready: <strong>"+ziel+"</strong>")
-        :("🟢 Hotelsuche bereit: <strong>"+ziel+"</strong>");
-    }
-  }else if(sb){
-    sb.style.borderColor="#0284c7";
-    sb.style.background="#eff6ff";
-    sb.style.color="#1e3a8a";
-    sb.innerHTML=isEn()
-      ?"🔴 Please enter destination, check-in and check-out dates."
-      :"🔴 Bitte Reiseziel, Check-in und Check-out eingeben.";
-  }
-}
-function goPortal(type){
-  updLinks();
-  const ziel=cleanZiel(byId("ziel").value);
-  const hin=byId("hin").value||"",rueck=byId("rueck").value||"";
-  const pax=byId("pax").value||"2",rooms=byId("rooms").value||"1";
-  if(!ziel||!hin||!rueck){
-    const sb=byId("statusBox");
-    if(sb){
-      sb.style.borderColor="#dc2626";
-      sb.style.background="#fef2f2";
-      sb.style.color="#991b1b";
-    }
-    return false;
-  }
-  window.open(buildHotelUrl(type,ziel,hin,rueck,pax,rooms),"_blank");
-  return false;
+function toggleBgm(){
+  if(bgmOn){stopBgm();}else{playBgm();}
 }
 function hardKillAudio(){
   if(audioSrcNode){try{audioSrcNode.stop();}catch(e){}audioSrcNode=null;}
   if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
-  bgmOn=false;
-  updBgmLabel();
+  bgmOn=false;updBgmBtn();
 }
 function handleAppHide(){
   hardKillAudio();
@@ -955,32 +829,266 @@ window.addEventListener("blur",handleAppHide);
 document.addEventListener("visibilitychange",function(){
   if(document.hidden)handleAppHide();
 });
-function restoreState(){
-  let bgmPref="on";
+function upd(){
+  readLang();var e=isEn(),loc=e?"en-GB":"de-DE";
+  var now=new Date(),t=iso(now);
+  $("ci").min=t;
+  $("dt").textContent=now.toLocaleDateString(loc)+
+    " \u2022 "+now.toLocaleTimeString(loc);
+  var city=$("city").value.trim();
+  var fullCity=(city&&selCountry)?(city+", "+selCountry):city;
+  var ci=$("ci").value,co=$("co").value;
+  if(ci){
+    var dMin=new Date(ci+"T12:00:00");
+    dMin.setDate(dMin.getDate()+1);
+    var nextDay=iso(dMin);$("co").min=nextDay;
+    if(!co||co<=ci){co=nextDay;$("co").value=nextDay;}
+  }else{$("co").min=t;}
+  var px=+$("px").value||2,rm=+$("rm").value||1;
+  var st=+$("st").value||0,ab=$("ab").checked;
+  var abVal=$("abType").value;
+  var rmBox=$("rmBox");
+  if(ab){
+    $("rm").style.display="none";
+    $("abType").style.display="block";
+    $("lblRm").textContent=e
+      ?"\uD83D\uDD34 Airbnb Accommodation Type (Required)"
+      :"\uD83D\uDD34 Airbnb Unterkunftsart (Pflichtwahl)";
+    rmBox.classList.toggle("req",!abVal);
+    rmBox.classList.toggle("ab-ok",Boolean(abVal));
+  }else{
+    $("rm").style.display="block";
+    $("abType").style.display="none";
+    $("lblRm").textContent=e?"Rooms":"Zimmer";
+    rmBox.classList.remove("req");
+    rmBox.classList.remove("ab-ok");
+  }
+   var aid=getAid(city),bid=getBid(city),tid=getTid(city);
+  $("f4").action=P+H_BK+"/searchresults.html";
+  document.querySelectorAll(".htl").forEach(function(el){
+    el.classList.toggle("off",ab);
+  });
+  var abReady=ab&&Boolean(abVal);
+  $("h8").classList.toggle("off",!abReady);
+  var bad=(ci&&ci<t)||(co&&co<=t)||(ci&&co&&co<=ci);
+  $("cib").classList.toggle("err",Boolean(ci&&ci<t));
+  $("cob").classList.toggle("err",Boolean(bad));
+  if(ab&&!abVal){
+    $("info").style.background="#fef2f2";
+    $("info").style.color="#991b1b";
+    $("info").textContent=e
+      ?"\uD83D\uDD34 Please choose Private Room or Entire Place first!"
+      :"\uD83D\uDD34 Bitte zuerst Zimmer oder Gesamte Unterkunft ausw\u00e4hlen!";
+  }else if(ci&&co&&!bad){
+    var dA=new Date(ci+"T12:00:00"),dB=new Date(co+"T12:00:00");
+    var n=Math.max(1,Math.round((dB-dA)/86400000));
+    $("nt").textContent=e
+      ?n+(n===1?" NIGHT":" NIGHTS")
+      :n+(n===1?" NACHT":" N\u00c4CHTE");
+    $("info").style.background="#eff6ff";
+    $("info").style.color="#1e3a8a";
+    var unitTxt=ab
+      ?(abVal==="room"
+        ?(e?"Private Room":"Ein Zimmer")
+        :(e?"Entire Place":"Gesamte Unterkunft"))
+      :(rm+(e?" Rm.":" Zi."));
+    $("info").textContent=e
+      ?("Selection: "+(fullCity||"Destination")+" \u2022 "+n+
+        (n===1?" Night":" Nights")+" \u2022 "+px+
+        " Guests \u2022 "+unitTxt)
+      :("Auswahl: "+(fullCity||"Ziel")+" \u2022 "+n+
+        (n===1?" Nacht":" N\u00e4chte")+" \u2022 "+px+
+        " Pers. \u2022 "+unitTxt);
+  }
+  if(ci&&co&&!bad){
+    var q=encodeURIComponent(city);
+    var qMom=encodeURIComponent(normCity(city));
+    var qFull=encodeURIComponent(fullCity);
+    var bFilt=st>0?"class="+st:"";
+    var dom=e?".com":".de";
+    var hPath="/hotels/"+q+"/"+ci+"/"+co+"/"+px+"adults/"+rm+"rooms";
+    var mPath="/hotels/"+qMom+"/"+ci+"/"+co+"/"+px+"adults/"+rm+"rooms";
+    $("h1").href=P+"www.kayak"+dom+hPath+(e?"?lang=en":"");
+    $("h2").href=P+"www.expedia"+dom+
+      "/Hotel-Search?destination="+qFull+
+      "&startDate="+ci+"&endDate="+co+
+      "&adults="+px+"&rooms="+rm+
+      (e?"&langid=1033":"")+(st>0?"&star="+(st*10):"");
+    $("h3").href=P+"www.momondo"+dom+mPath+(e?"?lang=en":"");
+    $("b_ss").value=fullCity;$("b_ssne").value=fullCity;
+    $("b_ssu").value=fullCity;$("b_did").disabled=!bid;
+    $("b_did").value=bid;$("b_dty").disabled=!bid;
+    $("b_dty").value=bid?"city":"";
+    $("b_ci").value=ci;$("b_co").value=co;
+    $("b_px").value=px;$("b_rm").value=rm;
+    $("b_flt").disabled=!bFilt;$("b_flt").value=bFilt;
+    var agLoc=e?"en-gb":"de-de";
+    var agCityId=aid||"16154";
+    $("h5").href=P+H_AG+"/"+agLoc+"/search?city="+agCityId+
+      "&checkIn="+ci+"&checkOut="+co+"&los="+n+
+      "&rooms="+rm+"&adults="+px+"&children=0"+
+      "&currencyCode=EUR&languageId="+(e?"1":"9");
+    var dt1=ci.replace(/-/g,""),dt2=co.replace(/-/g,"");
+    var trHost=H_TR+(e?".co.uk":".de");
+    var trBase=e?"/en-GB":"/de";
+    var trSlug=slugify(city)+
+      (selCountry?("-"+slugify(selCountry)):"");
+    var trTid=tid||"200-0";
+    $("h6").href=P+trHost+trBase+"/lm/hotels-"+trSlug+
+      "?search="+trTid+";dr-"+dt1+"-"+dt2+";drs-40;rc-"+
+      rm+"-"+px+(st>0?";st-"+st:"");
+    var abParam="";
+    if(abVal==="room"){
+      abParam="&room_types%5B%5D=Private%20room";
+    }else if(abVal==="entire"){
+      abParam="&room_types%5B%5D=Entire%20home%2Fapt";
+    }
+    $("h8").href=P+"www.airbnb"+dom+"/s/"+qFull+
+      "/homes?tab_id=home_tab&checkin="+ci+
+      "&checkout="+co+"&adults="+px+abParam+
+      (e?"&locale=en":"&locale=de");
+  }else if(!(ab&&!abVal)){
+    $("nt").textContent=e
+      ?(bad?"CHECK DATES":"DATES")
+      :(bad?"DATUM PR\u00dcFEN":"ZEITRAUM");
+    $("info").style.background=bad?"#fee2e2":"#eff6ff";
+    $("info").style.color=bad?"#991b1b":"#1e3a8a";
+    $("info").textContent=e
+      ?(bad?"Please check dates."
+        :"Please select destination, check-in and check-out.")
+      :(bad?"Bitte Datum pr\u00fcfen."
+        :"Bitte Reiseziel, Check-in und Check-out w\u00e4hlen.");
+  }
   try{
-    if(localStorage.getItem("pab_lang")==="en")setLang("en");
-    if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
-    const qs=new URLSearchParams(window.location.search);
-    byId("ziel").value=qs.get("ziel")||localStorage.getItem("htl_ziel")||"";
-    byId("hin").value=qs.get("hin")||localStorage.getItem("htl_hin")||"";
-    byId("rueck").value=qs.get("rueck")||localStorage.getItem("htl_rueck")||"";
-    const sp=qs.get("pax")||localStorage.getItem("htl_pax");
-    if(sp)byId("pax").value=sp;
-    const sr=localStorage.getItem("htl_rooms");
-    if(sr)byId("rooms").value=sr;
-  }catch(e){}
-  if(bgmPref==="off")skipPortal();
-  updOptButtons();
-  updDateDisplays();
-  updLinks();
+    localStorage.setItem("rk_hotel",JSON.stringify({
+      city:$("city").value,country:selCountry,cc:cc,ci:ci,co:co,
+      px:px,rm:rm,st:st,ab:ab,abType:abVal
+    }));
+  }catch(err){}
 }
-restoreState();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
+function showAc(list,msg){
+  var box=$("lc");box.textContent="";
+  if(msg){
+    var m=document.createElement("div");
+    m.textContent=msg;m.style.color="#64748b";
+    box.appendChild(m);
+  }
+  if(!list||list.length===0){box.style.display="none";return;}
+  list.forEach(function(it){
+    var d=document.createElement("div");
+    d.textContent=it.name+(it.country?" ("+it.country+")":"");
+    d.onmousedown=function(ev){
+      ev.preventDefault();$("city").value=it.name;
+      selCountry=it.country||"";
+      cc=(it.country_code||"de").toLowerCase();
+      box.style.display="none";upd();
+    };
+    box.appendChild(d);
+  });
+  box.style.display="block";
+}
+function searchWorldCities(q,done){
+  var l=isEn()?"en":"de";
+  var noRes=isEn()?"No location found":"Kein Ort gefunden";
+  var u1=P+H_OM+"/v1/search?name="+
+    encodeURIComponent(q)+"&count=8&language="+l+"&format=json";
+  var u2=P+"photon.komoot.io"+"/api/?q="+
+    encodeURIComponent(q)+"&lang="+l+"&limit=8";
+  var u3=P+"nominatim.openstreetmap.org"+
+    "/search?format=json&accept-language="+l+"&limit=8&q="+
+    encodeURIComponent(q);
+  function tryNominatim(){
+    fetch(u3).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.length>0){
+        done(j.map(function(x){
+          var p=String(x.display_name||q).split(",");
+          return{
+            name:p.slice(0,1).join("").trim(),
+            country:p.slice(-1).join("").trim(),
+            country_code:l
+          };
+        }),"");
+      }else{done(new Array(),noRes);}
+    }).catch(function(){done(new Array(),noRes);});
+  }
+  function tryPhoton(){
+    fetch(u2).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.features&&j.features.length>0){
+        done(j.features.map(function(f){
+          var pr=f.properties||{};
+          return{
+            name:pr.name||pr.city||q,
+            country:pr.country||"",
+            country_code:(pr.countrycode||l).toLowerCase()
+          };
+        }),"");
+      }else{tryNominatim();}
+    }).catch(tryNominatim);
+  }
+  fetch(u1).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.results&&j.results.length>0){done(j.results,"");}
+    else{tryPhoton();}
+  }).catch(tryPhoton);
+}
+$("city").addEventListener("input",function(){
+  selCountry="";upd();clearTimeout(acT);
+  var q=$("city").value.trim(),box=$("lc");
+  if(q.length<2){box.style.display="none";return;}
+  showAc(null,isEn()
+    ?"\uD83D\uDD0D Searching worldwide..."
+    :"\uD83D\uDD0D Suche weltweit...");
+  acT=setTimeout(function(){
+    searchWorldCities(q,function(res,errMsg){
+      if($("city").value.trim()!==q)return;
+      showAc(res,errMsg);
+    });
+  },200);
+});
+document.addEventListener("click",function(ev){
+  if(!$("lc").contains(ev.target)&&ev.target!==$("city")){
+    $("lc").style.display="none";
+  }
+});
+try{
+  if(localStorage.getItem("pab_bgm")==="off"){
+    var w0=$("wOverlay");if(w0)w0.style.display="none";
+  }
+}catch(e){}
+var todayStr=iso(new Date());
+try{
+  var saved=JSON.parse(localStorage.getItem("rk_hotel")||"null");
+  if(saved){
+    if(saved.city)$("city").value=saved.city;
+    if(saved.country)selCountry=saved.country;
+    if(saved.cc)cc=saved.cc;
+    if(saved.ci&&saved.ci>=todayStr)$("ci").value=saved.ci;
+    if(saved.co&&saved.co>todayStr)$("co").value=saved.co;
+    if(saved.px)$("px").value=saved.px;
+    if(saved.rm)$("rm").value=saved.rm;
+    if(saved.st)$("st").value=saved.st;
+    if(saved.ab!==undefined)$("ab").checked=saved.ab;
+    if(saved.abType)$("abType").value=saved.abType;
+  }
+}catch(err){}
+var d1=new Date();d1.setDate(d1.getDate()+1);
+$("ci").min=todayStr;if(!$("ci").value)$("ci").value=iso(d1);
+var d2=new Date($("ci").value+"T12:00:00");
+d2.setDate(d2.getDate()+1);$("co").min=iso(d2);
+if(!$("co").value||$("co").value<=$("ci").value)$("co").value=iso(d2);
+"city;ci;co;px;rm;st;ab;abType".split(";").forEach(function(id){
+  $(id).addEventListener("input",upd);
+  $(id).addEventListener("change",upd);
+});
+applyLang();
+upd();
+setInterval(upd,1000);
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js");
+}
 </script>
 </body>
 </html>
 
 
-  
 
   
