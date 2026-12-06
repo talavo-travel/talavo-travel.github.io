@@ -94,8 +94,6 @@ html,body{
   .w-stage p{font-size:.84rem}
   .wing-start-btn{font-size:.94rem;padding:12px 14px}
 }
-</style>
-<style>
 .hdr{
   display:flex;justify-content:space-between;align-items:center;
   background:#0f2942;padding:9px 14px;border-radius:12px;
@@ -150,6 +148,9 @@ input,select{
   height:39px;padding:0 12px;border:1px solid #93c5fd;
   border-radius:8px;box-sizing:border-box;font-size:.96rem;
   background:#f8fafc;color:var(--t);width:100%
+}
+#abType{
+  font-size:.76rem;padding:0 22px 0 8px;letter-spacing:-.01em
 }
 .f.req label{color:#b91c1c}
 .f.req select,.f.req input{
@@ -408,7 +409,7 @@ try{
         </select>
       </div>
     </div>
-<div class="f">
+    <div class="f">
       <label for="st" id="lblSt">Mindest-Sterne</label>
       <select id="st">
         <option value="0" id="st0">Alle Kategorien</option>
@@ -511,8 +512,8 @@ try{
       uns nicht. 🤣
     </div>
   </div>
-</div>
-<script>
+  </div>
+  <script>
 var $=function(id){return document.getElementById(id);};
 var P="https:"+String.fromCharCode(47,47);
 var H_AG="www."+String.fromCharCode(97,103,111,100,97)+".com";
@@ -661,7 +662,7 @@ function applyLang(){
   $("h2").textContent="Expedia Hotels";
   $("h3").textContent="Momondo";
   $("h8").textContent="Airbnb";
-var tMsg=e
+  var tMsg=e
     ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
     :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
   document.querySelectorAll(".agTick,.trTick").forEach(function(el){
@@ -1015,7 +1016,10 @@ setInterval(upd,1000);
 </body>
 </html>
 
-  
-
 
     
+
+
+  
+</style>
+<style>
