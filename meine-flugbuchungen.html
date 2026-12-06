@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f2942">
-<link rel="apple-touch-icon"
-  href="https://github.io">
+<link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
+<link rel="apple-touch-icon" href="TALAVO-Logo.png">
 <title id="pgTit">✈️ FyT Meine aktuellen Buchungen PRO</title>
 <style>
 :root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
@@ -21,75 +21,82 @@ html,body{
   html,body{height:auto;overflow:auto}
 }
 .welcome{
-  position:fixed;inset:0;background:rgba(15,41,66,.9);
-  display:flex;align-items:center;justify-content:center;
-  z-index:2000;padding:20px;backdrop-filter:blur(4px)
+  position:fixed;inset:0;z-index:2000;
+  padding:20px 20px 18px 20px;box-sizing:border-box;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:#071930;overflow:hidden
 }
-.w-card{
-  position:relative;overflow:hidden;
-  background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
-  border:2px solid #38bdf8;border-radius:18px;
-  padding:28px 24px;text-align:center;max-width:460px;width:100%;
-  box-shadow:0 16px 40px rgba(0,0,0,.5)
+.welcome-bg-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:35% center;z-index:0;
+  pointer-events:none;user-select:none
 }
-.w-card h2{
-  position:relative;margin:0 0 18px 0;color:#0f2942;
-  font-size:1.35rem;line-height:1.25
-}
-.w-sub-tit{
-  display:block;font-size:.98rem;font-weight:bold;
-  color:#0369a1;margin-top:4px
-}
-@keyframes iconFloat{
-  0%,100%{transform:translateY(0) rotate(-3deg)}
-  50%{transform:translateY(-3px) rotate(3deg)}
+.welcome::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(
+    circle at center,rgba(7,25,48,.22) 0%,rgba(7,25,48,.76) 100%
+  )
 }
 @keyframes orbitSmooth{
   0%{offset-distance:0%}
   100%{offset-distance:100%}
 }
-.w-btn{
-  position:relative;overflow:hidden;
-  display:flex;align-items:center;
-  justify-content:center;gap:12px;width:100%;max-width:390px;
-  margin:0 auto;box-sizing:border-box;
+.talavo-svg{width:100%;height:100%;display:block}
+.w-stage{
+  position:relative;z-index:2;max-width:520px;width:100%;
+  padding:20px 20px;border-radius:20px;text-align:center;
+  background:rgba(10,34,66,.78);border:2px solid #7dd3fc;
+  box-shadow:0 18px 46px rgba(0,0,0,.75)
+}
+.w-logo-box{
+  width:180px;height:100px;margin:0 auto 12px auto;
+  border-radius:14px;overflow:hidden;border:2px solid #bae6fd;
+  box-shadow:0 6px 18px rgba(0,0,0,.6);background:#0a2a5e
+}
+.w-stage h2{
+  margin:0 0 8px 0;color:#ffffff;font-size:1.5rem;font-weight:900;
+  text-shadow:0 2px 10px rgba(0,0,0,.85)
+}
+.w-stage p{
+  margin:0 0 16px 0;color:#e0f2fe;font-size:.94rem;
+  line-height:1.42;font-weight:bold;text-shadow:0 1px 6px rgba(0,0,0,.85)
+}
+.w-sub-en{display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px}
+.wing-start-btn{
+  position:relative;overflow:hidden;display:flex;align-items:center;
+  justify-content:center;gap:10px;width:100%;max-width:420px;
+  min-height:60px;margin:0 auto;box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;border:2px solid #7dd3fc;border-radius:14px;
-  padding:15px 18px;font-size:.98rem;font-weight:bold;
-  cursor:pointer;text-align:left;line-height:1.28;
-  box-shadow:0 8px 20px rgba(2,132,199,.45);
-  transition:transform .15s,box-shadow .15s;
+  color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
+  padding:14px 22px;font-size:1.05rem;font-weight:900;
+  cursor:pointer;text-align:center;font-family:inherit;
+  box-shadow:0 10px 26px rgba(2,132,199,.6);
   touch-action:manipulation;user-select:none
 }
-.w-btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 24px rgba(29,78,216,.55)
+.wing-start-btn:hover{
+  box-shadow:0 14px 30px rgba(56,189,248,.8)
 }
-.w-btn:active{transform:scale(.98)}
+.wing-btn-txt{
+  position:relative;z-index:3;pointer-events:none;
+  text-shadow:0 2px 6px rgba(0,0,0,.6)
+}
 .btn-p{
-  position:absolute;top:0;left:0;
-  font-size:.95rem;pointer-events:none;user-select:none;
-  offset-path:inset(5px round 11px);
-  offset-rotate:auto 45deg;
-  opacity:.85;
-  animation:orbitSmooth 22s infinite linear;z-index:1
+  position:absolute;top:0;left:0;margin:0;font-size:.98rem;
+  pointer-events:none;user-select:none;offset-path:inset(5px round 12px);
+  offset-rotate:auto 45deg;opacity:.92;
+  animation:orbitSmooth 22s infinite linear;z-index:2
 }
 .btn-p.p1{animation-delay:0s}
 .btn-p.p2{animation-delay:-5.5s}
 .btn-p.p3{animation-delay:-11s}
 .btn-p.p4{animation-delay:-16.5s}
-.w-icon{
-  position:relative;z-index:2;
-  display:flex;align-items:center;justify-content:center;
-  width:42px;height:42px;border-radius:11px;flex-shrink:0;
-  background:rgba(255,255,255,.18);border:1px solid #bae6fd;
-  font-size:1.45rem;animation:iconFloat 2.4s infinite ease-in-out
-}
-.w-txt{position:relative;z-index:2;display:flex;flex-direction:column}
-.w-line{white-space:nowrap}
-.w-btn-en{
-  display:block;font-size:.82rem;font-weight:bold;
-  color:#bae6fd;margin-top:3px;white-space:nowrap
+@media(max-width:600px){
+  .welcome{padding:12px 12px 14px 12px}
+  .w-stage{padding:16px 14px}
+  .w-logo-box{width:136px;height:76px}
+  .w-stage h2{font-size:1.22rem}
+  .w-stage p{font-size:.84rem}
+  .wing-start-btn{font-size:.94rem;padding:12px 14px}
 }
 </style>
 <style>
@@ -204,28 +211,41 @@ select{border-color:#93c5fd;color:var(--t)}
 </head>
 <body>
 <div class="welcome" id="wOverlay">
-  <div class="w-card">
-    <h2>
-      ✈️ Meine aktuellen Buchungen
-      <span class="w-sub-tit">My Current Bookings</span>
-    </h2>
-    <button type="button" class="w-btn" id="entryBtn"
-      onclick="enterBookings()">
-      <span class="btn-p p1">✈️</span>
-      <span class="btn-p p2">✈️</span>
-      <span class="btn-p p3">✈️</span>
-      <span class="btn-p p4">✈️</span>
-      <span class="w-icon">✈️</span>
-      <span class="w-txt">
-        <span class="w-line">Aktuelle Buchungen aktivieren ➡️</span>
-        <span class="w-btn-en">Activate Current Bookings ➡️</span>
+  <img src="Flügel.jpg" alt="" class="welcome-bg-img"
+    fetchpriority="high" decoding="sync">
+  <div class="w-stage">
+    <div class="w-logo-box">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+        <rect width="360" height="200" fill="#0a2a5e"/>
+        <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+        <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="68" letter-spacing="2">TALAVO</text>
+        <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+          font-family="sans-serif" font-weight="bold" font-size="16">
+          Finde dein(en) Hotel / Flug
+        </text>
+      </svg>
+    </div>
+    <h2>✈️ Meine aktuellen Buchungen</h2>
+    <p>
+      Verwalte deine gebuchten Flüge &amp; öffne deinen Spickzettel.
+      <span class="w-sub-en">My Current Bookings</span>
+    </p>
+    <button type="button" class="wing-start-btn"
+      id="entryBtn" onclick="enterBookings()">
+      <span class="btn-p p1" aria-hidden="true">✈️</span>
+      <span class="btn-p p2" aria-hidden="true">✈️</span>
+      <span class="btn-p p3" aria-hidden="true">✈️</span>
+      <span class="btn-p p4" aria-hidden="true">✈️</span>
+      <span class="wing-btn-txt">
+        Aktuelle Buchungen aktivieren ➡️
       </span>
     </button>
   </div>
 </div>
-<audio id="bgm"
-  src="https://github.io"
-  loop preload="auto"></audio>
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <script>
 try{
   if(localStorage.getItem("pab_bgm")==="off"){
@@ -243,11 +263,13 @@ try{
     <span class="seg act" id="navAct">
       ✈️ MEINE AKTUELLEN BUCHUNGEN (AKTIV)
     </span>
-    <a href="index.html" class="seg nav" id="navFlt">✈️ Flugsuche</a>
+    <a href="flugsuche.html" class="seg nav" id="navFlt">
+      ✈️ Flugsuche
+    </a>
     <a href="meine-hotelsuche.html" class="seg upg" id="navHtl">
       🏨 Hotelsuche ➡️
     </a>
-    <a href="./index.html" class="seg nav" id="navHome">
+    <a href="index.html" class="seg nav" id="navHome">
       🏠 Zurück zur Startseite
     </a>
   </div>
@@ -255,12 +277,12 @@ try{
 <div class="row">
   <div class="card">
     <div>
-      <div class="ct" id="cTit">🎫 Airline & Buchungsdaten</div>
+      <div class="ct" id="cTit">🎫 Airline &amp; Buchungsdaten</div>
       <div class="f">
-        <label for="u5" id="lblPort" style="color:#1e3a8a">
+        <label for="u5" id="lblPort">
           Airline oder Buchungsportal wählen
         </label>
-        <select id="u5">
+        <select id="u5" onchange="sv()">
           <option value="tk|pnr_ln|https://turkishairlines.com">
             Turkish Airlines
           </option>
@@ -294,7 +316,7 @@ try{
           <option value="pg|pnr_ln|https://bangkokair.com">
             Bangkok Airways
           </option>
-          <option value="vj|pnr_fn_ln|https://vietjetair.com">
+ <option value="vj|pnr_fn_ln|https://vietjetair.com">
             VietJet Air
           </option>
           <option value="ak|mail_pnr|https://airasia.com">
@@ -350,7 +372,7 @@ try{
             onclick="cp('u6','Nachname',this)">📋 Kopieren</button>
         </div>
       </div>
-     <div class="f" id="f_mail">
+      <div class="f" id="f_mail">
         <label for="u4" id="lblMail">Buchungs-E-Mail</label>
         <div class="inrow">
           <input type="email" id="u4" placeholder="name@beispiel.de">
@@ -362,7 +384,7 @@ try{
   </div>
   <div class="card">
     <div>
-      <div class="ct" id="cTit2">🛂 Reisedokumente & Status</div>
+      <div class="ct" id="cTit2">🛂 Reisedokumente &amp; Status</div>
       <div class="f">
         <label for="u_tknr" id="lblTk">Ticketnummer (freiwillig)</label>
         <div class="inrow">
@@ -404,7 +426,7 @@ try{
     unter Umständen auf der Seite der Airline.
   </div>
 </div>
-<script>
+  <script>
 const byId=id=>document.getElementById(id);
 const keys="u5;u3;u_fn;u6;u4;u_tknr;u_pp".split(";");
 const upKeys="u3;u_fn;u6;u_pp".split(";");
@@ -649,7 +671,9 @@ function updClock(){
   if(!dtEl)return;
   dtEl.textContent=now.toLocaleDateString(loc)+" • "+now.toLocaleTimeString(loc);
   const idx=ci++%cols.length;
-  dtEl.style.setProperty("background-color",cols.slice(idx,idx+1).join(""),"important");
+  dtEl.style.setProperty(
+    "background-color",cols.slice(idx,idx+1).join(""),"important"
+  );
 }
 function sv(){
   normCaps();updClock();
@@ -676,7 +700,9 @@ function sv(){
     ?"🔴 Required: Log in with your booking email on the portal"
     :"🔴 Benötigt: Login mit deiner Buchungs-E-Mail beim Portal";
   const d={};
-  keys.forEach(k=>Object.defineProperty(d,k,{value:byId(k).value,enumerable:true}));
+  keys.forEach(k=>Object.defineProperty(d,k,{
+    value:byId(k).value,enumerable:true
+  }));
   try{localStorage.setItem("rk_upg",JSON.stringify(d))}catch(err){}
 }
 (function ld(){
@@ -706,8 +732,7 @@ keys.forEach(k=>{
 </html>
 
 
-
-  
+          
 
 
 
