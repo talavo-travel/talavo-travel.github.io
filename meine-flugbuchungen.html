@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2942">
 <link rel="apple-touch-icon" href="TALAVO-Logo.png">
-<title id="pgTit">🎫 TALAVO Meine Flugbuchungen &amp; Check-in</title>
+<title id="pgTit">TALAVO Meine Flugbuchungen &amp; Check-in</title>
 <style>
 :root{
   --r:#0369a1;
@@ -78,6 +78,24 @@ body{
   border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
+.talavo-mini{
+  display:inline-block;
+  width:24px;
+  height:16px;
+  vertical-align:-2px;
+  margin-right:6px;
+  border-radius:3px;
+  border:1px solid #bae6fd;
+  box-shadow:0 1px 4px rgba(0,0,0,.45);
+  flex-shrink:0
+}
+.talavo-mini.lg{
+  width:30px;
+  height:20px;
+  vertical-align:-3px;
+  margin-right:8px;
+  border-radius:4px
+}
 .welcome{
   position:fixed;
   inset:0;
@@ -146,7 +164,10 @@ body{
   color:#ffffff;
   font-size:1.5rem;
   font-weight:900;
-  text-shadow:0 2px 10px rgba(0,0,0,.85)
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center
 }
 .w-stage p{
   margin:0 0 16px 0;
@@ -234,7 +255,9 @@ body{
   font-weight:bold;
   color:#fff;
   font-size:1.05rem;
-  margin:0
+  margin:0;
+  display:flex;
+  align-items:center
 }
 .cp{
   display:flex;
@@ -264,7 +287,9 @@ body{
   background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
   border:2px solid #e0f2fe;
   padding:3px 9px;
-  cursor:default
+  cursor:default;
+  display:inline-flex;
+  align-items:center
 }
 .mbtn{
   background:#1e3a8a;
@@ -341,7 +366,8 @@ label{
   font-weight:bold;
   font-size:.77rem;
   margin-bottom:2px;
-  color:#64748b
+  color:#64748b;
+  transition:color .2s
 }
 .f.req label{
   color:#b91c1c
@@ -360,7 +386,8 @@ input,select{
   font-size:.87rem;
   background:#f8fafc;
   color:#475569;
-  width:100%
+  width:100%;
+  transition:background .25s,border-color .25s,box-shadow .25s
 }
 select{
   border-color:#93c5fd;
@@ -372,6 +399,24 @@ select{
   background:#fef2f2;
   color:#7f1d1d;
   font-weight:bold
+}
+@keyframes nextReqGlow{
+  0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.35)}
+  50%{box-shadow:0 0 0 4px rgba(245,158,11,.85)}
+}
+.f.req.next-req label{
+  color:#b45309
+}
+.f.req.next-req input{
+  border:2.5px solid #f59e0b;
+  background:#fffbeb;
+  color:#78350f;
+  animation:nextReqGlow 1.3s infinite ease-in-out
+}
+.f.req.next-req .cpbtn{
+  background:#fef3c7;
+  border-color:#f59e0b;
+  color:#92400e
 }
 .cpbtn{
   height:31px;
@@ -573,7 +618,16 @@ select{
         </text>
       </svg>
     </div>
-    <h2>🎫 Meine Flugbuchungen!</h2>
+    <h2>
+      <svg class="talavo-mini lg" viewBox="0 0 36 24" aria-hidden="true">
+        <rect width="36" height="24" fill="#0a2a5e"/>
+        <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
+        <text x="18" y="18" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="17">T</text>
+      </svg>
+      <span>Meine Flugbuchungen!</span>
+    </h2>
     <p>
       Verwalte deine Buchungscodes und Check-in Links entspannt mit Musik.
       <span class="w-sub-en">
@@ -593,11 +647,18 @@ select{
 </div>
 <div class="hdr">
   <h1 class="tit">
-    <span class="de-txt">🎫 TALAVO Meine Flugbuchungen &amp; Check-in</span>
-    <span class="en-txt">🎫 TALAVO My Flight Bookings &amp; Check-in</span>
+    <svg class="talavo-mini" viewBox="0 0 36 24" aria-hidden="true">
+      <rect width="36" height="24" fill="#0a2a5e"/>
+      <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
+      <text x="18" y="18" text-anchor="middle" fill="#ffffff"
+        font-family="Arial Black,Impact,sans-serif" font-weight="900"
+        font-size="17">T</text>
+    </svg>
+    <span class="de-txt">TALAVO Meine Flugbuchungen &amp; Check-in</span>
+    <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 06:09:00</div>
+    <div class="seg" id="dt">07.12.2026 • 06:25:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -607,8 +668,16 @@ select{
       <span class="en-txt">🏨 Hotel Search ➡️</span>
     </a>
     <span class="seg act">
-      <span class="de-txt">🎫 FLUGBUCHUNGEN (AKTIV)</span>
-      <span class="en-txt">🎫 FLIGHT BOOKINGS (ACTIVE)</span>
+      <svg class="talavo-mini" viewBox="0 0 36 24" aria-hidden="true"
+        style="width:18px;height:12px;vertical-align:-1px;margin-right:4px">
+        <rect width="36" height="24" fill="#0a2a5e"/>
+        <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
+        <text x="18" y="18" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="17">T</text>
+      </svg>
+      <span class="de-txt">FLUGBUCHUNGEN (AKTIV)</span>
+      <span class="en-txt">FLIGHT BOOKINGS (ACTIVE)</span>
     </span>
     <a href="index.html" class="seg nav" onclick="markNav()">
       <span class="de-txt">🏠 Zurück zur Startseite</span>
@@ -721,7 +790,7 @@ select{
             onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
         </div>
       </div>
-       <div class="f req" id="f_ln">
+ <div class="f req" id="f_ln">
         <label for="u6">
           <span class="de-txt">Nachname (wie im Pass)</span>
           <span class="en-txt">Last Name (as in passport)</span>
@@ -788,7 +857,8 @@ select{
       <span class="de-txt">1️⃣ Spickzettel öffnen</span>
       <span class="en-txt">1️⃣ Open Sticky Note</span>
     </button>
-    <a id="go" href="#" target="_blank" rel="noopener" class="abtn go">
+    <a id="go" href="#" target="_blank" rel="noopener"
+      class="abtn go" onclick="finishTour()">
       <span class="de-txt">2️⃣ Airline-Seite öffnen ➡️</span>
       <span class="en-txt">2️⃣ Open Airline Website ➡️</span>
     </a>
@@ -821,7 +891,8 @@ let navInProgress=false;
 let audioCtx=null;
 let audioSrcNode=null;
 let audioBuf=null;
-let tourTimers=new Array();
+let tourStep=0;
+let tourTypingPause=null;
 
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
@@ -853,10 +924,7 @@ function markNav(){
   navInProgress=true;
   try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
 }
-function clearTour(){
-  while(tourTimers.length>0){
-    clearTimeout(tourTimers.pop());
-  }
+function hideBubbleOnly(){
   document.querySelectorAll(".tour-focus").forEach(function(el){
     el.classList.remove("tour-focus");
   });
@@ -864,8 +932,36 @@ function clearTour(){
     el.remove();
   });
 }
-function showTourStep(targetId,deTxt,enTxt,posCls){
-  clearTour();
+function finishTour(){
+  tourStep=5;
+  if(tourTypingPause)clearTimeout(tourTypingPause);
+  hideBubbleOnly();
+}
+function renderTourBubble(){
+  hideBubbleOnly();
+  if(tourStep<1||tourStep>4)return;
+  let targetId="",deTxt="",enTxt="",posCls="";
+  if(tourStep===1){
+    targetId="cardLeft";
+    deTxt="💬 1. hier ausfüllen";
+    enTxt="💬 1. fill in here";
+    posCls="in-top";
+  }else if(tourStep===2){
+    targetId="cardRight";
+    deTxt="💬 2. hier gern auch ausfüllen";
+    enTxt="💬 2. feel free to fill in here too";
+    posCls="in-top";
+  }else if(tourStep===3){
+    targetId="btnNote";
+    deTxt="💬 3. hier klicken und Spickzettel öffnen";
+    enTxt="💬 3. click here to open sticky note";
+    posCls="top";
+  }else if(tourStep===4){
+    targetId="go";
+    deTxt="💬 4. hier klicken und zur Airline wechseln";
+    enTxt="💬 4. click here to go to airline";
+    posCls="top";
+  }
   const el=byId(targetId);
   if(!el)return;
   el.classList.add("tour-focus");
@@ -874,26 +970,48 @@ function showTourStep(targetId,deTxt,enTxt,posCls){
   bub.textContent=isEn()?enTxt:deTxt;
   el.appendChild(bub);
 }
-function startGuideTour(){
-  clearTour();
-  const steps="cardLeft|💬 1. hier ausfüllen|💬 1. fill in here|in-top;"+
-    "cardRight|💬 2. hier gern auch ausfüllen|💬 2. feel free to fill in|in-top;"+
-    "btnNote|💬 3. hier klicken und Spickzettel öffnen|💬 3. click to open note|top;"+
-    "go|💬 4. hier klicken und zur Airline wechseln|💬 4. click to go to airline|top";
-  const list=steps.split(";");
-  list.forEach(function(raw,idx){
-    const p=raw.split("|");
-    const tId=p.shift();
-    const dTxt=p.shift();
-    const eTxt=p.shift();
-    const pCls=p.shift();
-    const t=setTimeout(function(){
-      showTourStep(tId,dTxt,eTxt,pCls);
-    },idx*2600);
-    tourTimers.push(t);
+function advanceTour(nextStep){
+  if(tourStep>=5||nextStep<=tourStep)return;
+  tourStep=nextStep;
+  renderTourBubble();
+}
+function updateNextReqHighlight(){
+  const reqMap="f_pnr|u3;f_fn|u_fn;f_ln|u6;f_mail|u4".split(";");
+  let foundNext=false;
+  let allDone=true;
+  reqMap.forEach(function(pair){
+    const p=pair.split("|");
+    const box=byId(p.shift());
+    const inp=byId(p.shift());
+    if(!box||!inp)return;
+    box.classList.remove("next-req");
+    if(box.classList.contains("req")){
+      if(inp.value.trim()===""){
+        allDone=false;
+        if(!foundNext){
+          box.classList.add("next-req");
+          foundNext=true;
+        }
+      }
+    }
   });
-  const endT=setTimeout(clearTour,list.length*2600);
-  tourTimers.push(endT);
+  return allDone;
+}
+function handleFieldProgress(inpId){
+  if(tourTypingPause)clearTimeout(tourTypingPause);
+  hideBubbleOnly();
+  const reqDone=updateNextReqHighlight();
+  const isLeft="u3;u_fn;u6;u4".split(";").includes(inpId);
+  const isRight="u_tknr;u_pp".split(";").includes(inpId);
+  tourTypingPause=setTimeout(function(){
+    if(tourStep===1){
+      if(reqDone)advanceTour(2);
+      else renderTourBubble();
+    }else if(tourStep===2){
+      if(isRight&&byId(inpId).value.trim()!=="")advanceTour(3);
+      else if(isLeft)renderTourBubble();
+    }
+  },900);
 }
 function updBgmLabel(){
   const b=byId("mbtn");
@@ -951,7 +1069,8 @@ function enterPortal(){
   if(w)w.style.display="none";
   if(c)c.checked=true;
   startBgm();
-  startGuideTour();
+  tourStep=0;
+  advanceTour(updateNextReqHighlight()?2:1);
 }
 function skipPortal(){
   const w=byId("wOverlay"),c=byId("enter-chk");
@@ -973,11 +1092,12 @@ function setLang(l){
   byId("lang-de").checked=!isE;
   document.documentElement.lang=isE?"en":"de";
   byId("pgTit").textContent=isE
-    ?"🎫 TALAVO My Flight Bookings & Check-in"
-    :"🎫 TALAVO Meine Flugbuchungen & Check-in";
+    ?"TALAVO My Flight Bookings & Check-in"
+    :"TALAVO Meine Flugbuchungen & Check-in";
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
   resetCpBtns();
   sv();
+  if(tourStep>=1&&tourStep<=4)renderTourBubble();
   setTimeout(updBgmLabel,10);
 }
 function normCaps(){
@@ -990,7 +1110,7 @@ function normCaps(){
   });
 }
 function cp(id,label,btn){
-  clearTour();
+  if(tourTypingPause)clearTimeout(tourTypingPause);
   normCaps();
   const el=byId(id),val=el.value.trim();
   if(!val){
@@ -1010,10 +1130,27 @@ function cp(id,label,btn){
     ?"✅ "+label+" ("+val+") copied!"
     :"✅ "+label+" ("+val+") kopiert!";
   byId("ts").style.display="block";
+  const reqDone=updateNextReqHighlight();
+  const isRightBtn=(id==="u_tknr"||id==="u_pp");
+  const allLeftFilledCps="u3|cpPnr;u_fn|cpFn;u6|cpLn;u4|cpMail".split(";")
+    .every(function(pair){
+      const p=pair.split("|");
+      const v=byId(p.shift()).value.trim();
+      const b=byId(p.shift());
+      return v===""||(b&&b.classList.contains("ok"));
+    });
+  if(isRightBtn){
+    advanceTour(3);
+  }else if(tourStep===1&&(reqDone||allLeftFilledCps)){
+    advanceTour(2);
+  }else if(tourStep===2&&allLeftFilledCps){
+    advanceTour(3);
+  }
 }
 async function openNote(){
-  clearTour();
+  if(tourTypingPause)clearTimeout(tourTypingPause);
   sv();
+  advanceTour(4);
   const parts=byId("u5").value.split("|"),code=parts.shift();
   const airlineName=byId("u5").options.item(byId("u5").selectedIndex).text;
   const stepTxt=Object.getOwnPropertyDescriptor(guides,code);
@@ -1068,8 +1205,8 @@ async function openNote(){
           box.appendChild(pip.document.createTextNode(st));
         });
         b.appendChild(box);
-       }
-       items.forEach(function(it){
+      }
+      items.forEach(function(it){
         const p=it.split("|"),lbl=p.shift(),id=p.join("");
         let val=byId(id).value.trim();
         if(upKeys.includes(id))val=val.toUpperCase();
@@ -1128,6 +1265,7 @@ function sv(){
   byId("f_fn").classList.toggle("req",reqFn);
   byId("f_ln").classList.toggle("req",reqLn);
   byId("f_mail").classList.toggle("req",reqMail);
+  updateNextReqHighlight();
   if(mode==="pnr_ln")byId("hint").textContent=e
     ?"🔴 Required: Booking Code (PNR) + Last Name"
     :"🔴 Benötigt: Buchungscode (PNR) + Nachname";
@@ -1188,17 +1326,25 @@ function restoreState(){
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
   }catch(e){}
-  if(bgmPref==="off"){
-    skipPortal();
-    startGuideTour();
-  }
   resetCpBtns();
   sv();
+  if(bgmPref==="off"){
+    skipPortal();
+    tourStep=0;
+    advanceTour(updateNextReqHighlight()?2:1);
+  }
   setInterval(updClock,1000);
 }
 keys.forEach(function(k){
-  byId(k).addEventListener("input",function(){clearTour();resetCpBtns();sv();});
-  byId(k).addEventListener("change",function(){clearTour();resetCpBtns();sv();});
+  byId(k).addEventListener("input",function(){
+    resetCpBtns();
+    sv();
+    if(k!=="u5")handleFieldProgress(k);
+  });
+  byId(k).addEventListener("change",function(){
+    resetCpBtns();
+    sv();
+  });
 });
 restoreState();
 if("serviceWorker" in navigator){
