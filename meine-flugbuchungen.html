@@ -379,7 +379,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 10:35:00</div>
+    <div class="seg" id="dt">07.12.2026 • 10:51:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -869,6 +869,13 @@ function fillNoteDom(doc,stepList,items){
     }
   });
 }
+function pinNoteTopLeft(win){
+  if(!win)return;
+  const lx=Math.max(0,window.screenX||0);
+  try{win.moveTo(lx,0);}catch(e){}
+  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},120);
+  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},350);
+}
 async function openNote(){
   sv();
   if(tourActive){
@@ -905,8 +912,8 @@ async function openNote(){
       const pip=await window.documentPictureInPicture.requestWindow({
         width:300,height:400
       });
-      try{pip.moveTo(12,80);}catch(e){}
       fillNoteDom(pip.document,stepList,items);
+      pinNoteTopLeft(pip);
       return;
     }catch(e){}
   }
@@ -919,8 +926,9 @@ async function openNote(){
     pop.document.title="TALAVO Spickzettel";
     pop.document.body.textContent="";
     fillNoteDom(pop.document,stepList,items);
+    pinNoteTopLeft(pop);
   }
-}  
+}
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
   if(!dtEl)return;
@@ -1021,3 +1029,6 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
 </script>
 </body>
 </html>
+
+
+  
