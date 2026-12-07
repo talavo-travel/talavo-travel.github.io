@@ -373,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 09:26:00</div>
+    <div class="seg" id="dt">07.12.2026 • 09:44:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -613,10 +613,10 @@ function onGoAirline(){
   finishTour();
   if(noteWinRef&&!noteWinRef.closed){
     setTimeout(function(){
-      try{noteWinRef.moveTo(0,0);noteWinRef.focus();}catch(e){}
+      try{noteWinRef.focus();}catch(e){}
     },250);
     setTimeout(function(){
-      try{noteWinRef.moveTo(0,0);noteWinRef.focus();}catch(e){}
+      try{noteWinRef.focus();}catch(e){}
     },700);
   }
 }
@@ -874,6 +874,13 @@ function fillNoteDom(doc,stepList,items){
     }
   });
 }
+function pinWindowTopLeft(win){
+  if(!win)return;
+  const lx=Math.max(0,window.screenX||0);
+  try{win.moveTo(lx,0);}catch(e){}
+  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},120);
+  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},350);
+}
 async function openNote(){
   sv();
   if(tourActive){
@@ -905,29 +912,28 @@ async function openNote(){
       byId("ts").style.display="block";
     }catch(e){}
   }
-  if("documentPictureInPicture" in window){
-    try{
-      const pip=await window.documentPictureInPicture.requestWindow({
-        width:300,height:400
-      });
-      noteWinRef=pip;
-      try{pip.moveTo(0,0);}catch(e){}
-      fillNoteDom(pip.document,stepList,items);
-      return;
-    }catch(e){}
-  }
-  if(noteWinRef&&!noteWinRef.closed){try{noteWinRef.close();}catch(e){}}
+  const lx=Math.max(0,window.screenX||0);
   const pop=window.open(
-    "","talavoNoteTopLeft",
-    "width=300,height=400,left=0,top=0,screenX=0,screenY=0,resizable=yes"
+    "","talavoNote",
+    "width=300,height=390,left="+lx+",top=0,resizable=yes,scrollbars=yes"
   );
   if(pop){
     noteWinRef=pop;
     pop.document.title="TALAVO Spickzettel";
     pop.document.body.textContent="";
-    try{pop.moveTo(0,0);pop.resizeTo(310,430);}catch(e){}
-    setTimeout(function(){try{pop.moveTo(0,0);}catch(e){}},120);
+    pinWindowTopLeft(pop);
     fillNoteDom(pop.document,stepList,items);
+    return;
+  }
+  if("documentPictureInPicture" in window){
+    try{
+      const pip=await window.documentPictureInPicture.requestWindow({
+        width:300,height:380
+      });
+      noteWinRef=pip;
+      pinWindowTopLeft(pip);
+      fillNoteDom(pip.document,stepList,items);
+    }catch(e){}
   }
 }
 function updClock(){
