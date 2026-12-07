@@ -137,146 +137,6 @@ body{
   height:100%;
   display:block
 }
-.w-stage{
-  position:relative;
-  z-index:2;
-  max-width:520px;
-  width:100%;
-  padding:20px 20px;
-  border-radius:20px;
-  text-align:center;
-  background:rgba(10,34,66,.78);
-  border:2px solid #7dd3fc;
-  box-shadow:0 18px 46px rgba(0,0,0,.75)
-}
-.w-logo-box{
-  width:180px;
-  height:100px;
-  margin:0 auto 12px auto;
-  border-radius:14px;
-  overflow:hidden;
-  border:2px solid #bae6fd;
-  box-shadow:0 6px 18px rgba(0,0,0,.6);
-  background:#0a2a5e
-}
-.w-stage h2{
-  margin:0 0 8px 0;
-  color:#ffffff;
-  font-size:1.5rem;
-  font-weight:900;
-  text-shadow:0 2px 10px rgba(0,0,0,.85);
-  display:flex;
-  align-items:center;
-  justify-content:center
-}
-.w-stage p{
-  margin:0 0 16px 0;
-  color:#e0f2fe;
-  font-size:.94rem;
-  line-height:1.42;
-  font-weight:bold;
-  text-shadow:0 1px 6px rgba(0,0,0,.85)
-}
-.w-sub-en{
-  display:block;
-  color:#7dd3fc;
-  font-size:.86rem;
-  margin-top:4px
-}
-.wing-start-btn{
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  width:100%;
-  max-width:420px;
-  min-height:60px;
-  margin:0 auto;
-  box-sizing:border-box;
-  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;
-  border:2.5px solid #7dd3fc;
-  border-radius:16px;
-  padding:14px 22px;
-  font-size:1.05rem;
-  font-weight:900;
-  cursor:pointer;
-  text-align:center;
-  font-family:inherit;
-  box-shadow:0 10px 26px rgba(2,132,199,.6);
-  touch-action:manipulation;
-  user-select:none
-}
-.wing-start-btn:hover{
-  box-shadow:0 14px 30px rgba(56,189,248,.8)
-}
-.wing-btn-txt{
-  position:relative;
-  z-index:3;
-  pointer-events:none;
-  text-shadow:0 2px 6px rgba(0,0,0,.6)
-}
-.btn-p{
-  position:absolute;
-  top:0;
-  left:0;
-  margin:0;
-  font-size:.98rem;
-  pointer-events:none;
-  user-select:none;
-  offset-path:inset(5px round 12px);
-  offset-rotate:auto 45deg;
-  opacity:.92;
-  animation:orbitSmooth 22s infinite linear;
-  z-index:2
-}
-.btn-p.p1{animation-delay:0s}
-.btn-p.p2{animation-delay:-5.5s}
-.btn-p.p3{animation-delay:-11s}
-.btn-p.p4{animation-delay:-16.5s}
-.hdr{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#0f2942;
-  padding:7px 14px;
-  border-radius:11px;
-  margin:0;
-  width:100%;
-  box-sizing:border-box;
-  border:1px solid #0284c7;
-  flex-wrap:wrap;
-  gap:6px;
-  flex-shrink:0
-}
-.tit{
-  font-weight:bold;
-  color:#fff;
-  font-size:1.05rem;
-  margin:0;
-  display:flex;
-  align-items:center
-}
-.cp{
-  display:flex;
-  gap:5px;
-  align-items:center;
-  flex-wrap:wrap
-}
-.seg{
-  font-size:.69rem;
-  padding:4px 8px;
-  border-radius:6px;
-  font-weight:bold;
-  color:#fff;
-  text-transform:uppercase;
-  background:#0284c7;
-  text-decoration:none;
-  border:1px solid #38bdf8;
-  white-space:nowrap
-}
 .seg.nav{
   background:#1e40af
 }
@@ -660,7 +520,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 06:45:00</div>
+    <div class="seg" id="dt">07.12.2026 • 06:57:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -681,7 +541,7 @@ select{
       <span class="de-txt">FLUGBUCHUNGEN (AKTIV)</span>
       <span class="en-txt">FLIGHT BOOKINGS (ACTIVE)</span>
     </span>
-     <a href="index.html" class="seg nav" onclick="markNav()">
+ <a href="index.html" class="seg nav" onclick="markNav()">
       <span class="de-txt">🏠 Zurück zur Startseite</span>
       <span class="en-txt">🏠 Back to Home</span>
     </a>
@@ -792,7 +652,7 @@ select{
             onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
         </div>
       </div>
-      <div class="f req" id="f_ln">
+  <div class="f req" id="f_ln">
         <label for="u6">
           <span class="de-txt">Nachname (wie im Pass)</span>
           <span class="en-txt">Last Name (as in passport)</span>
@@ -1177,7 +1037,6 @@ async function openNote(){
   sv();
   advanceTour(4);
   const parts=byId("u5").value.split("|"),code=parts.shift();
-  const airlineName=byId("u5").options.item(byId("u5").selectedIndex).text;
   const stepTxt=Object.getOwnPropertyDescriptor(guides,code);
   const stepList=(stepTxt?stepTxt.value:"").split("|");
   const items=(
@@ -1205,14 +1064,27 @@ async function openNote(){
       const pip=await window.documentPictureInPicture.requestWindow({
         width:300,height:400
       });
+      const leftX=Math.max(12,(window.screenX||0)+14);
+      const topY=Math.max(40,(window.screenY||0)+90);
+      try{pip.moveTo(leftX,topY);}catch(e){}
       const b=pip.document.body;
       b.style.margin="0";b.style.padding="7px";
       b.style.background="#f0f9ff";b.style.fontFamily="sans-serif";
       const h=pip.document.createElement("div");
-      h.textContent="📌 "+airlineName;h.style.fontWeight="bold";
-      h.style.color="#0c4a6e";h.style.fontSize="14px";
-      h.style.marginBottom="6px";h.style.borderBottom="2px solid #0284c7";
-      h.style.paddingBottom="4px";b.appendChild(h);
+      h.style.display="flex";h.style.alignItems="center";
+      h.style.gap="7px";h.style.marginBottom="6px";
+      h.style.borderBottom="2px solid #0284c7";h.style.paddingBottom="5px";
+      h.innerHTML=
+        '<svg viewBox="0 0 90 36" width="64" height="26" '+
+        'style="border-radius:4px;border:1px solid #0284c7;flex-shrink:0">'+
+        '<rect width="90" height="36" fill="#0a2a5e"/>'+
+        '<polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>'+
+        '<text x="45" y="24" text-anchor="middle" fill="#ffffff" '+
+        'font-family="Arial Black,Impact,sans-serif" font-weight="900" '+
+        'font-size="17" letter-spacing="1">TALAVO</text></svg>'+
+        '<span style="font-weight:bold;color:#0c4a6e;font-size:13px">'+
+        (isEn()?"Sticky Note":"Spickzettel")+'</span>';
+      b.appendChild(h);
       if(stepList.join("")){
         const box=pip.document.createElement("div");
         box.style.background="#fef2f2";box.style.border="2px solid #991b1b";
@@ -1390,10 +1262,3 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
-
-
-  
-
-
-
-  
