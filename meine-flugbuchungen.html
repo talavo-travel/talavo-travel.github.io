@@ -32,11 +32,13 @@ body{
 #lang-en:checked ~ .hdr .de-txt,
 #lang-en:checked ~ .row .de-txt,
 #lang-en:checked ~ .bb .de-txt,
+#lang-en:checked ~ .top-note .de-txt,
 #lang-en:checked ~ .welcome .svg-de,
 #lang-en:checked ~ .hdr .svg-de{display:none}
 #lang-en:checked ~ .hdr .en-txt,
 #lang-en:checked ~ .row .en-txt,
 #lang-en:checked ~ .bb .en-txt,
+#lang-en:checked ~ .top-note .en-txt,
 #lang-en:checked ~ .welcome .svg-en,
 #lang-en:checked ~ .hdr .svg-en{display:inline}
 #lang-de:checked ~ .hdr .flg-de,
@@ -159,6 +161,35 @@ body{
   background:#0284c7;border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
+.top-note{
+  display:none;width:100%;box-sizing:border-box;flex-shrink:0;
+  background:#f0f9ff;border:2px solid #0284c7;border-radius:11px;
+  padding:7px 12px;box-shadow:0 4px 12px rgba(2,132,199,.18);
+  align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap
+}
+.top-note.show{display:flex}
+.tn-guide{
+  background:#fef2f2;border:1.5px solid #991b1b;color:#991b1b;
+  border-radius:7px;padding:4px 9px;font-size:.8rem;font-weight:bold
+}
+.tn-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1}
+.tn-chip{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;
+  border:1px solid #7dd3fc;border-radius:7px;padding:3px 8px;
+  font-size:.8rem;font-weight:bold;color:#0f172a
+}
+.tn-chip small{color:#475569;font-size:.72rem}
+.tn-chip button{
+  background:#0284c7;color:#fff;border:none;border-radius:4px;
+  padding:2px 6px;cursor:pointer;font-size:.75rem;font-weight:bold
+}
+.tn-chip button.ok{background:#16a34a}
+.tn-close{
+  background:#e2e8f0;color:#334155;border:1px solid #cbd5e1;
+  border-radius:6px;padding:4px 8px;font-weight:bold;cursor:pointer;
+  font-size:.78rem
+}
 .row{
   display:grid;grid-template-columns:1fr 1fr;gap:10px;
   width:100%;margin:0;padding:0;flex:1;min-height:0;
@@ -268,12 +299,6 @@ select{
   margin-left:-8px;border-width:8px;border-style:solid;
   border-color:#dc2626 transparent transparent transparent
 }
-.abtn.go .tour-bubble{
-  left:4px;transform:none;animation:none
-}
-.abtn.go .tour-bubble::after{
-  left:28px;margin-left:0
-}
 .bb{
   width:100%;box-sizing:border-box;flex-shrink:0;
   border:1px solid #93c5fd;background:#fff;
@@ -296,11 +321,11 @@ select{
   border-radius:7px;font-weight:bold;font-size:.8rem
 }
 .hintbox{
-  margin-top:8px;min-height:112px;display:flex;
+  margin-top:8px;min-height:96px;display:flex;
   align-items:center;background:#0f2942;color:#f8fafc;
   border:3px solid #991b1b;border-left:7px solid #dc2626;
-  border-radius:8px;padding:18px;font-size:.98rem;
-  line-height:1.48;box-sizing:border-box;
+  border-radius:8px;padding:14px 18px;font-size:.96rem;
+  line-height:1.45;box-sizing:border-box;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{color:#fde047}
@@ -379,7 +404,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 11:34:00</div>
+    <div class="seg" id="dt">07.12.2026 • 11:45:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -410,6 +435,11 @@ select{
     <label for="lang-de" class="flg flg-de" onclick="setLang('de')">🇩🇪</label>
     <label for="lang-en" class="flg flg-en" onclick="setLang('en')">🇬🇧</label>
   </div>
+</div>
+<div class="top-note" id="topNote">
+  <div class="tn-guide" id="tnGuide"></div>
+  <div class="tn-chips" id="tnChips"></div>
+  <button type="button" class="tn-close" onclick="closeTopNote()">✖️</button>
 </div>
 <div class="row">
   <div class="card" id="cardLeft">
@@ -530,12 +560,12 @@ select{
 </div>
 <div class="bb">
   <div class="acts">
-    <button type="button" class="abtn note" id="btnNote" onclick="openNote()">
+    <button type="button" class="abtn note" id="btnNote" onclick="openTopNote()">
       <span class="de-txt">1️⃣ Spickzettel öffnen</span>
       <span class="en-txt">1️⃣ Open Sticky Note</span>
     </button>
     <a id="go" href="#" target="_blank" rel="noopener"
-      class="abtn go" onclick="finishTour()">
+      class="abtn go" onclick="onGoAirline()">
       <span class="de-txt">2️⃣ Airline-Seite öffnen ➡️</span>
       <span class="en-txt">2️⃣ Open Airline Website ➡️</span>
     </a>
@@ -767,6 +797,7 @@ function setLang(l){
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
   refreshCpBtnTexts();sv();
   if(tourActive)renderCurrentStep(false);
+  if(byId("topNote").classList.contains("show"))renderTopNote();
   setTimeout(updBgmLabel,10);
 }
 function normCaps(){
@@ -798,6 +829,79 @@ function cp(id,label,btn){
     :"✅ "+label+" ("+val+") kopiert!";
   byId("ts").style.display="block";
   onTourCopy(id);
+}
+function getNotePayload(){
+  const rawVal=byId("u5").value||"";
+  const parts=rawVal.split("|"),code=parts.shift()||"";
+  const stepTxt=code?Object.getOwnPropertyDescriptor(guides,code):null;
+  const stepList=(stepTxt?stepTxt.value:"").split("|");
+  const items=(
+    "PNR|u3;Vorname|u_fn;Nachname|u6;"+
+    "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
+  ).split(";");
+  let clipAll="";
+  items.forEach(function(it){
+    const p=it.split("|"),lbl=p.shift(),id=p.join("");
+    let val=byId(id).value.trim();
+    if(upKeys.includes(id))val=val.toUpperCase();
+    if(val)clipAll+=lbl+": "+val+" | ";
+  });
+  return{stepList:stepList,items:items,clipAll:clipAll};
+}
+function renderTopNote(){
+  const data=getNotePayload();
+  const gEl=byId("tnGuide"),cEl=byId("tnChips");
+  gEl.textContent="";cEl.textContent="";
+  if(data.stepList.join("")){
+    gEl.textContent=(isEn()?"🧭 Guide: ":"🧭 Anleitung: ")+data.stepList.join("  •  ");
+    gEl.style.display="block";
+  }else{
+    gEl.style.display="none";
+  }
+  data.items.forEach(function(it){
+    const p=it.split("|"),lbl=p.shift(),id=p.join("");
+    let val=byId(id).value.trim();
+    if(upKeys.includes(id))val=val.toUpperCase();
+    if(val){
+      const chip=document.createElement("div");
+      chip.className="tn-chip";
+      const s1=document.createElement("small");
+      s1.textContent=lbl+":";
+      const s2=document.createElement("span");
+      s2.textContent=val;
+      const b=document.createElement("button");
+      b.type="button";b.textContent="📋";
+      b.onclick=function(){
+        if(navigator.clipboard)navigator.clipboard.writeText(val).catch(function(){});
+        b.classList.add("ok");b.textContent="✅";
+      };
+      chip.appendChild(s1);chip.appendChild(s2);chip.appendChild(b);
+      cEl.appendChild(chip);
+    }
+  });
+}
+function openTopNote(){
+  sv();
+  if(tourActive){
+    tourSteps=buildTourSteps();
+    tourIdx=tourSteps.length-1;
+    renderCurrentStep(false);
+  }
+  const data=getNotePayload();
+  if(data.clipAll){
+    try{
+      navigator.clipboard.writeText(data.clipAll);
+      byId("ts").textContent=isEn()
+        ?"✅ Sticky note ready at top! Now click button 2."
+        :"✅ Spickzettel oben geöffnet! Jetzt auf Button 2 klicken.";
+      byId("ts").style.display="block";
+    }catch(e){}
+  }
+  renderTopNote();
+  byId("topNote").classList.add("show");
+}
+function closeTopNote(){
+  byId("topNote").classList.remove("show");
 }
 function fillNoteDom(doc,stepList,items){
   const b=doc.body;
@@ -869,56 +973,28 @@ function fillNoteDom(doc,stepList,items){
     }
   });
 }
-async function openNote(){
-  sv();
-  if(tourActive){
-    tourSteps=buildTourSteps();
-    tourIdx=tourSteps.length-1;
-    renderCurrentStep(false);
-  }
-  const rawVal=byId("u5").value||"";
-  const parts=rawVal.split("|"),code=parts.shift()||"";
-  const stepTxt=code?Object.getOwnPropertyDescriptor(guides,code):null;
-  const stepList=(stepTxt?stepTxt.value:"").split("|");
-  const items=(
-    "PNR|u3;Vorname|u_fn;Nachname|u6;"+
-    "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
-  ).split(";");
-  let clipAll="";
-  items.forEach(function(it){
-    const p=it.split("|"),lbl=p.shift(),id=p.join("");
-    let val=byId(id).value.trim();
-    if(upKeys.includes(id))val=val.toUpperCase();
-    if(val)clipAll+=lbl+": "+val+" | ";
-  });
-  if(clipAll){
-    try{
-      navigator.clipboard.writeText(clipAll);
-      byId("ts").textContent=isEn()
-        ?"✅ Sticky note started! Now click button 2."
-        :"✅ Spickzettel gestartet! Jetzt auf Button 2 klicken.";
-      byId("ts").style.display="block";
-    }catch(e){}
-  }
+async function onGoAirline(){
+  finishTour();
+  const data=getNotePayload();
   if("documentPictureInPicture" in window){
     try{
       const pip=await window.documentPictureInPicture.requestWindow({
         width:300,height:400
       });
-      fillNoteDom(pip.document,stepList,items);
+      fillNoteDom(pip.document,data.stepList,data.items);
       return;
     }catch(e){}
   }
   if(noteWinRef&&!noteWinRef.closed){try{noteWinRef.close();}catch(e){}}
   const pop=window.open(
-    "","talavoNoteTop_"+Date.now(),
-    "width=300,height=390,left=40,top=45,screenX=40,screenY=45,resizable=yes"
+    "","talavoNoteAir_"+Date.now(),
+    "width=300,height=400,left=40,top=45,resizable=yes,scrollbars=yes"
   );
   if(pop){
     noteWinRef=pop;
     pop.document.title="TALAVO Spickzettel";
     pop.document.body.textContent="";
-    fillNoteDom(pop.document,stepList,items);
+    fillNoteDom(pop.document,data.stepList,data.items);
   }
 }
 function updClock(){
@@ -1006,6 +1082,7 @@ keys.forEach(function(k){
   byId(k).addEventListener("input",function(){
     if(k!=="u5")resetSingleCpBtn(k);
     sv();if(k!=="u5")onTourInput(k);
+    if(byId("topNote").classList.contains("show"))renderTopNote();
   });
   byId(k).addEventListener("change",function(){
     sv();
@@ -1014,6 +1091,7 @@ keys.forEach(function(k){
       else tourIdx=0;
       renderCurrentStep(false);
     }
+    if(byId("topNote").classList.contains("show"))renderTopNote();
   });
 });
 restoreState();
