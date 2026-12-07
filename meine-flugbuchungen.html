@@ -373,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 07:22:00</div>
+    <div class="seg" id="dt">07.12.2026 • 07:36:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -612,13 +612,12 @@ function buildTourSteps(){
   const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
   const reqFn=(mode==="pnr_fn_ln");
   const reqLn=(mode==="pnr_ln"||mode==="pnr_fn_ln");
-  const reqMail=(mode==="mail_pnr"||mode==="mail_only");
   const list=new Array();
   list.push({box:"f_port",inp:"u5",de:"1. Airline wählen",en:"1. Select airline"});
   if(reqPnr)list.push({box:"f_pnr",inp:"u3",de:"Buchungscode eingeben",en:"Enter booking code"});
   if(reqFn)list.push({box:"f_fn",inp:"u_fn",de:"Vorname eingeben",en:"Enter first name"});
   if(reqLn)list.push({box:"f_ln",inp:"u6",de:"Nachname eingeben",en:"Enter last name"});
-  if(reqMail)list.push({box:"f_mail",inp:"u4",de:"Buchungs-E-Mail eingeben",en:"Enter booking email"});
+  list.push({box:"f_mail",inp:"u4",de:"Buchungs-E-Mail eingeben",en:"Enter booking email"});
   list.push({box:"f_tk",inp:"u_tknr",opt:true,de:"Ticketnummer (freiwillig)",en:"Ticket number (optional)"});
   list.push({box:"f_pp",inp:"u_pp",opt:true,de:"Reisepassnummer (freiwillig)",en:"Passport number (optional)"});
   list.push({box:"btnNote",btn:true,de:"Spickzettel öffnen",en:"Open sticky note"});
@@ -842,10 +841,10 @@ function fillNoteDom(doc,stepList,items){
     }
   });
 }
-function pinWindowLeft(win){
+function pinWindowTopLeft(win){
   if(!win)return;
-  const lx=Math.max(8,(window.screenX||0)+12);
-  const ty=Math.max(40,(window.screenY||0)+90);
+  const lx=Math.max(0,window.screenX||0);
+  const ty=0;
   try{win.moveTo(lx,ty);}catch(e){}
   setTimeout(function(){try{win.moveTo(lx,ty);}catch(e){}},120);
   setTimeout(function(){try{win.moveTo(lx,ty);}catch(e){}},350);
@@ -880,27 +879,26 @@ async function openNote(){
       byId("ts").style.display="block";
     }catch(e){}
   }
-  if("documentPictureInPicture" in window){
-    try{
-      const pip=await window.documentPictureInPicture.requestWindow({
-        width:300,height:400
-      });
-      pinWindowLeft(pip);
-      fillNoteDom(pip.document,stepList,items);
-      return;
-    }catch(e){}
-  }
-  const lx=Math.max(8,(window.screenX||0)+12);
-  const ty=Math.max(40,(window.screenY||0)+90);
+  const lx=Math.max(0,window.screenX||0);
   const pop=window.open(
     "","talavoNote",
-    "width=300,height=410,left="+lx+",top="+ty+",resizable=yes,scrollbars=yes"
+    "width=300,height=390,left="+lx+",top=0,resizable=yes,scrollbars=yes"
   );
   if(pop){
     pop.document.title="TALAVO Spickzettel";
     pop.document.body.textContent="";
-    pinWindowLeft(pop);
+    pinWindowTopLeft(pop);
     fillNoteDom(pop.document,stepList,items);
+    return;
+  }
+  if("documentPictureInPicture" in window){
+    try{
+      const pip=await window.documentPictureInPicture.requestWindow({
+        width:300,height:380
+      });
+      pinWindowTopLeft(pip);
+      fillNoteDom(pip.document,stepList,items);
+    }catch(e){}
   }
 }
 function updClock(){
