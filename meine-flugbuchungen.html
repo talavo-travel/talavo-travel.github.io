@@ -373,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 08:39:00</div>
+    <div class="seg" id="dt">07.12.2026 • 08:58:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -863,14 +863,6 @@ function fillNoteDom(doc,stepList,items){
     }
   });
 }
-function pinWindowTopLeft(win){
-  if(!win)return;
-  const lx=Math.max(0,window.screenX||0);
-  const ty=0;
-  try{win.moveTo(lx,ty);}catch(e){}
-  setTimeout(function(){try{win.moveTo(lx,ty);}catch(e){}},120);
-  setTimeout(function(){try{win.moveTo(lx,ty);}catch(e){}},350);
-}
 async function openNote(){
   sv();
   if(tourActive){
@@ -902,26 +894,24 @@ async function openNote(){
       byId("ts").style.display="block";
     }catch(e){}
   }
+  if("documentPictureInPicture" in window){
+    try{
+      const pip=await window.documentPictureInPicture.requestWindow({
+        width:300,height:400
+      });
+      fillNoteDom(pip.document,stepList,items);
+      return;
+    }catch(e){}
+  }
   const lx=Math.max(0,window.screenX||0);
   const pop=window.open(
     "","talavoNote",
-    "width=300,height=390,left="+lx+",top=0,resizable=yes,scrollbars=yes"
+    "width=300,height=400,left="+lx+",top=0,resizable=yes,scrollbars=yes"
   );
   if(pop){
     pop.document.title="TALAVO Spickzettel";
     pop.document.body.textContent="";
-    pinWindowTopLeft(pop);
     fillNoteDom(pop.document,stepList,items);
-    return;
-  }
-  if("documentPictureInPicture" in window){
-    try{
-      const pip=await window.documentPictureInPicture.requestWindow({
-        width:300,height:380
-      });
-      pinWindowTopLeft(pip);
-      fillNoteDom(pip.document,stepList,items);
-    }catch(e){}
   }
 }
 function updClock(){
