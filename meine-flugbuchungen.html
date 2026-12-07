@@ -129,7 +129,7 @@ body{
   text-align:center;
   background:rgba(10,34,66,.78);
   border:2px solid #7dd3fc;
-  box-shadow:0 18px46px rgba(0,0,0,.75)
+  box-shadow:0 18px 46px rgba(0,0,0,.75)
 }
 .w-logo-box{
   width:180px;
@@ -308,17 +308,18 @@ body{
   .row{grid-template-columns:1fr}
 }
 .card{
+  position:relative;
   box-sizing:border-box;
   border:1px solid #93c5fd;
   border-radius:11px;
-  padding:9px 14px;
+  padding:8px 14px;
   background:#ffffff;
   box-shadow:0 4px 12px rgba(3,105,161,.08);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   min-height:0;
-  overflow-y:auto
+  overflow:visible
 }
 .ct{
   font-weight:bold;
@@ -326,10 +327,10 @@ body{
   color:var(--d);
   border-bottom:2px solid #e0f2fe;
   padding-bottom:4px;
-  margin-bottom:6px
+  margin-bottom:5px
 }
 .f{
-  margin-bottom:5px;
+  margin-bottom:4px;
   display:flex;
   flex-direction:column
 }
@@ -338,7 +339,7 @@ body{
 }
 label{
   font-weight:bold;
-  font-size:.78rem;
+  font-size:.77rem;
   margin-bottom:2px;
   color:#64748b
 }
@@ -351,12 +352,12 @@ label{
   align-items:center
 }
 input,select{
-  height:32px;
+  height:31px;
   padding:0 10px;
   border:1px solid #cbd5e1;
   border-radius:7px;
   box-sizing:border-box;
-  font-size:.88rem;
+  font-size:.87rem;
   background:#f8fafc;
   color:#475569;
   width:100%
@@ -373,7 +374,7 @@ select{
   font-weight:bold
 }
 .cpbtn{
-  height:32px;
+  height:31px;
   padding:0 11px;
   background:#e0f2fe;
   color:#0369a1;
@@ -402,11 +403,73 @@ select{
   color:#1e3a8a;
   font-weight:bold;
   font-size:.82rem;
-  margin-top:8px
+  margin-top:6px
 }
 @keyframes pulseHint{
   0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
   50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
+}
+@keyframes tourBlink{
+  0%,100%{
+    box-shadow:0 0 0 3px #facc15,0 0 16px rgba(250,204,21,.55);
+    filter:brightness(1)
+  }
+  50%{
+    box-shadow:0 0 0 5px #ef4444,0 0 28px rgba(239,68,68,.95);
+    filter:brightness(1.07)
+  }
+}
+@keyframes bubblePop{
+  0%{opacity:0;transform:translateY(6px) scale(.92)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.tour-focus{
+  position:relative;
+  z-index:1200;
+  animation:tourBlink .65s infinite ease-in-out
+}
+.tour-bubble{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1300;
+  background:linear-gradient(135deg,#fef08a 0%,#fde047 100%);
+  color:#0f172a;
+  border:3px solid #dc2626;
+  border-radius:14px;
+  padding:8px 14px;
+  font-size:.9rem;
+  font-weight:900;
+  white-space:nowrap;
+  box-shadow:0 10px 26px rgba(15,23,42,.45);
+  pointer-events:none;
+  animation:bubblePop .25s ease-out
+}
+.tour-bubble.top{
+  bottom:calc(100% + 10px)
+}
+.tour-bubble.top::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:50%;
+  margin-left:-9px;
+  border-width:9px;
+  border-style:solid;
+  border-color:#dc2626 transparent transparent transparent
+}
+.tour-bubble.in-top{
+  top:12px
+}
+.tour-bubble.in-top::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:50%;
+  margin-left:-9px;
+  border-width:9px;
+  border-style:solid;
+  border-color:#dc2626 transparent transparent transparent
 }
 .bb{
   width:100%;
@@ -415,7 +478,7 @@ select{
   border:1px solid #93c5fd;
   background:#ffffff;
   border-radius:11px;
-  padding:8px 14px;
+  padding:9px 14px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
 .acts{
@@ -424,6 +487,7 @@ select{
   gap:10px
 }
 .abtn{
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -456,15 +520,19 @@ select{
   font-size:.8rem
 }
 .hintbox{
-  margin-top:6px;
+  margin-top:8px;
+  min-height:84px;
+  display:flex;
+  align-items:center;
   background:#0f2942;
   color:#f8fafc;
   border:3px solid #991b1b;
   border-left:7px solid #dc2626;
   border-radius:8px;
-  padding:6px 12px;
-  font-size:.82rem;
-  line-height:1.32;
+  padding:14px 16px;
+  font-size:.94rem;
+  line-height:1.45;
+  box-sizing:border-box;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{
@@ -477,7 +545,8 @@ select{
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
   .wing-start-btn{font-size:.94rem;padding:12px 14px}
-  .hintbox{font-size:.78rem}
+  .hintbox{font-size:.84rem;min-height:72px;padding:10px 12px}
+  .tour-bubble{font-size:.78rem;padding:6px 10px}
 }
 </style>
 </head>
@@ -528,7 +597,7 @@ select{
     <span class="en-txt">🎫 TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 05:38:00</div>
+    <div class="seg" id="dt">07.12.2026 • 05:59:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -553,7 +622,7 @@ select{
   </div>
 </div>
 <div class="row">
-  <div class="card">
+  <div class="card" id="cardLeft">
     <div>
       <div class="ct">
         <span class="de-txt">🎫 Airline &amp; Buchungsdaten</span>
@@ -630,7 +699,7 @@ select{
           </option>
         </select>
       </div>
-  <div class="f req" id="f_pnr">
+      <div class="f req" id="f_pnr">
         <label for="u3">
           <span class="de-txt">Buchungscode (PNR)</span>
           <span class="en-txt">Booking Code (PNR)</span>
@@ -652,7 +721,7 @@ select{
             onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
         </div>
       </div>
-      <div class="f req" id="f_ln">
+ <div class="f req" id="f_ln">
         <label for="u6">
           <span class="de-txt">Nachname (wie im Pass)</span>
           <span class="en-txt">Last Name (as in passport)</span>
@@ -676,7 +745,7 @@ select{
       </div>
     </div>
   </div>
-  <div class="card">
+  <div class="card" id="cardRight">
     <div>
       <div class="ct">
         <span class="de-txt">🛂 Reisedokumente &amp; Status</span>
@@ -715,7 +784,7 @@ select{
 </div>
 <div class="bb">
   <div class="acts">
-    <button type="button" class="abtn note" onclick="openNote()">
+    <button type="button" class="abtn note" id="btnNote" onclick="openNote()">
       <span class="de-txt">1️⃣ Spickzettel öffnen</span>
       <span class="en-txt">1️⃣ Open Sticky Note</span>
     </button>
@@ -752,6 +821,7 @@ let navInProgress=false;
 let audioCtx=null;
 let audioSrcNode=null;
 let audioBuf=null;
+let tourTimers=new Array();
 
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
@@ -782,6 +852,44 @@ function isEn(){const r=byId("lang-en");return r&&r.checked;}
 function markNav(){
   navInProgress=true;
   try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
+}
+function clearTour(){
+  while(tourTimers.length>0){
+    clearTimeout(tourTimers.pop());
+  }
+  document.querySelectorAll(".tour-focus").forEach(function(el){
+    el.classList.remove("tour-focus");
+  });
+  document.querySelectorAll(".tour-bubble").forEach(function(el){
+    el.remove();
+  });
+}
+function showTourStep(targetId,deTxt,enTxt,posCls){
+  clearTour();
+  const el=byId(targetId);
+  if(!el)return;
+  el.classList.add("tour-focus");
+  const bub=document.createElement("div");
+  bub.className="tour-bubble "+posCls;
+  bub.textContent=isEn()?enTxt:deTxt;
+  el.appendChild(bub);
+}
+function startGuideTour(){
+  clearTour();
+  const steps="cardLeft|💬 1. hier ausfüllen|💬 1. fill in here|in-top;"+
+    "cardRight|💬 2. hier gern auch ausfüllen|💬 2. feel free to fill in|in-top;"+
+    "btnNote|💬 3. hier klicken und Spickzettel öffnen|💬 3. click to open note|top;"+
+    "go|💬 4. hier klicken und zur Airline wechseln|💬 4. click to go to airline|top";
+  const list=steps.split(";");
+  list.forEach(function(raw,idx){
+    const p=raw.split("|");
+    const t=setTimeout(function(){
+      showTourStep(p.at(0),p.at(1),p.at(2),p.at(3));
+    },idx*2600);
+    tourTimers.push(t);
+  });
+  const endT=setTimeout(clearTour,list.length*2600);
+  tourTimers.push(endT);
 }
 function updBgmLabel(){
   const b=byId("mbtn");
@@ -839,6 +947,7 @@ function enterPortal(){
   if(w)w.style.display="none";
   if(c)c.checked=true;
   startBgm();
+  startGuideTour();
 }
 function skipPortal(){
   const w=byId("wOverlay"),c=byId("enter-chk");
@@ -877,6 +986,7 @@ function normCaps(){
   });
 }
 function cp(id,label,btn){
+  clearTour();
   normCaps();
   const el=byId(id),val=el.value.trim();
   if(!val){
@@ -898,6 +1008,7 @@ function cp(id,label,btn){
   byId("ts").style.display="block";
 }
 async function openNote(){
+  clearTour();
   sv();
   const parts=byId("u5").value.split("|"),code=parts.shift();
   const airlineName=byId("u5").options.item(byId("u5").selectedIndex).text;
@@ -1073,14 +1184,17 @@ function restoreState(){
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
   }catch(e){}
-  if(bgmPref==="off")skipPortal();
+  if(bgmPref==="off"){
+    skipPortal();
+    startGuideTour();
+  }
   resetCpBtns();
   sv();
   setInterval(updClock,1000);
 }
 keys.forEach(function(k){
-  byId(k).addEventListener("input",function(){resetCpBtns();sv();});
-  byId(k).addEventListener("change",function(){resetCpBtns();sv();});
+  byId(k).addEventListener("input",function(){clearTour();resetCpBtns();sv();});
+  byId(k).addEventListener("change",function(){clearTour();resetCpBtns();sv();});
 });
 restoreState();
 if("serviceWorker" in navigator){
@@ -1089,9 +1203,6 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
-
-
-      
 
 
 
