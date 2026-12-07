@@ -420,8 +420,8 @@ select{
   }
 }
 @keyframes bubblePop{
-  0%{opacity:0;transform:translateY(6px) scale(.92)}
-  100%{opacity:1;transform:translateY(0) scale(1)}
+  0%{opacity:0;transform:translateX(-50%) translateY(6px) scale(.92)}
+  100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 }
 .tour-focus{
   position:relative;
@@ -438,7 +438,7 @@ select{
   border:3px solid #dc2626;
   border-radius:14px;
   padding:8px 14px;
-  font-size:.9rem;
+  font-size:.92rem;
   font-weight:900;
   white-space:nowrap;
   box-shadow:0 10px 26px rgba(15,23,42,.45);
@@ -446,7 +446,7 @@ select{
   animation:bubblePop .25s ease-out
 }
 .tour-bubble.top{
-  bottom:calc(100% + 10px)
+  bottom:calc(100% + 12px)
 }
 .tour-bubble.top::after{
   content:"";
@@ -459,7 +459,7 @@ select{
   border-color:#dc2626 transparent transparent transparent
 }
 .tour-bubble.in-top{
-  top:12px
+  top:14px
 }
 .tour-bubble.in-top::after{
   content:"";
@@ -521,7 +521,7 @@ select{
 }
 .hintbox{
   margin-top:8px;
-  min-height:84px;
+  min-height:112px;
   display:flex;
   align-items:center;
   background:#0f2942;
@@ -529,9 +529,9 @@ select{
   border:3px solid #991b1b;
   border-left:7px solid #dc2626;
   border-radius:8px;
-  padding:14px 16px;
-  font-size:.94rem;
-  line-height:1.45;
+  padding:18px 18px;
+  font-size:.98rem;
+  line-height:1.48;
   box-sizing:border-box;
   animation:pulseHint 2.2s infinite ease-in-out
 }
@@ -545,7 +545,7 @@ select{
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
   .wing-start-btn{font-size:.94rem;padding:12px 14px}
-  .hintbox{font-size:.84rem;min-height:72px;padding:10px 12px}
+  .hintbox{font-size:.86rem;min-height:86px;padding:12px 14px}
   .tour-bubble{font-size:.78rem;padding:6px 10px}
 }
 </style>
@@ -597,7 +597,7 @@ select{
     <span class="en-txt">🎫 TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 05:59:00</div>
+    <div class="seg" id="dt">07.12.2026 • 06:09:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -721,7 +721,7 @@ select{
             onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
         </div>
       </div>
- <div class="f req" id="f_ln">
+       <div class="f req" id="f_ln">
         <label for="u6">
           <span class="de-txt">Nachname (wie im Pass)</span>
           <span class="en-txt">Last Name (as in passport)</span>
@@ -883,8 +883,12 @@ function startGuideTour(){
   const list=steps.split(";");
   list.forEach(function(raw,idx){
     const p=raw.split("|");
+    const tId=p.shift();
+    const dTxt=p.shift();
+    const eTxt=p.shift();
+    const pCls=p.shift();
     const t=setTimeout(function(){
-      showTourStep(p.at(0),p.at(1),p.at(2),p.at(3));
+      showTourStep(tId,dTxt,eTxt,pCls);
     },idx*2600);
     tourTimers.push(t);
   });
@@ -1064,8 +1068,8 @@ async function openNote(){
           box.appendChild(pip.document.createTextNode(st));
         });
         b.appendChild(box);
-      }
-      items.forEach(function(it){
+       }
+       items.forEach(function(it){
         const p=it.split("|"),lbl=p.shift(),id=p.join("");
         let val=byId(id).value.trim();
         if(upKeys.includes(id))val=val.toUpperCase();
@@ -1203,7 +1207,3 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
-
-
-
-  
