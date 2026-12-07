@@ -375,7 +375,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 12:30:00</div>
+    <div class="seg" id="dt">07.12.2026 • 12:40:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -526,9 +526,9 @@ select{
 </div>
 <div class="bb">
   <div class="acts">
-    <button type="button" class="abtn go" id="goBtn" onclick="openSplitView()">
-      <span class="de-txt">✈️ Airline-Seite mit Spickzettel öffnen ➡️</span>
-      <span class="en-txt">✈️ Open Airline with Sticky Note ➡️</span>
+    <button type="button" class="abtn go" id="goBtn" onclick="openSideBySide()">
+      <span class="de-txt">✈️ Airline-Seite + Spickzettel nebeneinander öffnen ➡️</span>
+      <span class="en-txt">✈️ Open Airline + Sticky Note Side-by-Side ➡️</span>
     </button>
   </div>
   <div id="ts"></div>
@@ -559,7 +559,7 @@ const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
 let ci=0,bgmOn=false,navInProgress=false,curAirUrl="";
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
 let tourActive=false,tourIdx=0,tourSteps=new Array();
-let tourPauseT=null,tourSkipT=null;
+let tourPauseT=null,tourSkipT=null,noteWinRef=null,airWinRef=null;
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -789,17 +789,12 @@ function cp(id,label,btn){
   byId("ts").style.display="block";
   onTourCopy(id);
 }
-function buildSplitLeft(doc,stepList,items,url){
+function fillNoteWindow(doc,stepList,items){
   const b=doc.body;
-  b.style.margin="0";b.style.padding="0";
-  b.style.height="100vh";b.style.display="flex";
-  b.style.background="#071930";b.style.fontFamily="sans-serif";
-  const side=doc.createElement("div");
-  side.style.width="265px";side.style.flexShrink="0";
-  side.style.height="100vh";side.style.boxSizing="border-box";
-  side.style.padding="10px";side.style.overflowY="auto";
-  side.style.borderRight="2.5px solid #d4af37";
-  side.style.background=
+  b.style.margin="0";b.style.padding="10px";
+  b.style.minHeight="100vh";b.style.boxSizing="border-box";
+  b.style.fontFamily="sans-serif";
+  b.style.background=
     "linear-gradient(180deg,rgba(7,25,48,.92) 0%,rgba(12,45,82,.86) 100%),"+
     "url('Flügel.jpg') center / cover no-repeat";
   const h=doc.createElement("div");
@@ -816,10 +811,10 @@ function buildSplitLeft(doc,stepList,items,url){
     'font-size="17" letter-spacing="1">TALAVO</text></svg>'+
     '<span style="font-weight:bold;color:#fde68a;font-size:13px">'+
     (isEn()?"Sticky Note":"Spickzettel")+'</span>';
-  side.appendChild(h);
+  b.appendChild(h);
   if(stepList.join("")){
     const box=doc.createElement("div");
-    box.style.background="rgba(127,29,29,0.9)";
+    box.style.background="rgba(127,29,29,0.92)";
     box.style.border="1.5px solid #fca5a5";
     box.style.borderRadius="7px";box.style.padding="7px 9px";
     box.style.marginBottom="8px";box.style.fontSize="12.5px";
@@ -834,7 +829,7 @@ function buildSplitLeft(doc,stepList,items,url){
       if(idx>0)box.appendChild(doc.createElement("br"));
       box.appendChild(doc.createTextNode(st));
     });
-    side.appendChild(box);
+    b.appendChild(box);
   }
   items.forEach(function(it){
     const p=it.split("|"),lbl=p.shift(),id=p.join("");
@@ -868,31 +863,11 @@ function buildSplitLeft(doc,stepList,items,url){
         navigator.clipboard.writeText(val);
         btn.style.background="#16a34a";btn.textContent="✅";
       };
-      row.appendChild(txt);row.appendChild(btn);side.appendChild(row);
+      row.appendChild(txt);row.appendChild(btn);b.appendChild(row);
     }
   });
-  const ext=doc.createElement("a");
-  ext.href=url;ext.target="_blank";ext.rel="noopener";
-  ext.textContent=isEn()
-    ?"↗️ Open Airline in Full Tab"
-    :"↗️ Airline im Vollbild öffnen";
-  ext.style.display="block";ext.style.marginTop="10px";
-  ext.style.padding="8px 10px";ext.style.borderRadius="7px";
-  ext.style.background="#1d4ed8";ext.style.color="#fff";
-  ext.style.textAlign="center";ext.style.fontSize="12px";
-  ext.style.fontWeight="bold";ext.style.textDecoration="none";
-  ext.style.border="1px solid #93c5fd";
-  side.appendChild(ext);
-  const main=doc.createElement("div");
-  main.style.flex="1";main.style.height="100vh";
-  main.style.background="#fff";main.style.position="relative";
-  const ifr=doc.createElement("iframe");
-  ifr.src=url;ifr.style.width="100%";ifr.style.height="100%";
-  ifr.style.border="none";ifr.style.display="block";
-  main.appendChild(ifr);
-  b.appendChild(side);b.appendChild(main);
 }
-function openSplitView(){
+function openSideBySide(){
   sv();finishTour();
   if(!curAirUrl){
     byId("ts").textContent=isEn()
@@ -909,12 +884,27 @@ function openSplitView(){
     "PNR|u3;Vorname|u_fn;Nachname|u6;"+
     "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
   ).split(";");
-  const tab=window.open("","_blank");
-  if(tab){
-    tab.document.title="TALAVO Check-in & Spickzettel";
-    tab.document.body.textContent="";
-    buildSplitLeft(tab.document,stepList,items,curAirUrl);
+  const sw=window.screen.availWidth||1366;
+  const sh=window.screen.availHeight||768;
+  const nw=275;
+  const aw=Math.max(520,sw-nw);
+  if(noteWinRef&&!noteWinRef.closed){try{noteWinRef.close();}catch(e){}}
+  if(airWinRef&&!airWinRef.closed){try{airWinRef.close();}catch(e){}}
+  const nWin=window.open(
+    "","talavoNoteLeft_"+Date.now(),
+    "width="+nw+",height="+sh+",left=0,top=0,resizable=yes,scrollbars=yes"
+  );
+  if(nWin){
+    noteWinRef=nWin;
+    nWin.document.title="TALAVO Spickzettel";
+    nWin.document.body.textContent="";
+    fillNoteWindow(nWin.document,stepList,items);
   }
+  const aWin=window.open(
+    curAirUrl,"talavoAirRight_"+Date.now(),
+    "width="+aw+",height="+sh+",left="+nw+",top=0,resizable=yes,scrollbars=yes,location=yes"
+  );
+  if(aWin)airWinRef=aWin;
 }
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
