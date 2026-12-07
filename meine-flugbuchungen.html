@@ -268,6 +268,12 @@ select{
   margin-left:-8px;border-width:8px;border-style:solid;
   border-color:#dc2626 transparent transparent transparent
 }
+.abtn.go .tour-bubble{
+  left:4px;transform:none;animation:none
+}
+.abtn.go .tour-bubble::after{
+  left:28px;margin-left:0
+}
 .bb{
   width:100%;box-sizing:border-box;flex-shrink:0;
   border:1px solid #93c5fd;background:#fff;
@@ -373,7 +379,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 10:25:00</div>
+    <div class="seg" id="dt">07.12.2026 • 10:35:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -528,8 +534,8 @@ select{
       <span class="de-txt">1️⃣ Spickzettel öffnen</span>
       <span class="en-txt">1️⃣ Open Sticky Note</span>
     </button>
-    <a id="go" href="#" target="_blank" rel="opener"
-      class="abtn go" onclick="return onGoAirline(event)">
+    <a id="go" href="#" target="_blank" rel="noopener"
+      class="abtn go" onclick="finishTour()">
       <span class="de-txt">2️⃣ Airline-Seite öffnen ➡️</span>
       <span class="en-txt">2️⃣ Open Airline Website ➡️</span>
     </a>
@@ -562,7 +568,7 @@ const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
 let ci=0,bgmOn=false,navInProgress=false;
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
 let tourActive=false,tourIdx=0,tourSteps=new Array();
-let tourPauseT=null,tourSkipT=null,noteWinRef=null;
+let tourPauseT=null,tourSkipT=null;
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -608,20 +614,6 @@ function finishTour(){
   if(tourPauseT)clearTimeout(tourPauseT);
   if(tourSkipT)clearTimeout(tourSkipT);
   clearTourVisuals();
-}
-function onGoAirline(ev){
-  finishTour();
-  const url=byId("go").href;
-  if(!url||url.endsWith("#"))return true;
-  if(ev)ev.preventDefault();
-  window.open(url,"_blank");
-  if(noteWinRef&&!noteWinRef.closed){
-    try{noteWinRef.focus();}catch(e){}
-    setTimeout(function(){
-      try{if(noteWinRef&&!noteWinRef.closed)noteWinRef.focus();}catch(e){}
-    },180);
-  }
-  return false;
 }
 function buildTourSteps(){
   const rawVal=byId("u5").value||"";
@@ -877,13 +869,6 @@ function fillNoteDom(doc,stepList,items){
     }
   });
 }
-function pinWindowTopLeft(win){
-  if(!win)return;
-  const lx=Math.max(0,window.screenX||0);
-  try{win.moveTo(lx,0);}catch(e){}
-  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},120);
-  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},350);
-}
 async function openNote(){
   sv();
   if(tourActive){
@@ -915,30 +900,27 @@ async function openNote(){
       byId("ts").style.display="block";
     }catch(e){}
   }
-  const lx=Math.max(0,window.screenX||0);
-  const pop=window.open(
-    "","talavoNote",
-    "width=300,height=390,left="+lx+",top=0,resizable=yes,scrollbars=yes"
-  );
-  if(pop){
-    noteWinRef=pop;
-    pop.document.title="TALAVO Spickzettel";
-    pop.document.body.textContent="";
-    pinWindowTopLeft(pop);
-    fillNoteDom(pop.document,stepList,items);
-    return;
-  }
   if("documentPictureInPicture" in window){
     try{
       const pip=await window.documentPictureInPicture.requestWindow({
-        width:300,height:380
+        width:300,height:400
       });
-      noteWinRef=pip;
-      pinWindowTopLeft(pip);
+      try{pip.moveTo(12,80);}catch(e){}
       fillNoteDom(pip.document,stepList,items);
+      return;
     }catch(e){}
   }
-}
+  const lx=Math.max(0,window.screenX||0);
+  const pop=window.open(
+    "","talavoNote",
+    "width=300,height=400,left="+lx+",top=0,resizable=yes,scrollbars=yes"
+  );
+  if(pop){
+    pop.document.title="TALAVO Spickzettel";
+    pop.document.body.textContent="";
+    fillNoteDom(pop.document,stepList,items);
+  }
+}  
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
   if(!dtEl)return;
