@@ -10,120 +10,61 @@
 <link rel="apple-touch-icon" href="TALAVO-Logo.png">
 <title id="pgTit">TALAVO Meine Flugbuchungen &amp; Check-in</title>
 <style>
-:root{
-  --r:#0369a1;
-  --d:#0c4a6e;
-  --t:#0f172a
-}
+:root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
 html{
-  margin:0;
-  padding:0;
-  width:100%;
-  max-width:100vw;
-  background:#0f2942;
-  overflow-x:hidden
+  margin:0;padding:0;width:100%;max-width:100vw;
+  background:#0f2942;overflow-x:hidden
 }
 body{
-  margin:0;
-  padding:8px 12px;
-  width:100%;
-  max-width:100vw;
-  height:100dvh;
-  min-height:100dvh;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
+  margin:0;padding:8px 12px;width:100%;max-width:100vw;
+  height:100dvh;min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:space-between;
   background:linear-gradient(180deg,#dbeafe 0%,#f0f9ff 100%);
-  font-family:sans-serif;
-  color:var(--t);
-  box-sizing:border-box;
-  gap:8px;
-  overflow:hidden
+  font-family:sans-serif;color:var(--t);box-sizing:border-box;
+  gap:8px;overflow:hidden
 }
 @media(max-width:820px){
-  body{
-    height:auto;
-    min-height:100dvh;
-    overflow-y:auto
-  }
+  body{height:auto;min-height:100dvh;overflow-y:auto}
 }
-.state-inp{
-  position:fixed;
-  opacity:0;
-  pointer-events:none
-}
-#enter-chk:checked ~ .welcome{
-  display:none
-}
-.en-txt,.svg-en{
-  display:none
-}
+.state-inp{position:fixed;opacity:0;pointer-events:none}
+#enter-chk:checked ~ .welcome{display:none}
+.en-txt,.svg-en{display:none}
 #lang-en:checked ~ .hdr .de-txt,
 #lang-en:checked ~ .row .de-txt,
 #lang-en:checked ~ .bb .de-txt,
 #lang-en:checked ~ .welcome .svg-de,
-#lang-en:checked ~ .hdr .svg-de{
-  display:none
-}
+#lang-en:checked ~ .hdr .svg-de{display:none}
 #lang-en:checked ~ .hdr .en-txt,
 #lang-en:checked ~ .row .en-txt,
 #lang-en:checked ~ .bb .en-txt,
 #lang-en:checked ~ .welcome .svg-en,
-#lang-en:checked ~ .hdr .svg-en{
-  display:inline
-}
+#lang-en:checked ~ .hdr .svg-en{display:inline}
 #lang-de:checked ~ .hdr .flg-de,
 #lang-en:checked ~ .hdr .flg-en{
-  background:#0284c7;
-  border-color:#7dd3fc;
+  background:#0284c7;border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
 .talavo-mini{
-  display:inline-block;
-  width:24px;
-  height:16px;
-  vertical-align:-2px;
-  margin-right:6px;
-  border-radius:3px;
-  border:1px solid #bae6fd;
-  box-shadow:0 1px 4px rgba(0,0,0,.45);
-  flex-shrink:0
+  display:inline-block;width:24px;height:16px;vertical-align:-2px;
+  margin-right:6px;border-radius:3px;border:1px solid #bae6fd;
+  box-shadow:0 1px 4px rgba(0,0,0,.45);flex-shrink:0
 }
 .talavo-mini.lg{
-  width:30px;
-  height:20px;
-  vertical-align:-3px;
-  margin-right:8px;
-  border-radius:4px
+  width:30px;height:20px;vertical-align:-3px;
+  margin-right:8px;border-radius:4px
 }
 .welcome{
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  padding:20px 20px 18px 20px;
-  box-sizing:border-box;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-  background:#071930;
-  overflow:hidden
+  position:fixed;inset:0;z-index:2000;padding:18px;
+  box-sizing:border-box;display:flex;align-items:flex-end;
+  justify-content:center;background:#071930;overflow-y:auto
 }
 .welcome-bg-img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:35% center;
-  z-index:0;
-  pointer-events:none;
-  user-select:none
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:35% center;z-index:0;
+  pointer-events:none;user-select:none
 }
 .welcome::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
+  content:"";position:absolute;inset:0;z-index:1;
   background:radial-gradient(
     circle at center,rgba(7,25,48,.22) 0%,rgba(7,25,48,.76) 100%
   )
@@ -132,185 +73,160 @@ body{
   0%{offset-distance:0%}
   100%{offset-distance:100%}
 }
-.talavo-svg{
-  width:100%;
-  height:100%;
-  display:block
+.talavo-svg{width:100%;height:100%;display:block}
+.w-stage{
+  position:relative;z-index:2;max-width:520px;width:100%;
+  padding:20px;border-radius:20px;text-align:center;
+  background:rgba(10,34,66,.82);border:2px solid #7dd3fc;
+  box-shadow:0 18px 46px rgba(0,0,0,.75)
 }
-.seg.nav{
-  background:#1e40af
+.w-logo-box{
+  width:180px;height:100px;margin:0 auto 12px auto;
+  border-radius:14px;overflow:hidden;border:2px solid #bae6fd;
+  box-shadow:0 6px 18px rgba(0,0,0,.6);background:#0a2a5e
 }
-.seg.upg{
-  background:#0369a1
+.w-stage h2{
+  margin:0 0 8px 0;color:#fff;font-size:1.5rem;font-weight:900;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
+  display:flex;align-items:center;justify-content:center
 }
+.w-stage p{
+  margin:0 0 16px 0;color:#e0f2fe;font-size:.94rem;
+  line-height:1.42;font-weight:bold;
+  text-shadow:0 1px 6px rgba(0,0,0,.85)
+}
+.w-sub-en{
+  display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px
+}
+.wing-start-btn{
+  position:relative;overflow:hidden;display:flex;
+  align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:420px;min-height:60px;margin:0 auto;
+  box-sizing:border-box;
+  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
+  color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
+  padding:14px 22px;font-size:1.05rem;font-weight:900;
+  cursor:pointer;text-align:center;font-family:inherit;
+  box-shadow:0 10px 26px rgba(2,132,199,.6);
+  touch-action:manipulation;user-select:none
+}
+.wing-start-btn:hover{box-shadow:0 14px 30px rgba(56,189,248,.8)}
+.wing-btn-txt{
+  position:relative;z-index:3;pointer-events:none;
+  text-shadow:0 2px 6px rgba(0,0,0,.6)
+}
+.btn-p{
+  position:absolute;top:0;left:0;margin:0;font-size:.98rem;
+  pointer-events:none;user-select:none;
+  offset-path:inset(5px round 12px);offset-rotate:auto 45deg;
+  opacity:.92;animation:orbitSmooth 22s infinite linear;z-index:2
+}
+.btn-p.p1{animation-delay:0s}
+.btn-p.p2{animation-delay:-5.5s}
+.btn-p.p3{animation-delay:-11s}
+.btn-p.p4{animation-delay:-16.5s}
+.hdr{
+  display:flex;justify-content:space-between;align-items:center;
+  background:#0f2942;padding:7px 14px;border-radius:11px;
+  margin:0;width:100%;box-sizing:border-box;
+  border:1px solid #0284c7;flex-wrap:wrap;gap:6px;flex-shrink:0
+}
+.tit{
+  font-weight:bold;color:#fff;font-size:1.05rem;margin:0;
+  display:flex;align-items:center
+}
+.cp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.seg{
+  font-size:.69rem;padding:4px 8px;border-radius:6px;
+  font-weight:bold;color:#fff;text-transform:uppercase;
+  background:#0284c7;text-decoration:none;
+  border:1px solid #38bdf8;white-space:nowrap
+}
+.seg.nav{background:#1e40af}
+.seg.upg{background:#0369a1}
 .seg.act{
   background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
-  border:2px solid #e0f2fe;
-  padding:3px 9px;
-  cursor:default;
-  display:inline-flex;
-  align-items:center
+  border:2px solid #e0f2fe;padding:3px 9px;cursor:default;
+  display:inline-flex;align-items:center
 }
-.mbtn{
-  background:#1e3a8a;
-  color:#fff;
-  border:1px solid #60a5fa;
-  border-radius:6px;
-  padding:4px 8px;
-  font-size:.72rem;
-  font-weight:bold;
-  cursor:pointer;
-  white-space:nowrap
-}
-.mbtn.on{
-  background:#0284c7;
-  border-color:#7dd3fc;
-  box-shadow:0 0 8px rgba(125,211,252,.5)
-}
-.flg{
-  background:#1e3a8a;
-  color:#fff;
-  border:1px solid #60a5fa;
-  border-radius:6px;
-  padding:4px 8px;
-  font-size:.75rem;
-  font-weight:bold;
-  cursor:pointer;
+.mbtn,.flg{
+  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;
+  border-radius:6px;padding:4px 8px;font-size:.72rem;
+  font-weight:bold;cursor:pointer;white-space:nowrap;
   user-select:none
 }
+.mbtn.on{
+  background:#0284c7;border-color:#7dd3fc;
+  box-shadow:0 0 8px rgba(125,211,252,.5)
+}
 .row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  width:100%;
-  margin:0;
-  padding:0;
-  flex:1;
-  min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  width:100%;margin:0;padding:0;flex:1;min-height:0;
   align-items:stretch
 }
-@media(max-width:820px){
-  .row{grid-template-columns:1fr}
-}
+@media(max-width:820px){.row{grid-template-columns:1fr}}
 .card{
-  position:relative;
-  box-sizing:border-box;
-  border:1px solid #93c5fd;
-  border-radius:11px;
-  padding:8px 14px;
-  background:#ffffff;
+  position:relative;box-sizing:border-box;
+  border:1px solid #93c5fd;border-radius:11px;
+  padding:8px 14px;background:#fff;
   box-shadow:0 4px 12px rgba(3,105,161,.08);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  min-height:0;
-  overflow:visible
+  display:flex;flex-direction:column;
+  justify-content:space-between;min-height:0;overflow:visible
 }
 .ct{
-  font-weight:bold;
-  font-size:.96rem;
-  color:var(--d);
-  border-bottom:2px solid #e0f2fe;
-  padding-bottom:4px;
+  font-weight:bold;font-size:.96rem;color:var(--d);
+  border-bottom:2px solid #e0f2fe;padding-bottom:4px;
   margin-bottom:5px
 }
-.f{
-  margin-bottom:4px;
-  display:flex;
-  flex-direction:column
-}
-.f:last-child{
-  margin-bottom:0
-}
+.f{margin-bottom:4px;display:flex;flex-direction:column}
+.f:last-child{margin-bottom:0}
 label{
-  font-weight:bold;
-  font-size:.77rem;
-  margin-bottom:2px;
-  color:#64748b;
-  transition:color .2s
+  font-weight:bold;font-size:.77rem;margin-bottom:2px;
+  color:#64748b;transition:color .2s
 }
-.f.req label{
-  color:#b91c1c
-}
-.inrow{
-  display:flex;
-  gap:8px;
-  align-items:center
-}
+.f.req label{color:#b91c1c}
+.inrow{display:flex;gap:8px;align-items:center}
 input,select{
-  height:31px;
-  padding:0 10px;
-  border:1px solid #cbd5e1;
-  border-radius:7px;
-  box-sizing:border-box;
-  font-size:.87rem;
-  background:#f8fafc;
-  color:#475569;
-  width:100%;
+  height:31px;padding:0 10px;border:1px solid #cbd5e1;
+  border-radius:7px;box-sizing:border-box;font-size:.87rem;
+  background:#f8fafc;color:#475569;width:100%;
   transition:background .25s,border-color .25s,box-shadow .25s
 }
 select{
-  border-color:#93c5fd;
-  color:var(--t);
-  font-weight:bold;
+  border-color:#93c5fd;color:var(--t);font-weight:bold;
   cursor:pointer
 }
 .f.req input{
-  border:2px solid #dc2626;
-  background:#fef2f2;
-  color:#7f1d1d;
-  font-weight:bold
+  border:2px solid #dc2626;background:#fef2f2;
+  color:#7f1d1d;font-weight:bold
 }
 @keyframes nextReqGlow{
   0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.4)}
   50%{box-shadow:0 0 0 5px rgba(245,158,11,.95)}
 }
-.f.next-req label{
-  color:#b45309
-}
-.f.next-req input,
-.f.next-req select{
-  border:2.5px solid #f59e0b;
-  background:#fffbeb;
-  color:#78350f;
-  animation:nextReqGlow 1.3s infinite ease-in-out
+.f.next-req label{color:#b45309}
+.f.next-req input,.f.next-req select{
+  border:2.5px solid #f59e0b;background:#fffbeb;
+  color:#78350f;animation:nextReqGlow 1.3s infinite ease-in-out
 }
 .f.next-req .cpbtn{
-  background:#fef3c7;
-  border-color:#f59e0b;
-  color:#92400e
+  background:#fef3c7;border-color:#f59e0b;color:#92400e
 }
 .cpbtn{
-  height:31px;
-  padding:0 11px;
-  background:#e0f2fe;
-  color:#0369a1;
-  border:1px solid #7dd3fc;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
-  white-space:nowrap;
-  font-size:.78rem;
-  transition:background .2s,color .2s,border-color .2s
+  height:31px;padding:0 11px;background:#e0f2fe;
+  color:#0369a1;border:1px solid #7dd3fc;border-radius:7px;
+  font-weight:bold;cursor:pointer;white-space:nowrap;
+  font-size:.78rem;transition:background .2s,color .2s
 }
-.cpbtn:hover{
-  background:#bae6fd
-}
+.cpbtn:hover{background:#bae6fd}
 .cpbtn.ok,.cpbtn.ok:hover{
-  background:#16a34a;
-  color:#ffffff;
-  border-color:#15803d
+  background:#16a34a;color:#fff;border-color:#15803d
 }
 .bn{
-  background:#eff6ff;
-  border:1px solid #93c5fd;
-  border-left:5px solid #0284c7;
-  border-radius:7px;
-  padding:7px 11px;
-  color:#1e3a8a;
-  font-weight:bold;
-  font-size:.82rem;
-  margin-top:6px
+  background:#eff6ff;border:1px solid #93c5fd;
+  border-left:5px solid #0284c7;border-radius:7px;
+  padding:7px 11px;color:#1e3a8a;font-weight:bold;
+  font-size:.82rem;margin-top:6px
 }
 @keyframes pulseHint{
   0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
@@ -331,122 +247,58 @@ select{
   100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 }
 .tour-focus{
-  position:relative;
-  z-index:1200;
+  position:relative;z-index:1200;
   animation:tourBlink .65s infinite ease-in-out
 }
 .tour-bubble{
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
+  position:absolute;left:50%;transform:translateX(-50%);
   z-index:1300;
   background:linear-gradient(135deg,#fef08a 0%,#fde047 100%);
-  color:#0f172a;
-  border:3px solid #dc2626;
-  border-radius:14px;
-  padding:8px 14px;
-  font-size:.92rem;
-  font-weight:900;
+  color:#0f172a;border:3px solid #dc2626;border-radius:14px;
+  padding:8px 14px;font-size:.92rem;font-weight:900;
   white-space:nowrap;
   box-shadow:0 10px 26px rgba(15,23,42,.45);
-  pointer-events:none;
-  animation:bubblePop .25s ease-out
+  pointer-events:none;animation:bubblePop .25s ease-out
 }
-.tour-bubble.top{
-  bottom:calc(100% + 12px)
-}
-.tour-bubble.top::after{
-  content:"";
-  position:absolute;
-  top:100%;
-  left:50%;
-  margin-left:-9px;
-  border-width:9px;
-  border-style:solid;
-  border-color:#dc2626 transparent transparent transparent
-}
-.tour-bubble.in-top{
-  top:14px
-}
-.tour-bubble.in-top::after{
-  content:"";
-  position:absolute;
-  top:100%;
-  left:50%;
-  margin-left:-9px;
-  border-width:9px;
-  border-style:solid;
+.tour-bubble.top{bottom:calc(100% + 12px)}
+.tour-bubble.in-top{top:14px}
+.tour-bubble.top::after,.tour-bubble.in-top::after{
+  content:"";position:absolute;top:100%;left:50%;
+  margin-left:-9px;border-width:9px;border-style:solid;
   border-color:#dc2626 transparent transparent transparent
 }
 .bb{
-  width:100%;
-  box-sizing:border-box;
-  flex-shrink:0;
-  border:1px solid #93c5fd;
-  background:#ffffff;
-  border-radius:11px;
-  padding:9px 14px;
+  width:100%;box-sizing:border-box;flex-shrink:0;
+  border:1px solid #93c5fd;background:#fff;
+  border-radius:11px;padding:9px 14px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
-.acts{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px
-}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .abtn{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  height:36px;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:.86rem;
-  text-decoration:none;
-  border:none;
-  cursor:pointer;
-  color:#fff;
-  text-align:center;
-  padding:0 12px
+  position:relative;display:flex;align-items:center;
+  justify-content:center;height:36px;border-radius:8px;
+  font-weight:bold;font-size:.86rem;text-decoration:none;
+  border:none;cursor:pointer;color:#fff;
+  text-align:center;padding:0 12px
 }
-.abtn.note{
-  background:#0369a1
-}
-.abtn.go{
-  background:#1d4ed8
-}
+.abtn.note{background:#0369a1}
+.abtn.go{background:#1d4ed8}
 #ts{
-  display:none;
-  margin-top:6px;
-  padding:4px 10px;
-  background:#dcfce7;
-  border:1px solid #86efac;
-  color:#166534;
-  border-radius:7px;
-  font-weight:bold;
-  font-size:.8rem
+  display:none;margin-top:6px;padding:4px 10px;
+  background:#dcfce7;border:1px solid #86efac;color:#166534;
+  border-radius:7px;font-weight:bold;font-size:.8rem
 }
 .hintbox{
-  margin-top:8px;
-  min-height:112px;
-  display:flex;
-  align-items:center;
-  background:#0f2942;
-  color:#f8fafc;
-  border:3px solid #991b1b;
-  border-left:7px solid #dc2626;
-  border-radius:8px;
-  padding:18px 18px;
-  font-size:.98rem;
-  line-height:1.48;
-  box-sizing:border-box;
+  margin-top:8px;min-height:112px;display:flex;
+  align-items:center;background:#0f2942;color:#f8fafc;
+  border:3px solid #991b1b;border-left:7px solid #dc2626;
+  border-radius:8px;padding:18px;font-size:.98rem;
+  line-height:1.48;box-sizing:border-box;
   animation:pulseHint 2.2s infinite ease-in-out
 }
-.hintbox strong{
-  color:#fde047
-}
+.hintbox strong{color:#fde047}
 @media(max-width:600px){
-  .welcome{padding:12px 12px 14px 12px}
+  .welcome{padding:12px}
   .w-stage{padding:16px 14px}
   .w-logo-box{width:136px;height:76px}
   .w-stage h2{font-size:1.22rem}
@@ -470,7 +322,7 @@ select{
         preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
         <rect width="360" height="200" fill="#0a2a5e"/>
         <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
-        <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+        <text x="180" y="116" text-anchor="middle" fill="#fff"
           font-family="Arial Black,Impact,sans-serif" font-weight="900"
           font-size="68" letter-spacing="2">TALAVO</text>
         <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
@@ -484,7 +336,7 @@ select{
       <svg class="talavo-mini lg" viewBox="0 0 36 24" aria-hidden="true">
         <rect width="36" height="24" fill="#0a2a5e"/>
         <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
-        <text x="18" y="18" text-anchor="middle" fill="#ffffff"
+        <text x="18" y="18" text-anchor="middle" fill="#fff"
           font-family="Arial Black,Impact,sans-serif" font-weight="900"
           font-size="17">T</text>
       </svg>
@@ -512,7 +364,7 @@ select{
     <svg class="talavo-mini" viewBox="0 0 36 24" aria-hidden="true">
       <rect width="36" height="24" fill="#0a2a5e"/>
       <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
-      <text x="18" y="18" text-anchor="middle" fill="#ffffff"
+      <text x="18" y="18" text-anchor="middle" fill="#fff"
         font-family="Arial Black,Impact,sans-serif" font-weight="900"
         font-size="17">T</text>
     </svg>
@@ -520,7 +372,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 06:57:00</div>
+    <div class="seg" id="dt">07.12.2026 • 07:05:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -534,14 +386,14 @@ select{
         style="width:18px;height:12px;vertical-align:-1px;margin-right:4px">
         <rect width="36" height="24" fill="#0a2a5e"/>
         <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
-        <text x="18" y="18" text-anchor="middle" fill="#ffffff"
+        <text x="18" y="18" text-anchor="middle" fill="#fff"
           font-family="Arial Black,Impact,sans-serif" font-weight="900"
           font-size="17">T</text>
       </svg>
       <span class="de-txt">FLUGBUCHUNGEN (AKTIV)</span>
       <span class="en-txt">FLIGHT BOOKINGS (ACTIVE)</span>
     </span>
- <a href="index.html" class="seg nav" onclick="markNav()">
+    <a href="index.html" class="seg nav" onclick="markNav()">
       <span class="de-txt">🏠 Zurück zur Startseite</span>
       <span class="en-txt">🏠 Back to Home</span>
     </a>
@@ -565,69 +417,27 @@ select{
           <span class="en-txt">Select Airline or Booking Portal</span>
         </label>
         <select id="u5">
-          <option value="tk|pnr_ln|https://turkishairlines.com">
-            Turkish Airlines
-          </option>
-          <option value="lh|pnr_ln|https://lufthansa.com">
-            Lufthansa
-          </option>
-          <option value="qr|pnr_ln|https://qatarairways.com">
-            Qatar Airways
-          </option>
-          <option value="ek|pnr_ln|https://emirates.com">
-            Emirates
-          </option>
-          <option value="sq|pnr_ln|https://singaporeair.com">
-            Singapore Airlines
-          </option>
-          <option value="tg|pnr_ln|https://thaiairways.com">
-            Thai Airways
-          </option>
-          <option value="cx|pnr_ln|https://cathaypacific.com">
-            Cathay Pacific
-          </option>
-          <option value="pr|pnr_ln|https://philippineairlines.com">
-            Philippine Airlines
-          </option>
-          <option value="5j|pnr_ln|https://cebupacificair.com">
-            Cebu Pacific
-          </option>
-          <option value="tr|pnr_ln|https://flyscoot.com">
-            Scoot
-          </option>
-          <option value="pg|pnr_ln|https://bangkokair.com">
-            Bangkok Airways
-          </option>
-          <option value="vj|pnr_fn_ln|https://vietjetair.com">
-            VietJet Air
-          </option>
-          <option value="ak|mail_pnr|https://airasia.com">
-            AirAsia
-          </option>
-          <option value="gtg|mail_pnr|https://gotogate.de">
-            Gotogate
-          </option>
-          <option value="exp|mail_only|https://expedia.de">
-            Expedia
-          </option>
-          <option value="trp|mail_pnr|https://trip.com">
-            Trip.com
-          </option>
-          <option value="kwi|mail_only|https://kiwi.com">
-            Kiwi.com
-          </option>
-          <option value="sky|mail_only|https://skyscanner.de">
-            Skyscanner
-          </option>
-          <option value="kyk|mail_only|https://kayak.de">
-            Kayak
-          </option>
-          <option value="mom|mail_only|https://momondo.de">
-            Momondo
-          </option>
-          <option value="opo|mail_pnr|https://opodo.de">
-            Opodo
-          </option>
+          <option value="tk|pnr_ln|https://turkishairlines.com">Turkish Airlines</option>
+          <option value="lh|pnr_ln|https://lufthansa.com">Lufthansa</option>
+          <option value="qr|pnr_ln|https://qatarairways.com">Qatar Airways</option>
+          <option value="ek|pnr_ln|https://emirates.com">Emirates</option>
+          <option value="sq|pnr_ln|https://singaporeair.com">Singapore Airlines</option>
+          <option value="tg|pnr_ln|https://thaiairways.com">Thai Airways</option>
+          <option value="cx|pnr_ln|https://cathaypacific.com">Cathay Pacific</option>
+          <option value="pr|pnr_ln|https://philippineairlines.com">Philippine Airlines</option>
+          <option value="5j|pnr_ln|https://cebupacificair.com">Cebu Pacific</option>
+          <option value="tr|pnr_ln|https://flyscoot.com">Scoot</option>
+          <option value="pg|pnr_ln|https://bangkokair.com">Bangkok Airways</option>
+          <option value="vj|pnr_fn_ln|https://vietjetair.com">VietJet Air</option>
+          <option value="ak|mail_pnr|https://airasia.com">AirAsia</option>
+          <option value="gtg|mail_pnr|https://gotogate.de">Gotogate</option>
+          <option value="exp|mail_only|https://expedia.de">Expedia</option>
+          <option value="trp|mail_pnr|https://trip.com">Trip.com</option>
+          <option value="kwi|mail_only|https://kiwi.com">Kiwi.com</option>
+          <option value="sky|mail_only|https://skyscanner.de">Skyscanner</option>
+          <option value="kyk|mail_only|https://kayak.de">Kayak</option>
+          <option value="mom|mail_only|https://momondo.de">Momondo</option>
+          <option value="opo|mail_pnr|https://opodo.de">Opodo</option>
         </select>
       </div>
       <div class="f req" id="f_pnr">
@@ -652,7 +462,7 @@ select{
             onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
         </div>
       </div>
-  <div class="f req" id="f_ln">
+      <div class="f req" id="f_ln">
         <label for="u6">
           <span class="de-txt">Nachname (wie im Pass)</span>
           <span class="en-txt">Last Name (as in passport)</span>
@@ -688,12 +498,9 @@ select{
           <span class="en-txt">Ticket Number (optional)</span>
         </label>
         <div class="inrow">
-          <input type="text" id="u_tknr"
-            placeholder="z.B. 235-1234567890">
+          <input type="text" id="u_tknr" placeholder="z.B. 235-1234567890">
           <button type="button" class="cpbtn" id="cpTk"
-            onclick="cp('u_tknr','Ticket-Nr.',this)">
-            📋 Kopieren
-          </button>
+            onclick="cp('u_tknr','Ticket-Nr.',this)">📋 Kopieren</button>
         </div>
       </div>
       <div class="f">
@@ -747,17 +554,10 @@ const keys="u5;u3;u_fn;u6;u4;u_tknr;u_pp".split(";");
 const upKeys="u3;u_fn;u6;u_pp".split(";");
 const cpIds="cpPnr;cpFn;cpLn;cpMail;cpTk;cpPp".split(";");
 const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
-let ci=0;
-let bgmOn=false;
-let navInProgress=false;
-let audioCtx=null;
-let audioSrcNode=null;
-let audioBuf=null;
-let airlineChosen=false;
-let tourStep=0;
-let tourTypingPause=null;
-let tourAutoNext=null;
-
+let ci=0,bgmOn=false,navInProgress=false;
+let audioCtx=null,audioSrcNode=null,audioBuf=null;
+let airlineChosen=false,tourStep=0;
+let tourTypingPause=null,tourAutoNext=null;
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -781,7 +581,6 @@ const guides={
   mom:"1. 'Trips' öffnen|2. Mit Buchungs-E-Mail einloggen",
   opo:"1. 'Meine Reisen'|2. E-Mail & Buchungsnummer"
 };
-
 function byId(id){return document.getElementById(id);}
 function isEn(){const r=byId("lang-en");return r&&r.checked;}
 function markNav(){
@@ -808,28 +607,18 @@ function renderTourBubble(){
   if(tourStep<1||tourStep>4)return;
   let targetId="",deTxt="",enTxt="",posCls="";
   if(tourStep===1){
-    targetId="cardLeft";
-    deTxt="💬 1. hier ausfüllen";
-    enTxt="💬 1. fill in here";
-    posCls="in-top";
+    targetId="cardLeft";deTxt="💬 1. hier ausfüllen";
+    enTxt="💬 1. fill in here";posCls="in-top";
   }else if(tourStep===2){
-    targetId="cardRight";
-    deTxt="💬 2. hier gern auch ausfüllen";
-    enTxt="💬 2. feel free to fill in here too";
-    posCls="in-top";
-    tourAutoNext=setTimeout(function(){
-      if(tourStep===2)advanceTour(3);
-    },4000);
+    targetId="cardRight";deTxt="💬 2. hier gern auch ausfüllen";
+    enTxt="💬 2. feel free to fill in here too";posCls="in-top";
+    tourAutoNext=setTimeout(function(){if(tourStep===2)advanceTour(3);},4000);
   }else if(tourStep===3){
-    targetId="btnNote";
-    deTxt="💬 3. hier klicken und Spickzettel öffnen";
-    enTxt="💬 3. click here to open sticky note";
-    posCls="top";
+    targetId="btnNote";deTxt="💬 3. hier klicken und Spickzettel öffnen";
+    enTxt="💬 3. click here to open sticky note";posCls="top";
   }else if(tourStep===4){
-    targetId="go";
-    deTxt="💬 4. hier klicken und zur Airline wechseln";
-    enTxt="💬 4. click here to go to airline";
-    posCls="top";
+    targetId="go";deTxt="💬 4. hier klicken und zur Airline wechseln";
+    enTxt="💬 4. click here to go to airline";posCls="top";
   }
   const el=byId(targetId);
   if(!el)return;
@@ -841,8 +630,7 @@ function renderTourBubble(){
 }
 function advanceTour(nextStep){
   if(tourStep>=5||nextStep<=tourStep)return;
-  tourStep=nextStep;
-  renderTourBubble();
+  tourStep=nextStep;renderTourBubble();
 }
 function updateNextReqHighlight(){
   const portBox=byId("f_port");
@@ -852,25 +640,14 @@ function updateNextReqHighlight(){
     if(b)b.classList.remove("next-req");
   });
   if(portBox)portBox.classList.remove("next-req");
-  if(!airlineChosen){
-    if(portBox)portBox.classList.add("next-req");
-    return false;
-  }
-  let foundNext=false;
-  let allDone=true;
+  if(!airlineChosen){if(portBox)portBox.classList.add("next-req");return false;}
+  let foundNext=false,allDone=true;
   reqMap.forEach(function(pair){
-    const p=pair.split("|");
-    const box=byId(p.shift());
-    const inp=byId(p.shift());
+    const p=pair.split("|"),box=byId(p.shift()),inp=byId(p.shift());
     if(!box||!inp)return;
-    if(box.classList.contains("req")){
-      if(inp.value.trim()===""){
-        allDone=false;
-        if(!foundNext){
-          box.classList.add("next-req");
-          foundNext=true;
-        }
-      }
+    if(box.classList.contains("req")&&inp.value.trim()===""){
+      allDone=false;
+      if(!foundNext){box.classList.add("next-req");foundNext=true;}
     }
   });
   return allDone;
@@ -885,8 +662,7 @@ function handleFieldProgress(inpId){
   const reqDone=updateNextReqHighlight();
   tourTypingPause=setTimeout(function(){
     if(tourStep===1){
-      if(reqDone)advanceTour(2);
-      else renderTourBubble();
+      if(reqDone)advanceTour(2);else renderTourBubble();
     }else if(tourStep===2){
       if(isRight&&byId(inpId).value.trim()!=="")advanceTour(3);
       else renderTourBubble();
@@ -894,8 +670,7 @@ function handleFieldProgress(inpId){
   },850);
 }
 function updBgmLabel(){
-  const b=byId("mbtn");
-  if(!b)return;
+  const b=byId("mbtn");if(!b)return;
   b.classList.toggle("on",bgmOn);
   b.textContent=bgmOn
     ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
@@ -903,16 +678,10 @@ function updBgmLabel(){
 }
 function playWebAudioBuffer(buf){
   if(!bgmOn||!audioCtx||!buf)return;
-  if(audioSrcNode){
-    try{audioSrcNode.stop();}catch(e){}
-    audioSrcNode=null;
-  }
+  if(audioSrcNode){try{audioSrcNode.stop();}catch(e){}audioSrcNode=null;}
   const src=audioCtx.createBufferSource();
-  src.buffer=buf;
-  src.loop=true;
-  src.connect(audioCtx.destination);
-  src.start(0);
-  audioSrcNode=src;
+  src.buffer=buf;src.loop=true;src.connect(audioCtx.destination);
+  src.start(0);audioSrcNode=src;
 }
 function startBgm(){
   bgmOn=true;
@@ -921,45 +690,32 @@ function startBgm(){
   const Ctx=window.AudioContext||window.webkitAudioContext;
   if(!Ctx)return;
   if(!audioCtx)audioCtx=new Ctx();
-  if(audioCtx.state==="suspended"){
-    audioCtx.resume().catch(function(){});
-  }
-  if(audioBuf){
-    playWebAudioBuffer(audioBuf);
-    return;
-  }
+  if(audioCtx.state==="suspended")audioCtx.resume().catch(function(){});
+  if(audioBuf){playWebAudioBuffer(audioBuf);return;}
   fetch("musik.mp3")
     .then(function(r){return r.arrayBuffer();})
     .then(function(ab){return audioCtx.decodeAudioData(ab);})
-    .then(function(decoded){
-      audioBuf=decoded;
-      playWebAudioBuffer(audioBuf);
-    })
+    .then(function(decoded){audioBuf=decoded;playWebAudioBuffer(audioBuf);})
     .catch(function(){});
 }
 function stopBgm(){
   bgmOn=false;
   try{localStorage.setItem("pab_bgm","off");}catch(e){}
-  updBgmLabel();
-  hardKillAudio();
+  updBgmLabel();hardKillAudio();
 }
-function toggleBgm(){if(bgmOn){stopBgm();}else{startBgm();}}
+function toggleBgm(){if(bgmOn)stopBgm();else startBgm();}
 function enterPortal(){
   const w=byId("wOverlay"),c=byId("enter-chk");
   if(w)w.style.display="none";
   if(c)c.checked=true;
-  startBgm();
-  airlineChosen=false;
-  updateNextReqHighlight();
-  tourStep=0;
-  advanceTour(1);
+  startBgm();airlineChosen=false;updateNextReqHighlight();
+  tourStep=0;advanceTour(1);
 }
 function skipPortal(){
   const w=byId("wOverlay"),c=byId("enter-chk");
   if(w)w.style.display="none";
   if(c)c.checked=true;
-  bgmOn=false;
-  updBgmLabel();
+  bgmOn=false;updBgmLabel();
 }
 function resetCpBtns(){
   const cpTxt=isEn()?"📋 Copy":"📋 Kopieren";
@@ -970,15 +726,13 @@ function resetCpBtns(){
 }
 function setLang(l){
   const isE=(l==="en");
-  byId("lang-en").checked=isE;
-  byId("lang-de").checked=!isE;
+  byId("lang-en").checked=isE;byId("lang-de").checked=!isE;
   document.documentElement.lang=isE?"en":"de";
   byId("pgTit").textContent=isE
     ?"TALAVO My Flight Bookings & Check-in"
     :"TALAVO Meine Flugbuchungen & Check-in";
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
-  resetCpBtns();
-  sv();
+  resetCpBtns();sv();
   if(tourStep>=1&&tourStep<=4)renderTourBubble();
   setTimeout(updBgmLabel,10);
 }
@@ -1000,8 +754,7 @@ function cp(id,label,btn){
     byId("ts").textContent=isEn()
       ?"⚠️ Please enter "+label+" first!"
       :"⚠️ Bitte zuerst "+label+" eintragen!";
-    byId("ts").style.display="block";
-    return;
+    byId("ts").style.display="block";return;
   }
   if(navigator.clipboard)navigator.clipboard.writeText(val).catch(function(){});
   else{el.select();try{document.execCommand("copy");}catch(e){}}
@@ -1023,19 +776,14 @@ function cp(id,label,btn){
       const b=byId(p.shift());
       return v===""||(b&&b.classList.contains("ok"));
     });
-  if(isRightBtn){
-    advanceTour(3);
-  }else if(tourStep===1&&(reqDone||allLeftFilledCps)){
-    advanceTour(2);
-  }else if(tourStep===2&&allLeftFilledCps){
-    advanceTour(3);
-  }
+  if(isRightBtn)advanceTour(3);
+  else if(tourStep===1&&(reqDone||allLeftFilledCps))advanceTour(2);
+  else if(tourStep===2&&allLeftFilledCps)advanceTour(3);
 }
 async function openNote(){
   if(tourTypingPause)clearTimeout(tourTypingPause);
   if(tourAutoNext)clearTimeout(tourAutoNext);
-  sv();
-  advanceTour(4);
+  sv();advanceTour(4);
   const parts=byId("u5").value.split("|"),code=parts.shift();
   const stepTxt=Object.getOwnPropertyDescriptor(guides,code);
   const stepList=(stepTxt?stepTxt.value:"").split("|");
@@ -1079,7 +827,7 @@ async function openNote(){
         'style="border-radius:4px;border:1px solid #0284c7;flex-shrink:0">'+
         '<rect width="90" height="36" fill="#0a2a5e"/>'+
         '<polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>'+
-        '<text x="45" y="24" text-anchor="middle" fill="#ffffff" '+
+        '<text x="45" y="24" text-anchor="middle" fill="#fff" '+
         'font-family="Arial Black,Impact,sans-serif" font-weight="900" '+
         'font-size="17" letter-spacing="1">TALAVO</text></svg>'+
         '<span style="font-weight:bold;color:#0c4a6e;font-size:13px">'+
@@ -1130,8 +878,7 @@ async function openNote(){
           btn.style.cursor="pointer";btn.style.fontSize="12px";
           btn.onclick=function(){
             navigator.clipboard.writeText(val);
-            btn.style.background="#16a34a";
-            btn.textContent="✅";
+            btn.style.background="#16a34a";btn.textContent="✅";
           };
           row.appendChild(txt);row.appendChild(btn);b.appendChild(row);
         }
@@ -1148,12 +895,9 @@ function updClock(){
   dtEl.style.setProperty("background-color",cols.slice(idx,idx+1).join(""),"important");
 }
 function sv(){
-  normCaps();
-  updClock();
+  normCaps();updClock();
   const e=isEn(),parts=byId("u5").value.split("|");
-  parts.shift();
-  const mode=parts.shift();
-  byId("go").href=parts.join("|");
+  parts.shift();const mode=parts.shift();byId("go").href=parts.join("|");
   const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
   const reqFn=(mode==="pnr_fn_ln");
   const reqLn=(mode==="pnr_ln"||mode==="pnr_fn_ln");
@@ -1182,16 +926,9 @@ function sv(){
   try{localStorage.setItem("rk_upg",JSON.stringify(d));}catch(err){}
 }
 function hardKillAudio(){
-  if(audioSrcNode){
-    try{audioSrcNode.stop();}catch(e){}
-    audioSrcNode=null;
-  }
-  if(audioCtx){
-    try{audioCtx.close();}catch(e){}
-    audioCtx=null;
-  }
-  bgmOn=false;
-  updBgmLabel();
+  if(audioSrcNode){try{audioSrcNode.stop();}catch(e){}audioSrcNode=null;}
+  if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
+  bgmOn=false;updBgmLabel();
 }
 function handleAppHide(){
   hardKillAudio();
@@ -1223,42 +960,33 @@ function restoreState(){
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
   }catch(e){}
-  resetCpBtns();
-  sv();
+  resetCpBtns();sv();
   if(bgmPref==="off"){
-    skipPortal();
-    airlineChosen=false;
-    updateNextReqHighlight();
-    tourStep=0;
-    advanceTour(1);
+    skipPortal();airlineChosen=false;updateNextReqHighlight();
+    tourStep=0;advanceTour(1);
   }
   setInterval(updClock,1000);
 }
 byId("u5").addEventListener("click",function(){
-  if(!airlineChosen){
-    airlineChosen=true;
-    updateNextReqHighlight();
-  }
+  if(!airlineChosen){airlineChosen=true;updateNextReqHighlight();}
 });
 keys.forEach(function(k){
   byId(k).addEventListener("input",function(){
-    resetCpBtns();
-    sv();
-    if(k!=="u5")handleFieldProgress(k);
+    resetCpBtns();sv();if(k!=="u5")handleFieldProgress(k);
   });
   byId(k).addEventListener("change",function(){
     if(k==="u5"){
       airlineChosen=true;
       if(tourStep===1&&updateNextReqHighlight())advanceTour(2);
     }
-    resetCpBtns();
-    sv();
+    resetCpBtns();sv();
   });
 });
 restoreState();
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js");
-}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
 </script>
 </body>
 </html>
+
+
+  
