@@ -379,7 +379,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 10:51:00</div>
+    <div class="seg" id="dt">07.12.2026 • 11:07:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -568,7 +568,7 @@ const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
 let ci=0,bgmOn=false,navInProgress=false;
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
 let tourActive=false,tourIdx=0,tourSteps=new Array();
-let tourPauseT=null,tourSkipT=null;
+let tourPauseT=null,tourSkipT=null,noteWinRef=null;
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -871,10 +871,9 @@ function fillNoteDom(doc,stepList,items){
 }
 function pinNoteTopLeft(win){
   if(!win)return;
-  const lx=Math.max(0,window.screenX||0);
-  try{win.moveTo(lx,0);}catch(e){}
-  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},120);
-  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},350);
+  try{win.moveTo(10,10);}catch(e){}
+  setTimeout(function(){try{win.moveTo(10,10);}catch(e){}},120);
+  setTimeout(function(){try{win.moveTo(10,10);}catch(e){}},350);
 }
 async function openNote(){
   sv();
@@ -917,12 +916,13 @@ async function openNote(){
       return;
     }catch(e){}
   }
-  const lx=Math.max(0,window.screenX||0);
+  if(noteWinRef&&!noteWinRef.closed){try{noteWinRef.close();}catch(e){}}
   const pop=window.open(
-    "","talavoNote",
-    "width=300,height=400,left="+lx+",top=0,resizable=yes,scrollbars=yes"
+    "","talavoNote_"+Date.now(),
+    "width=300,height=400,left=10,top=10,screenX=10,screenY=10,resizable=yes,scrollbars=yes"
   );
   if(pop){
+    noteWinRef=pop;
     pop.document.title="TALAVO Spickzettel";
     pop.document.body.textContent="";
     fillNoteDom(pop.document,stepList,items);
@@ -1029,6 +1029,3 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
 </script>
 </body>
 </html>
-
-
-  
