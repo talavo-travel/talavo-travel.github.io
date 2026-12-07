@@ -32,13 +32,11 @@ body{
 #lang-en:checked ~ .hdr .de-txt,
 #lang-en:checked ~ .row .de-txt,
 #lang-en:checked ~ .bb .de-txt,
-#lang-en:checked ~ .top-note .de-txt,
 #lang-en:checked ~ .welcome .svg-de,
 #lang-en:checked ~ .hdr .svg-de{display:none}
 #lang-en:checked ~ .hdr .en-txt,
 #lang-en:checked ~ .row .en-txt,
 #lang-en:checked ~ .bb .en-txt,
-#lang-en:checked ~ .top-note .en-txt,
 #lang-en:checked ~ .welcome .svg-en,
 #lang-en:checked ~ .hdr .svg-en{display:inline}
 #lang-de:checked ~ .hdr .flg-de,
@@ -161,61 +159,6 @@ body{
   background:#0284c7;border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
-@keyframes noteSlide{
-  0%{opacity:0;transform:translateY(-4px)}
-  100%{opacity:1;transform:translateY(0)}
-}
-.top-note{
-  display:none;width:100%;box-sizing:border-box;flex-shrink:0;
-  background:
-    linear-gradient(90deg,rgba(7,25,48,.88) 0%,rgba(12,45,82,.78) 100%),
-    url("Flügel.jpg") center 42% / cover no-repeat;
-  border:1.5px solid #d4af37;border-left:5px solid #dc2626;
-  border-radius:10px;padding:4px 10px;
-  box-shadow:0 4px 14px rgba(7,25,48,.28);
-  align-items:center;justify-content:space-between;
-  gap:7px;flex-wrap:nowrap;overflow-x:auto;
-  animation:noteSlide .2s ease-out
-}
-.top-note.show{display:flex}
-.tn-badge{
-  background:rgba(212,175,55,.18);color:#fde68a;
-  border:1px solid rgba(253,230,138,.55);
-  font-weight:800;font-size:.72rem;letter-spacing:.5px;
-  padding:2px 7px;border-radius:6px;white-space:nowrap;flex-shrink:0
-}
-.tn-guide{
-  background:rgba(127,29,29,.82);border:1px solid #fca5a5;
-  color:#fef2f2;border-radius:6px;padding:2px 8px;
-  font-size:.73rem;font-weight:bold;white-space:nowrap;flex-shrink:0
-}
-.tn-chips{
-  display:flex;gap:5px;align-items:center;flex:1;
-  min-width:0;flex-wrap:nowrap
-}
-.tn-chip{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(255,255,255,.94);
-  border:1px solid rgba(186,230,253,.9);
-  border-radius:6px;padding:2px 6px;
-  font-size:.76rem;font-weight:800;color:#0f172a;
-  white-space:nowrap;flex-shrink:0
-}
-.tn-chip small{
-  color:#0369a1;font-size:.67rem;font-weight:700
-}
-.tn-chip button{
-  background:#0284c7;color:#fff;border:none;border-radius:4px;
-  padding:1px 5px;cursor:pointer;font-size:.68rem;font-weight:bold
-}
-.tn-chip button.ok{background:#16a34a}
-.tn-close{
-  background:rgba(15,23,42,.65);color:#e2e8f0;
-  border:1px solid rgba(255,255,255,.25);border-radius:6px;
-  padding:2px 7px;font-weight:bold;cursor:pointer;
-  font-size:.72rem;flex-shrink:0
-}
-.tn-close:hover{background:#dc2626;color:#fff}
 .row{
   display:grid;grid-template-columns:1fr 1fr;gap:10px;
   width:100%;margin:0;padding:0;flex:1;min-height:0;
@@ -331,16 +274,18 @@ select{
   border-radius:11px;padding:9px 14px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:grid;grid-template-columns:1fr;gap:10px}
 .abtn{
   position:relative;display:flex;align-items:center;
-  justify-content:center;height:36px;border-radius:8px;
-  font-weight:bold;font-size:.86rem;text-decoration:none;
+  justify-content:center;height:38px;border-radius:8px;
+  font-weight:bold;font-size:.92rem;text-decoration:none;
   border:none;cursor:pointer;color:#fff;
-  text-align:center;padding:0 12px
+  text-align:center;padding:0 14px
 }
-.abtn.note{background:#0369a1}
-.abtn.go{background:#1d4ed8}
+.abtn.go{
+  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
+  box-shadow:0 4px 12px rgba(29,78,216,.3)
+}
 #ts{
   display:none;margin-top:6px;padding:4px 10px;
   background:#dcfce7;border:1px solid #86efac;color:#166534;
@@ -430,7 +375,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 12:15:00</div>
+    <div class="seg" id="dt">07.12.2026 • 12:30:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -461,15 +406,6 @@ select{
     <label for="lang-de" class="flg flg-de" onclick="setLang('de')">🇩🇪</label>
     <label for="lang-en" class="flg flg-en" onclick="setLang('en')">🇬🇧</label>
   </div>
-</div>
-<div class="top-note" id="topNote">
-  <div class="tn-badge">
-    <span class="de-txt">✈️ SPICKZETTEL</span>
-    <span class="en-txt">✈️ STICKY NOTE</span>
-  </div>
-  <div class="tn-guide" id="tnGuide"></div>
-  <div class="tn-chips" id="tnChips"></div>
-  <button type="button" class="tn-close" onclick="closeTopNote()">✖️</button>
 </div>
 <div class="row">
   <div class="card" id="cardLeft">
@@ -590,15 +526,10 @@ select{
 </div>
 <div class="bb">
   <div class="acts">
-    <button type="button" class="abtn note" id="btnNote" onclick="openTopNote()">
-      <span class="de-txt">1️⃣ Spickzettel öffnen</span>
-      <span class="en-txt">1️⃣ Open Sticky Note</span>
+    <button type="button" class="abtn go" id="goBtn" onclick="openSplitView()">
+      <span class="de-txt">✈️ Airline-Seite mit Spickzettel öffnen ➡️</span>
+      <span class="en-txt">✈️ Open Airline with Sticky Note ➡️</span>
     </button>
-    <a id="go" href="#" target="_blank" rel="noopener"
-      class="abtn go" onclick="onGoAirline()">
-      <span class="de-txt">2️⃣ Airline-Seite öffnen ➡️</span>
-      <span class="en-txt">2️⃣ Open Airline Website ➡️</span>
-    </a>
   </div>
   <div id="ts"></div>
   <div class="hintbox">
@@ -606,14 +537,14 @@ select{
       <strong>ℹ️ Hinweis:</strong> Rot markierte Felder sind für die gewählte
       Airline Pflicht. Freiwillige Angaben (grau) wie
       <strong>Ticketnummer</strong> oder <strong>Reisepassnummer</strong>
-      erscheinen zusätzlich auf Ihrem Notizzettel. Diese Angaben benötigen
-      Sie unter Umständen auf der Seite der Airline.
+      erscheinen zusätzlich auf Ihrem Spickzettel links neben der
+      Airline-Seite.
     </span>
     <span class="en-txt">
       <strong>ℹ️ Note:</strong> Red fields are required for this airline.
       Optional fields (grey) such as <strong>Ticket Number</strong> or
-      <strong>Passport Number</strong> also appear on your sticky note. You
-      may need these details on the airline website.
+      <strong>Passport Number</strong> also appear on your sticky note on
+      the left next to the airline website.
     </span>
   </div>
 </div>
@@ -625,10 +556,10 @@ const inpToCp={
   u3:"cpPnr",u_fn:"cpFn",u6:"cpLn",u4:"cpMail",u_tknr:"cpTk",u_pp:"cpPp"
 };
 const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
-let ci=0,bgmOn=false,navInProgress=false;
+let ci=0,bgmOn=false,navInProgress=false,curAirUrl="";
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
 let tourActive=false,tourIdx=0,tourSteps=new Array();
-let tourPauseT=null,tourSkipT=null,noteWinRef=null;
+let tourPauseT=null,tourSkipT=null;
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -691,8 +622,7 @@ function buildTourSteps(){
   list.push({box:"f_mail",inp:"u4",de:"Buchungs-E-Mail eingeben",en:"Enter booking email"});
   list.push({box:"f_tk",inp:"u_tknr",opt:true,de:"Ticketnummer (freiwillig)",en:"Ticket number (optional)"});
   list.push({box:"f_pp",inp:"u_pp",opt:true,de:"Reisepassnummer (freiwillig)",en:"Passport number (optional)"});
-  list.push({box:"btnNote",btn:true,de:"Spickzettel öffnen",en:"Open sticky note"});
-  list.push({box:"go",btn:true,de:"Zur Airline wechseln",en:"Go to airline"});
+  list.push({box:"goBtn",btn:true,de:"Airline + Spickzettel öffnen",en:"Open airline + sticky note"});
   return list;
 }
 function renderCurrentStep(hideBub){
@@ -827,7 +757,6 @@ function setLang(l){
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
   refreshCpBtnTexts();sv();
   if(tourActive)renderCurrentStep(false);
-  if(byId("topNote").classList.contains("show"))renderTopNote();
   setTimeout(updBgmLabel,10);
 }
 function normCaps(){
@@ -860,90 +789,25 @@ function cp(id,label,btn){
   byId("ts").style.display="block";
   onTourCopy(id);
 }
-function getNotePayload(){
-  const rawVal=byId("u5").value||"";
-  const parts=rawVal.split("|"),code=parts.shift()||"";
-  const stepTxt=code?Object.getOwnPropertyDescriptor(guides,code):null;
-  const stepList=(stepTxt?stepTxt.value:"").split("|");
-  const items=(
-    "PNR|u3;Vorname|u_fn;Nachname|u6;"+
-    "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
-  ).split(";");
-  let clipAll="";
-  items.forEach(function(it){
-    const p=it.split("|"),lbl=p.shift(),id=p.join("");
-    let val=byId(id).value.trim();
-    if(upKeys.includes(id))val=val.toUpperCase();
-    if(val)clipAll+=lbl+": "+val+" | ";
-  });
-  return{stepList:stepList,items:items,clipAll:clipAll};
-}
-function renderTopNote(){
-  const data=getNotePayload();
-  const gEl=byId("tnGuide"),cEl=byId("tnChips");
-  gEl.textContent="";cEl.textContent="";
-  if(data.stepList.join("")){
-    gEl.textContent=(isEn()?"🧭 Guide: ":"🧭 Anleitung: ")+data.stepList.join(" • ");
-    gEl.style.display="block";
-  }else{
-    gEl.style.display="none";
-  }
-  data.items.forEach(function(it){
-    const p=it.split("|"),lbl=p.shift(),id=p.join("");
-    let val=byId(id).value.trim();
-    if(upKeys.includes(id))val=val.toUpperCase();
-    if(val){
-      const chip=document.createElement("div");
-      chip.className="tn-chip";
-      const s1=document.createElement("small");
-      s1.textContent=lbl+":";
-      const s2=document.createElement("span");
-      s2.textContent=val;
-      const b=document.createElement("button");
-      b.type="button";b.textContent="📋";
-      b.onclick=function(){
-        if(navigator.clipboard)navigator.clipboard.writeText(val).catch(function(){});
-        b.classList.add("ok");b.textContent="✅";
-      };
-      chip.appendChild(s1);chip.appendChild(s2);chip.appendChild(b);
-      cEl.appendChild(chip);
-    }
-  });
-}
-function openTopNote(){
-  sv();
-  if(tourActive){
-    tourSteps=buildTourSteps();
-    tourIdx=tourSteps.length-1;
-    renderCurrentStep(false);
-  }
-  const data=getNotePayload();
-  if(data.clipAll){
-    try{
-      navigator.clipboard.writeText(data.clipAll);
-      byId("ts").textContent=isEn()
-        ?"✅ Sticky note ready! Now click button 2."
-        :"✅ Spickzettel oben geöffnet! Jetzt auf Button 2 klicken.";
-      byId("ts").style.display="block";
-    }catch(e){}
-  }
-  renderTopNote();
-  byId("topNote").classList.add("show");
-}
-function closeTopNote(){
-  byId("topNote").classList.remove("show");
-}
-function fillNoteDom(doc,stepList,items){
+function buildSplitLeft(doc,stepList,items,url){
   const b=doc.body;
-  b.style.margin="0";b.style.padding="8px";
-  b.style.background="linear-gradient(180deg,#071930 0%,#0f2942 100%)";
-  b.style.fontFamily="sans-serif";
+  b.style.margin="0";b.style.padding="0";
+  b.style.height="100vh";b.style.display="flex";
+  b.style.background="#071930";b.style.fontFamily="sans-serif";
+  const side=doc.createElement("div");
+  side.style.width="265px";side.style.flexShrink="0";
+  side.style.height="100vh";side.style.boxSizing="border-box";
+  side.style.padding="10px";side.style.overflowY="auto";
+  side.style.borderRight="2.5px solid #d4af37";
+  side.style.background=
+    "linear-gradient(180deg,rgba(7,25,48,.92) 0%,rgba(12,45,82,.86) 100%),"+
+    "url('Flügel.jpg') center / cover no-repeat";
   const h=doc.createElement("div");
   h.style.display="flex";h.style.alignItems="center";
-  h.style.gap="8px";h.style.marginBottom="7px";
-  h.style.borderBottom="1.5px solid #d4af37";h.style.paddingBottom="6px";
+  h.style.gap="8px";h.style.marginBottom="8px";
+  h.style.borderBottom="1.5px solid #d4af37";h.style.paddingBottom="7px";
   h.innerHTML=
-    '<svg viewBox="0 0 90 36" width="60" height="24" '+
+    '<svg viewBox="0 0 90 36" width="58" height="23" '+
     'style="border-radius:4px;border:1px solid #d4af37;flex-shrink:0">'+
     '<rect width="90" height="36" fill="#0a2a5e"/>'+
     '<polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>'+
@@ -952,25 +816,25 @@ function fillNoteDom(doc,stepList,items){
     'font-size="17" letter-spacing="1">TALAVO</text></svg>'+
     '<span style="font-weight:bold;color:#fde68a;font-size:13px">'+
     (isEn()?"Sticky Note":"Spickzettel")+'</span>';
-  b.appendChild(h);
+  side.appendChild(h);
   if(stepList.join("")){
     const box=doc.createElement("div");
-    box.style.background="rgba(127,29,29,0.88)";
+    box.style.background="rgba(127,29,29,0.9)";
     box.style.border="1.5px solid #fca5a5";
-    box.style.borderRadius="6px";box.style.padding="6px 8px";
-    box.style.marginBottom="7px";box.style.fontSize="13px";
+    box.style.borderRadius="7px";box.style.padding="7px 9px";
+    box.style.marginBottom="8px";box.style.fontSize="12.5px";
     box.style.fontWeight="bold";box.style.color="#fef2f2";
-    box.style.lineHeight="1.35";
+    box.style.lineHeight="1.38";
     const gt=doc.createElement("div");
-    gt.style.fontSize="13.5px";gt.style.fontWeight="bold";
-    gt.style.color="#fde047";gt.style.marginBottom="2px";
+    gt.style.fontSize="13px";gt.style.fontWeight="bold";
+    gt.style.color="#fde047";gt.style.marginBottom="3px";
     gt.textContent=isEn()?"🧭 Guide:":"🧭 Anleitung:";
     box.appendChild(gt);
     stepList.forEach(function(st,idx){
       if(idx>0)box.appendChild(doc.createElement("br"));
       box.appendChild(doc.createTextNode(st));
     });
-    b.appendChild(box);
+    side.appendChild(box);
   }
   items.forEach(function(it){
     const p=it.split("|"),lbl=p.shift(),id=p.join("");
@@ -979,54 +843,77 @@ function fillNoteDom(doc,stepList,items){
     if(val){
       const row=doc.createElement("div");
       row.style.display="flex";row.style.justifyContent="space-between";
-      row.style.alignItems="center";row.style.background="rgba(255,255,255,0.95)";
-      row.style.border="1px solid #d4af37";row.style.padding="3px 7px";
-      row.style.borderRadius="5px";row.style.marginBottom="4px";
+      row.style.alignItems="center";row.style.background="rgba(255,255,255,0.96)";
+      row.style.border="1px solid #d4af37";row.style.padding="4px 7px";
+      row.style.borderRadius="6px";row.style.marginBottom="5px";
       const txt=doc.createElement("div");
+      txt.style.minWidth="0";txt.style.paddingRight="4px";
       const d1=doc.createElement("div");
       d1.style.fontSize="9px";d1.style.color="#0369a1";
       d1.style.fontWeight="bold";d1.style.lineHeight="1.1";
       d1.textContent=lbl;
       const d2=doc.createElement("div");
-      d2.style.fontSize="14px";d2.style.fontWeight="bold";
+      d2.style.fontSize="13px";d2.style.fontWeight="bold";
       d2.style.color="#0f172a";d2.style.lineHeight="1.2";
+      d2.style.wordBreak="break-all";
       d2.textContent=val;
       txt.appendChild(d1);txt.appendChild(d2);
       const btn=doc.createElement("button");
       btn.textContent="📋";btn.style.background="#0284c7";
       btn.style.color="#fff";btn.style.border="none";
-      btn.style.borderRadius="4px";btn.style.padding="4px 8px";
+      btn.style.borderRadius="5px";btn.style.padding="4px 7px";
       btn.style.cursor="pointer";btn.style.fontSize="12px";
+      btn.style.flexShrink="0";
       btn.onclick=function(){
         navigator.clipboard.writeText(val);
         btn.style.background="#16a34a";btn.textContent="✅";
       };
-      row.appendChild(txt);row.appendChild(btn);b.appendChild(row);
+      row.appendChild(txt);row.appendChild(btn);side.appendChild(row);
     }
   });
+  const ext=doc.createElement("a");
+  ext.href=url;ext.target="_blank";ext.rel="noopener";
+  ext.textContent=isEn()
+    ?"↗️ Open Airline in Full Tab"
+    :"↗️ Airline im Vollbild öffnen";
+  ext.style.display="block";ext.style.marginTop="10px";
+  ext.style.padding="8px 10px";ext.style.borderRadius="7px";
+  ext.style.background="#1d4ed8";ext.style.color="#fff";
+  ext.style.textAlign="center";ext.style.fontSize="12px";
+  ext.style.fontWeight="bold";ext.style.textDecoration="none";
+  ext.style.border="1px solid #93c5fd";
+  side.appendChild(ext);
+  const main=doc.createElement("div");
+  main.style.flex="1";main.style.height="100vh";
+  main.style.background="#fff";main.style.position="relative";
+  const ifr=doc.createElement("iframe");
+  ifr.src=url;ifr.style.width="100%";ifr.style.height="100%";
+  ifr.style.border="none";ifr.style.display="block";
+  main.appendChild(ifr);
+  b.appendChild(side);b.appendChild(main);
 }
-async function onGoAirline(){
-  finishTour();
-  const data=getNotePayload();
-  if("documentPictureInPicture" in window){
-    try{
-      const pip=await window.documentPictureInPicture.requestWindow({
-        width:295,height:390
-      });
-      fillNoteDom(pip.document,data.stepList,data.items);
-      return;
-    }catch(e){}
+function openSplitView(){
+  sv();finishTour();
+  if(!curAirUrl){
+    byId("ts").textContent=isEn()
+      ?"⚠️ Please select an airline first!"
+      :"⚠️ Bitte zuerst eine Airline auswählen!";
+    byId("ts").style.display="block";
+    return;
   }
-  if(noteWinRef&&!noteWinRef.closed){try{noteWinRef.close();}catch(e){}}
-  const pop=window.open(
-    "","talavoNoteAir_"+Date.now(),
-    "width=295,height=390,left=40,top=45,resizable=yes"
-  );
-  if(pop){
-    noteWinRef=pop;
-    pop.document.title="TALAVO Spickzettel";
-    pop.document.body.textContent="";
-    fillNoteDom(pop.document,data.stepList,data.items);
+  const rawVal=byId("u5").value||"";
+  const parts=rawVal.split("|"),code=parts.shift()||"";
+  const stepTxt=code?Object.getOwnPropertyDescriptor(guides,code):null;
+  const stepList=(stepTxt?stepTxt.value:"").split("|");
+  const items=(
+    "PNR|u3;Vorname|u_fn;Nachname|u6;"+
+    "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
+  ).split(";");
+  const tab=window.open("","_blank");
+  if(tab){
+    tab.document.title="TALAVO Check-in & Spickzettel";
+    tab.document.body.textContent="";
+    buildSplitLeft(tab.document,stepList,items,curAirUrl);
   }
 }
 function updClock(){
@@ -1041,8 +928,7 @@ function sv(){
   const e=isEn(),rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
   parts.shift();const mode=parts.shift()||"";
-  const url=parts.join("|");
-  byId("go").href=url||"#";
+  curAirUrl=parts.join("|");
   const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
   const reqFn=(mode==="pnr_fn_ln");
   const reqLn=(mode==="pnr_ln"||mode==="pnr_fn_ln");
@@ -1114,7 +1000,6 @@ keys.forEach(function(k){
   byId(k).addEventListener("input",function(){
     if(k!=="u5")resetSingleCpBtn(k);
     sv();if(k!=="u5")onTourInput(k);
-    if(byId("topNote").classList.contains("show"))renderTopNote();
   });
   byId(k).addEventListener("change",function(){
     sv();
@@ -1123,7 +1008,6 @@ keys.forEach(function(k){
       else tourIdx=0;
       renderCurrentStep(false);
     }
-    if(byId("topNote").classList.contains("show"))renderTopNote();
   });
 });
 restoreState();
@@ -1131,7 +1015,3 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
 </script>
 </body>
 </html>
-
-  
-
-  
