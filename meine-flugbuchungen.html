@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -375,7 +376,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 12:40:00</div>
+    <div class="seg" id="dt">07.12.2026 • 12:44:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -526,10 +527,11 @@ select{
 </div>
 <div class="bb">
   <div class="acts">
-    <button type="button" class="abtn go" id="goBtn" onclick="openSideBySide()">
+    <a id="go" href="#" target="_blank" rel="noopener"
+      class="abtn go" onclick="return openLeftNote(event)">
       <span class="de-txt">✈️ Airline-Seite + Spickzettel nebeneinander öffnen ➡️</span>
       <span class="en-txt">✈️ Open Airline + Sticky Note Side-by-Side ➡️</span>
-    </button>
+    </a>
   </div>
   <div id="ts"></div>
   <div class="hintbox">
@@ -556,10 +558,10 @@ const inpToCp={
   u3:"cpPnr",u_fn:"cpFn",u6:"cpLn",u4:"cpMail",u_tknr:"cpTk",u_pp:"cpPp"
 };
 const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
-let ci=0,bgmOn=false,navInProgress=false,curAirUrl="";
+let ci=0,bgmOn=false,navInProgress=false;
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
 let tourActive=false,tourIdx=0,tourSteps=new Array();
-let tourPauseT=null,tourSkipT=null,noteWinRef=null,airWinRef=null;
+let tourPauseT=null,tourSkipT=null,noteWinRef=null;
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -622,7 +624,7 @@ function buildTourSteps(){
   list.push({box:"f_mail",inp:"u4",de:"Buchungs-E-Mail eingeben",en:"Enter booking email"});
   list.push({box:"f_tk",inp:"u_tknr",opt:true,de:"Ticketnummer (freiwillig)",en:"Ticket number (optional)"});
   list.push({box:"f_pp",inp:"u_pp",opt:true,de:"Reisepassnummer (freiwillig)",en:"Passport number (optional)"});
-  list.push({box:"goBtn",btn:true,de:"Airline + Spickzettel öffnen",en:"Open airline + sticky note"});
+  list.push({box:"go",btn:true,de:"Airline + Spickzettel öffnen",en:"Open airline + sticky note"});
   return list;
 }
 function renderCurrentStep(hideBub){
@@ -867,14 +869,16 @@ function fillNoteWindow(doc,stepList,items){
     }
   });
 }
-function openSideBySide(){
+function openLeftNote(ev){
   sv();finishTour();
-  if(!curAirUrl){
+  const href=byId("go").href;
+  if(!href||href.endsWith("#")){
+    if(ev)ev.preventDefault();
     byId("ts").textContent=isEn()
       ?"⚠️ Please select an airline first!"
       :"⚠️ Bitte zuerst eine Airline auswählen!";
     byId("ts").style.display="block";
-    return;
+    return false;
   }
   const rawVal=byId("u5").value||"";
   const parts=rawVal.split("|"),code=parts.shift()||"";
@@ -884,15 +888,11 @@ function openSideBySide(){
     "PNR|u3;Vorname|u_fn;Nachname|u6;"+
     "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
   ).split(";");
-  const sw=window.screen.availWidth||1366;
   const sh=window.screen.availHeight||768;
-  const nw=275;
-  const aw=Math.max(520,sw-nw);
   if(noteWinRef&&!noteWinRef.closed){try{noteWinRef.close();}catch(e){}}
-  if(airWinRef&&!airWinRef.closed){try{airWinRef.close();}catch(e){}}
   const nWin=window.open(
     "","talavoNoteLeft_"+Date.now(),
-    "width="+nw+",height="+sh+",left=0,top=0,resizable=yes,scrollbars=yes"
+    "width=275,height="+sh+",left=0,top=0,resizable=yes,scrollbars=yes"
   );
   if(nWin){
     noteWinRef=nWin;
@@ -900,11 +900,7 @@ function openSideBySide(){
     nWin.document.body.textContent="";
     fillNoteWindow(nWin.document,stepList,items);
   }
-  const aWin=window.open(
-    curAirUrl,"talavoAirRight_"+Date.now(),
-    "width="+aw+",height="+sh+",left="+nw+",top=0,resizable=yes,scrollbars=yes,location=yes"
-  );
-  if(aWin)airWinRef=aWin;
+  return true;
 }
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
@@ -918,7 +914,8 @@ function sv(){
   const e=isEn(),rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
   parts.shift();const mode=parts.shift()||"";
-  curAirUrl=parts.join("|");
+  const url=parts.join("|");
+  byId("go").href=url||"#";
   const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
   const reqFn=(mode==="pnr_fn_ln");
   const reqLn=(mode==="pnr_ln"||mode==="pnr_fn_ln");
@@ -1005,3 +1002,9 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
 </script>
 </body>
 </html>
+
+
+  
+
+
+  
