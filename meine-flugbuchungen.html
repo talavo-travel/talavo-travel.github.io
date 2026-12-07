@@ -373,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 09:44:00</div>
+    <div class="seg" id="dt">07.12.2026 • 10:25:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -528,8 +528,8 @@ select{
       <span class="de-txt">1️⃣ Spickzettel öffnen</span>
       <span class="en-txt">1️⃣ Open Sticky Note</span>
     </button>
-    <a id="go" href="#" target="_blank" rel="noopener"
-      class="abtn go" onclick="onGoAirline()">
+    <a id="go" href="#" target="_blank" rel="opener"
+      class="abtn go" onclick="return onGoAirline(event)">
       <span class="de-txt">2️⃣ Airline-Seite öffnen ➡️</span>
       <span class="en-txt">2️⃣ Open Airline Website ➡️</span>
     </a>
@@ -609,16 +609,19 @@ function finishTour(){
   if(tourSkipT)clearTimeout(tourSkipT);
   clearTourVisuals();
 }
-function onGoAirline(){
+function onGoAirline(ev){
   finishTour();
+  const url=byId("go").href;
+  if(!url||url.endsWith("#"))return true;
+  if(ev)ev.preventDefault();
+  window.open(url,"_blank");
   if(noteWinRef&&!noteWinRef.closed){
+    try{noteWinRef.focus();}catch(e){}
     setTimeout(function(){
-      try{noteWinRef.focus();}catch(e){}
-    },250);
-    setTimeout(function(){
-      try{noteWinRef.focus();}catch(e){}
-    },700);
+      try{if(noteWinRef&&!noteWinRef.closed)noteWinRef.focus();}catch(e){}
+    },180);
   }
+  return false;
 }
 function buildTourSteps(){
   const rawVal=byId("u5").value||"";
@@ -996,7 +999,6 @@ function handleAppHide(){
 window.addEventListener("pagehide",handleAppHide);
 window.addEventListener("beforeunload",handleAppHide);
 window.addEventListener("freeze",handleAppHide);
-window.addEventListener("blur",handleAppHide);
 document.addEventListener("visibilitychange",function(){
   if(document.hidden)handleAppHide();
 });
