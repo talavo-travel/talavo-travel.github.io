@@ -333,7 +333,7 @@ select{
         </text>
       </svg>
     </div>
-     <h2>
+<h2>
       <svg class="talavo-mini lg" viewBox="0 0 36 24" aria-hidden="true">
         <rect width="36" height="24" fill="#0a2a5e"/>
         <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
@@ -373,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 14:53:00</div>
+    <div class="seg" id="dt">07.12.2026 • 15:02:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -442,7 +442,7 @@ select{
           <option value="opo|mail_pnr|https://opodo.de">Opodo</option>
         </select>
       </div>
-       <div class="f" id="f_pnr">
+<div class="f" id="f_pnr">
         <label for="u3">
           <span class="de-txt">Buchungscode (PNR)</span>
           <span class="en-txt">Booking Code (PNR)</span>
@@ -865,11 +865,22 @@ function fillNoteWindow(doc,stepList,items){
     }
   });
 }
-function keepNoteFront(win){
+function setupNoteDock(win){
   if(!win||win.closed)return;
   try{
     const s=win.document.createElement("script");
-    s.textContent="window.addEventListener('blur',function(){setTimeout(function(){try{window.focus();}catch(e){}},120);});";
+    s.textContent=
+      "let pinRuns=0;"+
+      "const pinT=setInterval(function(){"+
+      "  pinRuns++;try{window.focus();}catch(e){}"+
+      "  if(pinRuns>=12)clearInterval(pinT);"+
+      "},350);"+
+      "window.addEventListener('blur',function(){"+
+      "  setTimeout(function(){"+
+      "    if(document.hasFocus())return;"+
+      "    try{window.focus();}catch(e){}"+
+      "  },900);"+
+      "});";
     win.document.body.appendChild(s);
   }catch(e){}
 }
@@ -894,7 +905,6 @@ function openSideBySide(){
     "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
   ).split(";");
   const sh=window.screen.availHeight||768;
-  const sw=window.screen.availWidth||1366;
   if(window.documentPictureInPicture){
     window.documentPictureInPicture.requestWindow({width:280,height:520})
       .then(function(pipWin){
@@ -914,14 +924,12 @@ function openSideBySide(){
     nWin.document.title="TALAVO Spickzettel";
     nWin.document.body.textContent="";
     fillNoteWindow(nWin.document,stepList,items);
-    keepNoteFront(nWin);
+    setupNoteDock(nWin);
   }
-  try{
-    window.moveTo(280,0);
-    window.resizeTo(Math.max(540,sw-280),sh);
-  }catch(e){}
   markNav();
-  window.location.href=url;
+  setTimeout(function(){
+    window.location.href=url;
+  },180);
 }
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
