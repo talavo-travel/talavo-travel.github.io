@@ -392,7 +392,8 @@ input,select{
 select{
   border-color:#93c5fd;
   color:var(--t);
-  font-weight:bold
+  font-weight:bold;
+  cursor:pointer
 }
 .f.req input{
   border:2px solid #dc2626;
@@ -401,19 +402,20 @@ select{
   font-weight:bold
 }
 @keyframes nextReqGlow{
-  0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.35)}
-  50%{box-shadow:0 0 0 4px rgba(245,158,11,.85)}
+  0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.4)}
+  50%{box-shadow:0 0 0 5px rgba(245,158,11,.95)}
 }
-.f.req.next-req label{
+.f.next-req label{
   color:#b45309
 }
-.f.req.next-req input{
+.f.next-req input,
+.f.next-req select{
   border:2.5px solid #f59e0b;
   background:#fffbeb;
   color:#78350f;
   animation:nextReqGlow 1.3s infinite ease-in-out
 }
-.f.req.next-req .cpbtn{
+.f.next-req .cpbtn{
   background:#fef3c7;
   border-color:#f59e0b;
   color:#92400e
@@ -658,7 +660,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 06:25:00</div>
+    <div class="seg" id="dt">07.12.2026 • 06:45:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -679,7 +681,7 @@ select{
       <span class="de-txt">FLUGBUCHUNGEN (AKTIV)</span>
       <span class="en-txt">FLIGHT BOOKINGS (ACTIVE)</span>
     </span>
-    <a href="index.html" class="seg nav" onclick="markNav()">
+     <a href="index.html" class="seg nav" onclick="markNav()">
       <span class="de-txt">🏠 Zurück zur Startseite</span>
       <span class="en-txt">🏠 Back to Home</span>
     </a>
@@ -697,7 +699,7 @@ select{
         <span class="de-txt">🎫 Airline &amp; Buchungsdaten</span>
         <span class="en-txt">🎫 Airline &amp; Booking Details</span>
       </div>
-      <div class="f">
+      <div class="f next-req" id="f_port">
         <label for="u5" style="color:#1e3a8a">
           <span class="de-txt">Airline oder Buchungsportal wählen</span>
           <span class="en-txt">Select Airline or Booking Portal</span>
@@ -790,7 +792,7 @@ select{
             onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
         </div>
       </div>
- <div class="f req" id="f_ln">
+      <div class="f req" id="f_ln">
         <label for="u6">
           <span class="de-txt">Nachname (wie im Pass)</span>
           <span class="en-txt">Last Name (as in passport)</span>
@@ -891,8 +893,10 @@ let navInProgress=false;
 let audioCtx=null;
 let audioSrcNode=null;
 let audioBuf=null;
+let airlineChosen=false;
 let tourStep=0;
 let tourTypingPause=null;
+let tourAutoNext=null;
 
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
@@ -935,10 +939,12 @@ function hideBubbleOnly(){
 function finishTour(){
   tourStep=5;
   if(tourTypingPause)clearTimeout(tourTypingPause);
+  if(tourAutoNext)clearTimeout(tourAutoNext);
   hideBubbleOnly();
 }
 function renderTourBubble(){
   hideBubbleOnly();
+  if(tourAutoNext)clearTimeout(tourAutoNext);
   if(tourStep<1||tourStep>4)return;
   let targetId="",deTxt="",enTxt="",posCls="";
   if(tourStep===1){
@@ -951,6 +957,9 @@ function renderTourBubble(){
     deTxt="💬 2. hier gern auch ausfüllen";
     enTxt="💬 2. feel free to fill in here too";
     posCls="in-top";
+    tourAutoNext=setTimeout(function(){
+      if(tourStep===2)advanceTour(3);
+    },4000);
   }else if(tourStep===3){
     targetId="btnNote";
     deTxt="💬 3. hier klicken und Spickzettel öffnen";
@@ -976,7 +985,17 @@ function advanceTour(nextStep){
   renderTourBubble();
 }
 function updateNextReqHighlight(){
+  const portBox=byId("f_port");
   const reqMap="f_pnr|u3;f_fn|u_fn;f_ln|u6;f_mail|u4".split(";");
+  reqMap.forEach(function(pair){
+    const b=byId(pair.split("|").shift());
+    if(b)b.classList.remove("next-req");
+  });
+  if(portBox)portBox.classList.remove("next-req");
+  if(!airlineChosen){
+    if(portBox)portBox.classList.add("next-req");
+    return false;
+  }
   let foundNext=false;
   let allDone=true;
   reqMap.forEach(function(pair){
@@ -984,7 +1003,6 @@ function updateNextReqHighlight(){
     const box=byId(p.shift());
     const inp=byId(p.shift());
     if(!box||!inp)return;
-    box.classList.remove("next-req");
     if(box.classList.contains("req")){
       if(inp.value.trim()===""){
         allDone=false;
@@ -999,19 +1017,21 @@ function updateNextReqHighlight(){
 }
 function handleFieldProgress(inpId){
   if(tourTypingPause)clearTimeout(tourTypingPause);
+  if(tourAutoNext)clearTimeout(tourAutoNext);
   hideBubbleOnly();
-  const reqDone=updateNextReqHighlight();
   const isLeft="u3;u_fn;u6;u4".split(";").includes(inpId);
   const isRight="u_tknr;u_pp".split(";").includes(inpId);
+  if(isLeft&&!airlineChosen)airlineChosen=true;
+  const reqDone=updateNextReqHighlight();
   tourTypingPause=setTimeout(function(){
     if(tourStep===1){
       if(reqDone)advanceTour(2);
       else renderTourBubble();
     }else if(tourStep===2){
       if(isRight&&byId(inpId).value.trim()!=="")advanceTour(3);
-      else if(isLeft)renderTourBubble();
+      else renderTourBubble();
     }
-  },900);
+  },850);
 }
 function updBgmLabel(){
   const b=byId("mbtn");
@@ -1069,8 +1089,10 @@ function enterPortal(){
   if(w)w.style.display="none";
   if(c)c.checked=true;
   startBgm();
+  airlineChosen=false;
+  updateNextReqHighlight();
   tourStep=0;
-  advanceTour(updateNextReqHighlight()?2:1);
+  advanceTour(1);
 }
 function skipPortal(){
   const w=byId("wOverlay"),c=byId("enter-chk");
@@ -1111,6 +1133,7 @@ function normCaps(){
 }
 function cp(id,label,btn){
   if(tourTypingPause)clearTimeout(tourTypingPause);
+  if(tourAutoNext)clearTimeout(tourAutoNext);
   normCaps();
   const el=byId(id),val=el.value.trim();
   if(!val){
@@ -1130,6 +1153,7 @@ function cp(id,label,btn){
     ?"✅ "+label+" ("+val+") copied!"
     :"✅ "+label+" ("+val+") kopiert!";
   byId("ts").style.display="block";
+  if(id!=="u_tknr"&&id!=="u_pp")airlineChosen=true;
   const reqDone=updateNextReqHighlight();
   const isRightBtn=(id==="u_tknr"||id==="u_pp");
   const allLeftFilledCps="u3|cpPnr;u_fn|cpFn;u6|cpLn;u4|cpMail".split(";")
@@ -1149,6 +1173,7 @@ function cp(id,label,btn){
 }
 async function openNote(){
   if(tourTypingPause)clearTimeout(tourTypingPause);
+  if(tourAutoNext)clearTimeout(tourAutoNext);
   sv();
   advanceTour(4);
   const parts=byId("u5").value.split("|"),code=parts.shift();
@@ -1330,11 +1355,19 @@ function restoreState(){
   sv();
   if(bgmPref==="off"){
     skipPortal();
+    airlineChosen=false;
+    updateNextReqHighlight();
     tourStep=0;
-    advanceTour(updateNextReqHighlight()?2:1);
+    advanceTour(1);
   }
   setInterval(updClock,1000);
 }
+byId("u5").addEventListener("click",function(){
+  if(!airlineChosen){
+    airlineChosen=true;
+    updateNextReqHighlight();
+  }
+});
 keys.forEach(function(k){
   byId(k).addEventListener("input",function(){
     resetCpBtns();
@@ -1342,6 +1375,10 @@ keys.forEach(function(k){
     if(k!=="u5")handleFieldProgress(k);
   });
   byId(k).addEventListener("change",function(){
+    if(k==="u5"){
+      airlineChosen=true;
+      if(tourStep===1&&updateNextReqHighlight())advanceTour(2);
+    }
     resetCpBtns();
     sv();
   });
@@ -1353,3 +1390,10 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
+
+
+  
+
+
+
+  
