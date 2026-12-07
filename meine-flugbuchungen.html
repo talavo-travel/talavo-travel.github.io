@@ -373,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 12:55:00</div>
+    <div class="seg" id="dt">07.12.2026 • 13:04:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -522,14 +522,14 @@ select{
     </div>
   </div>
 </div>
-  <div class="bb">
+<div class="bb">
   <div class="acts">
     <button type="button" class="abtn note" id="btnNote" onclick="openLeftNote()">
       <span class="de-txt">1️⃣ Spickzettel links anpinnen</span>
       <span class="en-txt">1️⃣ Pin Sticky Note Left</span>
     </button>
-    <a id="go" href="#" target="_blank" rel="noopener"
-      class="abtn go" onclick="finishTour()">
+    <a id="go" href="#" target="_blank" rel="noopener noreferrer"
+      class="abtn go" onclick="return openAirlineRight(event)">
       <span class="de-txt">2️⃣ Airline-Seite rechts öffnen ➡️</span>
       <span class="en-txt">2️⃣ Open Airline Website Right ➡️</span>
     </a>
@@ -903,6 +903,23 @@ function openLeftNote(){
     byId("ts").style.display="block";
   }
 }
+function openAirlineRight(ev){
+  sv();finishTour();
+  const rawVal=byId("u5").value||"";
+  const parts=rawVal.split("|");
+  parts.shift();parts.shift();
+  const url=parts.join("|");
+  if(!url){
+    if(ev)ev.preventDefault();
+    byId("ts").textContent=isEn()
+      ?"⚠️ Please select an airline first!"
+      :"⚠️ Bitte zuerst eine Airline auswählen!";
+    byId("ts").style.display="block";
+    return false;
+  }
+  byId("go").href=url;
+  return true;
+}
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
   if(!dtEl)return;
@@ -1003,9 +1020,3 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
 </script>
 </body>
 </html>
-
-
-  
-
-
-  
