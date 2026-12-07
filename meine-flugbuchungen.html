@@ -346,7 +346,7 @@ body.dock-mode #dockPane{display:block}
         </text>
       </svg>
     </div>
-   <h2>
+    <h2>
       <svg class="talavo-mini lg" viewBox="0 0 36 24" aria-hidden="true">
         <rect width="36" height="24" fill="#0a2a5e"/>
         <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
@@ -386,7 +386,7 @@ body.dock-mode #dockPane{display:block}
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 15:28:00</div>
+    <div class="seg" id="dt">07.12.2026 • 15:42:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -455,7 +455,7 @@ body.dock-mode #dockPane{display:block}
           <option value="opo|mail_pnr|https://opodo.de">Opodo</option>
         </select>
       </div>
-      <div class="f" id="f_pnr">
+           <div class="f" id="f_pnr">
         <label for="u3">
           <span class="de-txt">Buchungscode (PNR)</span>
           <span class="en-txt">Booking Code (PNR)</span>
@@ -688,11 +688,20 @@ function onTourCopy(inpId){
   }
 }
 function updBgmLabel(){
-  const b=byId("mbtn");if(!b)return;
-  b.classList.toggle("on",bgmOn);
-  b.textContent=bgmOn
-    ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
-    :(isEn()?"🎵 Music On":"🎵 Musik An");
+  const b=byId("mbtn");
+  if(b){
+    b.classList.toggle("on",bgmOn);
+    b.textContent=bgmOn
+      ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
+      :(isEn()?"🎵 Music On":"🎵 Musik An");
+  }
+  const db=byId("dockMbtn");
+  if(db){
+    db.textContent=bgmOn
+      ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
+      :(isEn()?"🎵 Music On":"🎵 Musik An");
+    db.style.background=bgmOn?"#0284c7":"#1e3a8a";
+  }
 }
 function playWebAudioBuffer(buf){
   if(!bgmOn||!audioCtx||!buf)return;
@@ -805,31 +814,48 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
   const h=doc.createElement("div");
   h.style.display="flex";h.style.alignItems="center";
   h.style.justifyContent="space-between";
-  h.style.gap="5px";h.style.marginBottom="7px";
+  h.style.gap="3px";h.style.marginBottom="7px";
   h.style.borderBottom="1.5px solid #d4af37";h.style.paddingBottom="6px";
   const leftH=doc.createElement("div");
-  leftH.style.display="flex";leftH.style.alignItems="center";leftH.style.gap="6px";
+  leftH.style.display="flex";leftH.style.alignItems="center";leftH.style.gap="4px";
+  leftH.style.minWidth="0";
   leftH.innerHTML=
-    '<svg viewBox="0 0 90 36" width="52" height="21" '+
-    'style="border-radius:4px;border:1px solid #d4af37;flex-shrink:0">'+
+    '<svg viewBox="0 0 90 36" width="42" height="17" '+
+    'style="border-radius:3px;border:1px solid #d4af37;flex-shrink:0">'+
     '<rect width="90" height="36" fill="#0a2a5e"/>'+
     '<polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>'+
     '<text x="45" y="24" text-anchor="middle" fill="#fff" '+
     'font-family="Arial Black,Impact,sans-serif" font-weight="900" '+
     'font-size="17" letter-spacing="1">TALAVO</text></svg>'+
-    '<span style="font-weight:bold;color:#fde68a;font-size:12px">'+
-    (isEn()?"Sticky Note":"Spickzettel")+'</span>';
+    '<span style="font-weight:bold;color:#fde68a;font-size:11px;white-space:nowrap">'+
+    (isEn()?"Note":"Spickzettel")+'</span>';
   h.appendChild(leftH);
+  const rightH=doc.createElement("div");
+  rightH.style.display="flex";rightH.style.alignItems="center";
+  rightH.style.gap="3px";rightH.style.flexShrink="0";
+  const mBtn=doc.createElement("button");
+  mBtn.id="dockMbtn";mBtn.type="button";
+  mBtn.textContent=bgmOn
+    ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
+    :(isEn()?"🎵 Music On":"🎵 Musik An");
+  mBtn.style.background=bgmOn?"#0284c7":"#1e3a8a";
+  mBtn.style.color="#fff";mBtn.style.border="1px solid #60a5fa";
+  mBtn.style.borderRadius="4px";mBtn.style.padding="2px 5px";
+  mBtn.style.cursor="pointer";mBtn.style.fontWeight="bold";
+  mBtn.style.fontSize="9.5px";mBtn.style.whiteSpace="nowrap";
+  mBtn.onclick=function(){toggleBgm();};
+  rightH.appendChild(mBtn);
   if(withClose){
     const xBtn=doc.createElement("button");
-    xBtn.textContent="✖";
+    xBtn.type="button";xBtn.textContent="✖";
     xBtn.style.background="#dc2626";xBtn.style.color="#fff";
     xBtn.style.border="none";xBtn.style.borderRadius="4px";
-    xBtn.style.padding="2px 6px";xBtn.style.cursor="pointer";
-    xBtn.style.fontWeight="bold";xBtn.style.fontSize="11px";
+    xBtn.style.padding="2px 5px";xBtn.style.cursor="pointer";
+    xBtn.style.fontWeight="bold";xBtn.style.fontSize="10px";
     xBtn.onclick=function(){document.body.classList.remove("dock-mode");};
-    h.appendChild(xBtn);
+    rightH.appendChild(xBtn);
   }
+  h.appendChild(rightH);
   boxTarget.appendChild(h);
   if(stepList.join("")){
     const box=doc.createElement("div");
