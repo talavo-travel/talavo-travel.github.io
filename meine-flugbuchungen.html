@@ -373,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 13:04:00</div>
+    <div class="seg" id="dt">07.12.2026 • 13:25:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -528,11 +528,10 @@ select{
       <span class="de-txt">1️⃣ Spickzettel links anpinnen</span>
       <span class="en-txt">1️⃣ Pin Sticky Note Left</span>
     </button>
-    <a id="go" href="#" target="_blank" rel="noopener noreferrer"
-      class="abtn go" onclick="return openAirlineRight(event)">
+    <button type="button" class="abtn go" id="go" onclick="openAirlineRight()">
       <span class="de-txt">2️⃣ Airline-Seite rechts öffnen ➡️</span>
       <span class="en-txt">2️⃣ Open Airline Website Right ➡️</span>
-    </a>
+    </button>
   </div>
   <div id="ts"></div>
   <div class="hintbox">
@@ -562,7 +561,7 @@ const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
 let ci=0,bgmOn=false,navInProgress=false;
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
 let tourActive=false,tourIdx=0,tourSteps=new Array();
-let tourPauseT=null,tourSkipT=null,noteWinRef=null;
+let tourPauseT=null,tourSkipT=null,noteWinRef=null,airWinRef=null;
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -903,22 +902,29 @@ function openLeftNote(){
     byId("ts").style.display="block";
   }
 }
-function openAirlineRight(ev){
+function openAirlineRight(){
   sv();finishTour();
   const rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
   parts.shift();parts.shift();
   const url=parts.join("|");
   if(!url){
-    if(ev)ev.preventDefault();
     byId("ts").textContent=isEn()
       ?"⚠️ Please select an airline first!"
       :"⚠️ Bitte zuerst eine Airline auswählen!";
     byId("ts").style.display="block";
-    return false;
+    return;
   }
-  byId("go").href=url;
-  return true;
+  const sw=window.screen.availWidth||1366;
+  const sh=window.screen.availHeight||768;
+  const leftOff=280;
+  const rightW=Math.max(540,sw-leftOff);
+  if(airWinRef&&!airWinRef.closed){try{airWinRef.close();}catch(e){}}
+  const aWin=window.open(
+    url,"talavoAirRight_"+Date.now(),
+    "width="+rightW+",height="+sh+",left="+leftOff+",top=0,resizable=yes,scrollbars=yes,location=yes"
+  );
+  if(aWin)airWinRef=aWin;
 }
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
@@ -932,8 +938,6 @@ function sv(){
   const e=isEn(),rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
   parts.shift();const mode=parts.shift()||"";
-  const url=parts.join("|");
-  byId("go").href=url||"#";
   const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
   const reqFn=(mode==="pnr_fn_ln");
   const reqLn=(mode==="pnr_ln"||mode==="pnr_fn_ln");
