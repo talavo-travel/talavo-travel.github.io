@@ -300,14 +300,14 @@ select{
 .hintbox strong{color:#fde047}
 #dockPane{
   display:none;position:fixed;top:0;left:0;bottom:0;
-  width:276px;z-index:2500;padding:10px;box-sizing:border-box;
+  width:225px;z-index:2500;padding:8px;box-sizing:border-box;
   overflow-y:auto;border-right:2px solid #d4af37;
   background:
     linear-gradient(180deg,rgba(7,25,48,.94) 0%,rgba(12,45,82,.9) 100%),
     url('Flügel.jpg') center / cover no-repeat
 }
 body.dock-mode{
-  padding-left:286px;background:#071930
+  padding-left:233px;background:#071930
 }
 body.dock-mode #dockPane{display:block}
 @media(max-width:600px){
@@ -346,7 +346,7 @@ body.dock-mode #dockPane{display:block}
         </text>
       </svg>
     </div>
-     <h2>
+   <h2>
       <svg class="talavo-mini lg" viewBox="0 0 36 24" aria-hidden="true">
         <rect width="36" height="24" fill="#0a2a5e"/>
         <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
@@ -386,7 +386,7 @@ body.dock-mode #dockPane{display:block}
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 15:10:00</div>
+    <div class="seg" id="dt">07.12.2026 • 15:28:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -805,28 +805,28 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
   const h=doc.createElement("div");
   h.style.display="flex";h.style.alignItems="center";
   h.style.justifyContent="space-between";
-  h.style.gap="6px";h.style.marginBottom="8px";
-  h.style.borderBottom="1.5px solid #d4af37";h.style.paddingBottom="7px";
+  h.style.gap="5px";h.style.marginBottom="7px";
+  h.style.borderBottom="1.5px solid #d4af37";h.style.paddingBottom="6px";
   const leftH=doc.createElement("div");
-  leftH.style.display="flex";leftH.style.alignItems="center";leftH.style.gap="8px";
+  leftH.style.display="flex";leftH.style.alignItems="center";leftH.style.gap="6px";
   leftH.innerHTML=
-    '<svg viewBox="0 0 90 36" width="58" height="23" '+
+    '<svg viewBox="0 0 90 36" width="52" height="21" '+
     'style="border-radius:4px;border:1px solid #d4af37;flex-shrink:0">'+
     '<rect width="90" height="36" fill="#0a2a5e"/>'+
     '<polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>'+
     '<text x="45" y="24" text-anchor="middle" fill="#fff" '+
     'font-family="Arial Black,Impact,sans-serif" font-weight="900" '+
     'font-size="17" letter-spacing="1">TALAVO</text></svg>'+
-    '<span style="font-weight:bold;color:#fde68a;font-size:13px">'+
+    '<span style="font-weight:bold;color:#fde68a;font-size:12px">'+
     (isEn()?"Sticky Note":"Spickzettel")+'</span>';
   h.appendChild(leftH);
   if(withClose){
     const xBtn=doc.createElement("button");
     xBtn.textContent="✖";
     xBtn.style.background="#dc2626";xBtn.style.color="#fff";
-    xBtn.style.border="none";xBtn.style.borderRadius="5px";
-    xBtn.style.padding="3px 7px";xBtn.style.cursor="pointer";
-    xBtn.style.fontWeight="bold";
+    xBtn.style.border="none";xBtn.style.borderRadius="4px";
+    xBtn.style.padding="2px 6px";xBtn.style.cursor="pointer";
+    xBtn.style.fontWeight="bold";xBtn.style.fontSize="11px";
     xBtn.onclick=function(){document.body.classList.remove("dock-mode");};
     h.appendChild(xBtn);
   }
@@ -835,13 +835,13 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
     const box=doc.createElement("div");
     box.style.background="rgba(127,29,29,0.92)";
     box.style.border="1.5px solid #fca5a5";
-    box.style.borderRadius="7px";box.style.padding="7px 9px";
-    box.style.marginBottom="8px";box.style.fontSize="12.5px";
+    box.style.borderRadius="6px";box.style.padding="6px 8px";
+    box.style.marginBottom="7px";box.style.fontSize="11.5px";
     box.style.fontWeight="bold";box.style.color="#fef2f2";
-    box.style.lineHeight="1.38";
+    box.style.lineHeight="1.34";
     const gt=doc.createElement("div");
-    gt.style.fontSize="13px";gt.style.fontWeight="bold";
-    gt.style.color="#fde047";gt.style.marginBottom="3px";
+    gt.style.fontSize="12px";gt.style.fontWeight="bold";
+    gt.style.color="#fde047";gt.style.marginBottom="2px";
     gt.textContent=isEn()?"🧭 Guide:":"🧭 Anleitung:";
     box.appendChild(gt);
     stepList.forEach(function(st,idx){
@@ -850,6 +850,14 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
     });
     boxTarget.appendChild(box);
   }
+  const logoBadge=
+    '<svg viewBox="0 0 36 24" width="24" height="16" '+
+    'style="display:block;border-radius:2px">'+
+    '<rect width="36" height="24" fill="#0a2a5e"/>'+
+    '<polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>'+
+    '<text x="18" y="18" text-anchor="middle" fill="#fff" '+
+    'font-family="Arial Black,Impact,sans-serif" font-weight="900" '+
+    'font-size="17">T</text></svg>';
   items.forEach(function(it){
     const p=it.split("|"),lbl=p.shift(),id=p.join("");
     let val=byId(id).value.trim();
@@ -858,25 +866,26 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
       const row=doc.createElement("div");
       row.style.display="flex";row.style.justifyContent="space-between";
       row.style.alignItems="center";row.style.background="rgba(255,255,255,0.96)";
-      row.style.border="1px solid #d4af37";row.style.padding="4px 7px";
+      row.style.border="1px solid #d4af37";row.style.padding="4px 6px";
       row.style.borderRadius="6px";row.style.marginBottom="5px";
       const txt=doc.createElement("div");
       txt.style.minWidth="0";txt.style.paddingRight="4px";
       const d1=doc.createElement("div");
-      d1.style.fontSize="9px";d1.style.color="#0369a1";
+      d1.style.fontSize="8.5px";d1.style.color="#0369a1";
       d1.style.fontWeight="bold";d1.style.lineHeight="1.1";
       d1.textContent=lbl;
       const d2=doc.createElement("div");
-      d2.style.fontSize="13px";d2.style.fontWeight="bold";
+      d2.style.fontSize="12px";d2.style.fontWeight="bold";
       d2.style.color="#0f172a";d2.style.lineHeight="1.2";
       d2.style.wordBreak="break-all";
       d2.textContent=val;
       txt.appendChild(d1);txt.appendChild(d2);
       const btn=doc.createElement("button");
-      btn.textContent="📋";btn.style.background="#0284c7";
-      btn.style.color="#fff";btn.style.border="none";
-      btn.style.borderRadius="5px";btn.style.padding="4px 7px";
-      btn.style.cursor="pointer";btn.style.fontSize="12px";
+      btn.innerHTML=logoBadge;btn.title=isEn()?"Copy":"Kopieren";
+      btn.style.background="#0a2a5e";
+      btn.style.color="#fff";btn.style.border="1px solid #d4af37";
+      btn.style.borderRadius="4px";btn.style.padding="2px 3px";
+      btn.style.cursor="pointer";btn.style.fontSize="11px";
       btn.style.flexShrink="0";
       btn.onclick=function(){
         navigator.clipboard.writeText(val);
@@ -910,8 +919,8 @@ function openSideBySide(){
   document.body.classList.add("dock-mode");
   const sw=window.screen.availWidth||1366;
   const sh=window.screen.availHeight||768;
-  const leftOff=280;
-  const rightW=Math.max(540,sw-leftOff);
+  const leftOff=245;
+  const rightW=Math.max(520,sw-leftOff-16);
   if(airWinRef&&!airWinRef.closed){try{airWinRef.close();}catch(e){}}
   const aWin=window.open(
     url,"talavoAirRight_"+Date.now(),
