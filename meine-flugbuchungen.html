@@ -2,12 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2942">
 <link rel="apple-touch-icon" href="TALAVO-Logo.png">
-<title>🎫 TALAVO Meine Flugbuchungen &amp; Check-in</title>
+<title id="pgTit">🎫 TALAVO Meine Flugbuchungen &amp; Check-in</title>
 <style>
 :root{
   --r:#0369a1;
@@ -24,20 +25,27 @@ html{
 }
 body{
   margin:0;
-  padding:0;
+  padding:8px 12px;
   width:100%;
   max-width:100vw;
-  min-height:100dvh;
   height:100dvh;
+  min-height:100dvh;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  background:#ffffff;
+  background:linear-gradient(180deg,#dbeafe 0%,#f0f9ff 100%);
   font-family:sans-serif;
   color:var(--t);
   box-sizing:border-box;
-  gap:0;
-  overflow-x:hidden
+  gap:8px;
+  overflow:hidden
+}
+@media(max-width:820px){
+  body{
+    height:auto;
+    min-height:100dvh;
+    overflow-y:auto
+  }
 }
 .state-inp{
   position:fixed;
@@ -121,7 +129,7 @@ body{
   text-align:center;
   background:rgba(10,34,66,.78);
   border:2px solid #7dd3fc;
-  box-shadow:0 18px 46px rgba(0,0,0,.75)
+  box-shadow:0 18px46px rgba(0,0,0,.75)
 }
 .w-logo-box{
   width:180px;
@@ -212,12 +220,12 @@ body{
   justify-content:space-between;
   align-items:center;
   background:#0f2942;
-  padding:8px 12px;
-  border-radius:0;
+  padding:7px 14px;
+  border-radius:11px;
   margin:0;
   width:100%;
   box-sizing:border-box;
-  border-bottom:2px solid #0284c7;
+  border:1px solid #0284c7;
   flex-wrap:wrap;
   gap:6px;
   flex-shrink:0
@@ -225,7 +233,7 @@ body{
 .tit{
   font-weight:bold;
   color:#fff;
-  font-size:1.08rem;
+  font-size:1.05rem;
   margin:0
 }
 .cp{
@@ -287,32 +295,30 @@ body{
 }
 .row{
   display:grid;
-  grid-template-columns:1fr 1.15fr;
-  gap:0;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
   width:100%;
   margin:0;
   padding:0;
-  flex:0 0 auto;
-  align-items:stretch;
-  background:#ffffff
+  flex:1;
+  min-height:0;
+  align-items:stretch
 }
 @media(max-width:820px){
-  body{height:auto}
   .row{grid-template-columns:1fr}
 }
 .card{
   box-sizing:border-box;
-  border:1px solid #cbd5e1;
-  border-top:none;
-  border-radius:0;
-  padding:9px 12px;
+  border:1px solid #93c5fd;
+  border-radius:11px;
+  padding:9px 14px;
   background:#ffffff;
+  box-shadow:0 4px 12px rgba(3,105,161,.08);
   display:flex;
   flex-direction:column;
-  justify-content:space-between
-}
-@media(max-width:820px){
-  .card{border-left:none;border-right:none}
+  justify-content:space-between;
+  min-height:0;
+  overflow-y:auto
 }
 .ct{
   font-weight:bold;
@@ -323,281 +329,80 @@ body{
   margin-bottom:6px
 }
 .f{
-  margin-bottom:6px;
+  margin-bottom:5px;
   display:flex;
   flex-direction:column
 }
 .f:last-child{
   margin-bottom:0
 }
-.grid2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px
-}
-@media(max-width:600px){
-  .grid2{grid-template-columns:1fr}
-}
 label{
   font-weight:bold;
-  font-size:.77rem;
+  font-size:.78rem;
   margin-bottom:2px;
-  color:#0c4a6e
+  color:#64748b
 }
 .f.req label{
   color:#b91c1c
 }
-.txt-inp,.date-inp,.sel-inp{
+.inrow{
+  display:flex;
+  gap:8px;
+  align-items:center
+}
+input,select{
   height:32px;
-  padding:0 9px;
-  border:1px solid #93c5fd;
+  padding:0 10px;
+  border:1px solid #cbd5e1;
   border-radius:7px;
   box-sizing:border-box;
-  font-size:.86rem;
+  font-size:.88rem;
   background:#f8fafc;
-  color:var(--t);
+  color:#475569;
   width:100%
 }
-.date-inp{
-  cursor:pointer;
-  background:#f0f9ff;
-  font-weight:bold;
-  color:#0c4a6e
+select{
+  border-color:#93c5fd;
+  color:var(--t);
+  font-weight:bold
 }
-.f.req .txt-inp,.f.req .date-inp{
+.f.req input{
   border:2px solid #dc2626;
   background:#fef2f2;
   color:#7f1d1d;
   font-weight:bold
 }
-.save-btn{
-  margin-top:6px;
-  height:36px;
-  border-radius:8px;
-  background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);
-  color:#fff;
-  border:1px solid #86efac;
+.cpbtn{
+  height:32px;
+  padding:0 11px;
+  background:#e0f2fe;
+  color:#0369a1;
+  border:1px solid #7dd3fc;
+  border-radius:7px;
   font-weight:bold;
-  font-size:.88rem;
   cursor:pointer;
-  box-shadow:0 3px 8px rgba(22,163,74,.25)
-}
-.save-btn:hover{
-  background:#15803d
-}
-.bk-list{
-  flex:1;
-  max-height:240px;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  padding-right:2px
-}
-.bk-empty{
-  padding:16px 10px;
-  text-align:center;
-  background:#f0f9ff;
-  border:1px dashed #93c5fd;
-  border-radius:8px;
-  color:#0c4a6e;
-  font-size:.84rem;
-  font-weight:bold
-}
-.bk-item{
-  background:#f8fafc;
-  border:1px solid #bae6fd;
-  border-left:5px solid #0284c7;
-  border-radius:8px;
-  padding:7px 10px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px
-}
-.bk-main{
-  font-size:.84rem;
-  line-height:1.35;
-  color:#0f172a
-}
-.bk-pnr{
-  display:inline-block;
-  background:#0f2942;
-  color:#fde047;
-  font-weight:900;
+  white-space:nowrap;
   font-size:.78rem;
-  padding:2px 6px;
-  border-radius:4px;
-  margin-right:5px;
-  letter-spacing:.05em
+  transition:background .2s,color .2s,border-color .2s
 }
-.bk-del{
-  background:#dc2626;
-  color:#fff;
-  border:none;
-  border-radius:6px;
-  padding:5px 8px;
-  font-size:.74rem;
-  font-weight:bold;
-  cursor:pointer;
-  flex-shrink:0
+.cpbtn:hover{
+  background:#bae6fd
 }
-.bk-del:hover{
-  background:#b91c1c
+.cpbtn.ok,.cpbtn.ok:hover{
+  background:#16a34a;
+  color:#ffffff;
+  border-color:#15803d
 }
-.port-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:7px;
-  flex-shrink:0
-}
-@media(max-width:960px){
-  .port-grid{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:520px){
-  .port-grid{grid-template-columns:repeat(2,1fr)}
-}
-.pbtn{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  min-height:38px;
-  border-radius:8px;
-  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;
-  text-decoration:none;
+.bn{
+  background:#eff6ff;
+  border:1px solid #93c5fd;
+  border-left:5px solid #0284c7;
+  border-radius:7px;
+  padding:7px 11px;
+  color:#1e3a8a;
   font-weight:bold;
   font-size:.82rem;
-  line-height:1.15;
-  border:1px solid #38bdf8;
-  text-align:center;
-  padding:3px 6px;
-  box-shadow:0 3px 8px rgba(2,132,199,.25)
-}
-.pbtn:hover{
-  background:#0369a1
-}
-.cal-pop{
-  position:fixed;
-  inset:0;
-  background:rgba(15,41,66,.65);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:2500;
-  padding:16px
-}
-.cal-pop.open{
-  display:flex
-}
-.cal-box{
-  background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
-  border:2px solid #0284c7;
-  border-radius:14px;
-  width:100%;
-  max-width:330px;
-  box-shadow:0 14px 34px rgba(15,41,66,.45);
-  overflow:hidden
-}
-.cal-hdr{
-  background:linear-gradient(135deg,#0f2942 0%,#0369a1 100%);
-  color:#fff;
-  padding:10px 12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-weight:bold
-}
-.cal-nav{
-  background:#0284c7;
-  color:#fff;
-  border:1px solid #7dd3fc;
-  border-radius:6px;
-  width:30px;
-  height:28px;
-  font-weight:bold;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  user-select:none
-}
-.cal-sub{
-  background:#e0f2fe;
-  color:#0c4a6e;
-  font-size:.78rem;
-  font-weight:bold;
-  text-align:center;
-  padding:5px;
-  border-bottom:1px solid #bae6fd
-}
-.cal-wk,.cal-days{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:4px;
-  padding:6px 10px
-}
-.cal-wk span{
-  text-align:center;
-  font-size:.75rem;
-  font-weight:bold;
-  color:#0369a1
-}
-.cal-day{
-  height:34px;
-  border-radius:7px;
-  border:1px solid #bae6fd;
-  background:#fff;
-  color:#0f172a;
-  font-weight:bold;
-  font-size:.84rem;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  user-select:none
-}
-.cal-day:hover{
-  background:#bae6fd;
-  color:#0c4a6e
-}
-.cal-day.sel{
-  background:#0284c7;
-  color:#fff;
-  border-color:#0f2942;
-  box-shadow:0 0 8px rgba(2,132,199,.5)
-}
-.cal-day.emp{
-  border:none;
-  background:transparent;
-  pointer-events:none
-}
-.cal-ft{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  padding:8px 10px 10px 10px;
-  border-top:1px solid #bae6fd
-}
-.cal-btn{
-  flex:1;
-  height:30px;
-  border-radius:6px;
-  border:1px solid #38bdf8;
-  background:#0284c7;
-  color:#fff;
-  font-weight:bold;
-  font-size:.78rem;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  user-select:none
-}
-.cal-btn.clr{
-  background:#64748b;
-  border-color:#94a3b8
+  margin-top:8px
 }
 @keyframes pulseHint{
   0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
@@ -606,33 +411,60 @@ label{
 .bb{
   width:100%;
   box-sizing:border-box;
-  flex:1;
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  border-top:1px solid #cbd5e1;
-  border-left:none;
-  border-right:none;
-  border-bottom:none;
+  flex-shrink:0;
+  border:1px solid #93c5fd;
   background:#ffffff;
-  border-radius:0;
-  padding:9px 12px;
-  margin:0;
-  gap:8px
+  border-radius:11px;
+  padding:8px 14px;
+  box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
-.hintbox{
-  flex:1;
+.acts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px
+}
+.abtn{
   display:flex;
   align-items:center;
+  justify-content:center;
+  height:36px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:.86rem;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  color:#fff;
+  text-align:center;
+  padding:0 12px
+}
+.abtn.note{
+  background:#0369a1
+}
+.abtn.go{
+  background:#1d4ed8
+}
+#ts{
+  display:none;
+  margin-top:6px;
+  padding:4px 10px;
+  background:#dcfce7;
+  border:1px solid #86efac;
+  color:#166534;
+  border-radius:7px;
+  font-weight:bold;
+  font-size:.8rem
+}
+.hintbox{
+  margin-top:6px;
   background:#0f2942;
   color:#f8fafc;
   border:3px solid #991b1b;
   border-left:7px solid #dc2626;
   border-radius:8px;
-  padding:11px 16px;
-  font-size:.96rem;
-  line-height:1.42;
+  padding:6px 12px;
+  font-size:.82rem;
+  line-height:1.32;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{
@@ -645,7 +477,7 @@ label{
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
   .wing-start-btn{font-size:.94rem;padding:12px 14px}
-  .hintbox{font-size:.86rem}
+  .hintbox{font-size:.78rem}
 }
 </style>
 </head>
@@ -696,6 +528,7 @@ label{
     <span class="en-txt">🎫 TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
+    <div class="seg" id="dt">07.12.2026 • 05:38:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -723,131 +556,227 @@ label{
   <div class="card">
     <div>
       <div class="ct">
-        <span class="de-txt">➕ Neue Flugbuchung speichern</span>
-        <span class="en-txt">➕ Save New Flight Booking</span>
-      </div>
-      <div class="grid2">
-        <div class="f req">
-          <label for="bkPnr">
-            <span class="de-txt">Buchungscode (PNR / Filekey)</span>
-            <span class="en-txt">Booking Code (PNR / Filekey)</span>
-          </label>
-          <input type="text" id="bkPnr" class="txt-inp"
-            placeholder="z.B. X7K9PQ" maxlength="12"
-            oninput="this.value=this.value.toUpperCase()">
-        </div>
-        <div class="f req">
-          <label for="bkAirline">
-            <span class="de-txt">Fluggesellschaft / Portal</span>
-            <span class="en-txt">Airline / Booking Portal</span>
-          </label>
-          <input type="text" id="bkAirline" class="txt-inp"
-            placeholder="z.B. Lufthansa, Qatar, Cebu Pacific">
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="f req">
-          <label for="bkRoute">
-            <span class="de-txt">Flugstrecke (z.B. FRA - MNL)</span>
-            <span class="en-txt">Flight Route (e.g. FRA - MNL)</span>
-          </label>
-          <input type="text" id="bkRoute" class="txt-inp"
-            placeholder="z.B. FRA - DOH - MNL">
-        </div>
-        <div class="f req">
-          <label for="bkDateDisp">
-            <span class="de-txt">📅 Abflugdatum</span>
-            <span class="en-txt">📅 Departure Date</span>
-          </label>
-          <input type="text" id="bkDateDisp" class="date-inp" readonly
-            placeholder="Datum wählen..." onclick="openCal()">
-          <input type="hidden" id="bkDate">
-        </div>
+        <span class="de-txt">🎫 Airline &amp; Buchungsdaten</span>
+        <span class="en-txt">🎫 Airline &amp; Booking Details</span>
       </div>
       <div class="f">
-        <label for="bkNote">
-          <span class="de-txt">Notiz (Sitzplatz, Terminal, Gepäck)</span>
-          <span class="en-txt">Note (Seat, Terminal, Baggage)</span>
+        <label for="u5" style="color:#1e3a8a">
+          <span class="de-txt">Airline oder Buchungsportal wählen</span>
+          <span class="en-txt">Select Airline or Booking Portal</span>
         </label>
-        <input type="text" id="bkNote" class="txt-inp"
-          placeholder="z.B. Terminal 1, 23kg Gepäck, Sitz 14A">
+        <select id="u5">
+          <option value="tk|pnr_ln|https://turkishairlines.com">
+            Turkish Airlines
+          </option>
+          <option value="lh|pnr_ln|https://lufthansa.com">
+            Lufthansa
+          </option>
+          <option value="qr|pnr_ln|https://qatarairways.com">
+            Qatar Airways
+          </option>
+          <option value="ek|pnr_ln|https://emirates.com">
+            Emirates
+          </option>
+          <option value="sq|pnr_ln|https://singaporeair.com">
+            Singapore Airlines
+          </option>
+          <option value="tg|pnr_ln|https://thaiairways.com">
+            Thai Airways
+          </option>
+          <option value="cx|pnr_ln|https://cathaypacific.com">
+            Cathay Pacific
+          </option>
+          <option value="pr|pnr_ln|https://philippineairlines.com">
+            Philippine Airlines
+          </option>
+          <option value="5j|pnr_ln|https://cebupacificair.com">
+            Cebu Pacific
+          </option>
+          <option value="tr|pnr_ln|https://flyscoot.com">
+            Scoot
+          </option>
+          <option value="pg|pnr_ln|https://bangkokair.com">
+            Bangkok Airways
+          </option>
+          <option value="vj|pnr_fn_ln|https://vietjetair.com">
+            VietJet Air
+          </option>
+          <option value="ak|mail_pnr|https://airasia.com">
+            AirAsia
+          </option>
+          <option value="gtg|mail_pnr|https://gotogate.de">
+            Gotogate
+          </option>
+          <option value="exp|mail_only|https://expedia.de">
+            Expedia
+          </option>
+          <option value="trp|mail_pnr|https://trip.com">
+            Trip.com
+          </option>
+          <option value="kwi|mail_only|https://kiwi.com">
+            Kiwi.com
+          </option>
+          <option value="sky|mail_only|https://skyscanner.de">
+            Skyscanner
+          </option>
+          <option value="kyk|mail_only|https://kayak.de">
+            Kayak
+          </option>
+          <option value="mom|mail_only|https://momondo.de">
+            Momondo
+          </option>
+          <option value="opo|mail_pnr|https://opodo.de">
+            Opodo
+          </option>
+        </select>
+      </div>
+  <div class="f req" id="f_pnr">
+        <label for="u3">
+          <span class="de-txt">Buchungscode (PNR)</span>
+          <span class="en-txt">Booking Code (PNR)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u3" placeholder="z.B. ABC123">
+          <button type="button" class="cpbtn" id="cpPnr"
+            onclick="cp('u3','PNR',this)">📋 Kopieren</button>
+        </div>
+      </div>
+      <div class="f" id="f_fn">
+        <label for="u_fn">
+          <span class="de-txt">Vorname (wie im Pass)</span>
+          <span class="en-txt">First Name (as in passport)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u_fn" placeholder="z.B. MAX">
+          <button type="button" class="cpbtn" id="cpFn"
+            onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
+        </div>
+      </div>
+      <div class="f req" id="f_ln">
+        <label for="u6">
+          <span class="de-txt">Nachname (wie im Pass)</span>
+          <span class="en-txt">Last Name (as in passport)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u6" placeholder="z.B. MUSTERMANN">
+          <button type="button" class="cpbtn" id="cpLn"
+            onclick="cp('u6','Nachname',this)">📋 Kopieren</button>
+        </div>
+      </div>
+      <div class="f" id="f_mail">
+        <label for="u4">
+          <span class="de-txt">Buchungs-E-Mail</span>
+          <span class="en-txt">Booking Email</span>
+        </label>
+        <div class="inrow">
+          <input type="email" id="u4" placeholder="name@beispiel.de">
+          <button type="button" class="cpbtn" id="cpMail"
+            onclick="cp('u4','E-Mail',this)">📋 Kopieren</button>
+        </div>
       </div>
     </div>
-    <button type="button" class="save-btn" onclick="addBooking()">
-      <span class="de-txt">💾 Buchung lokal speichern</span>
-      <span class="en-txt">💾 Save Booking Locally</span>
-    </button>
   </div>
   <div class="card">
     <div>
       <div class="ct">
-        <span class="de-txt">📋 Gespeicherte Flugbuchungen</span>
-        <span class="en-txt">📋 Saved Flight Bookings</span>
+        <span class="de-txt">🛂 Reisedokumente &amp; Status</span>
+        <span class="en-txt">🛂 Travel Documents &amp; Status</span>
       </div>
-      <div id="bkList" class="bk-list"></div>
+      <div class="f">
+        <label for="u_tknr">
+          <span class="de-txt">Ticketnummer (freiwillig)</span>
+          <span class="en-txt">Ticket Number (optional)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u_tknr"
+            placeholder="z.B. 235-1234567890">
+          <button type="button" class="cpbtn" id="cpTk"
+            onclick="cp('u_tknr','Ticket-Nr.',this)">
+            📋 Kopieren
+          </button>
+        </div>
+      </div>
+      <div class="f">
+        <label for="u_pp">
+          <span class="de-txt">Reisepassnummer (freiwillig)</span>
+          <span class="en-txt">Passport Number (optional)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u_pp" placeholder="z.B. C01X00T47">
+          <button type="button" class="cpbtn" id="cpPp"
+            onclick="cp('u_pp','Pass-Nr.',this)">📋 Kopieren</button>
+        </div>
+      </div>
+    </div>
+    <div class="bn" id="hint">
+      🔴 Rot markiert = Pflichtfelder für diese Airline
     </div>
   </div>
 </div>
 <div class="bb">
-  <div class="port-grid">
-    <a href="https://lufthansa.com"
-      target="_blank" rel="noopener" class="pbtn">
-      ✈️ Lufthansa Check-in
-    </a>
-    <a href="https://qatarairways.com"
-      target="_blank" rel="noopener" class="pbtn">
-      ✈️ Qatar Manage Booking
-    </a>
-    <a href="https://emirates.com"
-      target="_blank" rel="noopener" class="pbtn">
-      ✈️ Emirates Buchung
-    </a>
-    <a href="https://cebupacificair.com"
-      target="_blank" rel="noopener" class="pbtn">
-      ✈️ Cebu Pacific Manage
-    </a>
-    <a href="https://airasia.com"
-      target="_blank" rel="noopener" class="pbtn">
-      ✈️ AirAsia Check-in
-    </a>
-    <a href="https://flightradar24.com"
-      target="_blank" rel="noopener" class="pbtn">
-      📡 Flightradar24 Live
+  <div class="acts">
+    <button type="button" class="abtn note" onclick="openNote()">
+      <span class="de-txt">1️⃣ Spickzettel öffnen</span>
+      <span class="en-txt">1️⃣ Open Sticky Note</span>
+    </button>
+    <a id="go" href="#" target="_blank" rel="noopener" class="abtn go">
+      <span class="de-txt">2️⃣ Airline-Seite öffnen ➡️</span>
+      <span class="en-txt">2️⃣ Open Airline Website ➡️</span>
     </a>
   </div>
+  <div id="ts"></div>
   <div class="hintbox">
     <span class="de-txt">
-      <strong>ℹ️ Datenschutz- &amp; Speicherhinweis:</strong>
-      Alle eingegebenen Buchungscodes und Reisedaten werden
-      <strong>ausschließlich lokal auf deinem eigenen Gerät</strong>
-      (im Browser-Speicher) abgelegt und niemals an fremde Server
-      übertragen.<br>
-      <strong>Tipp für den Online-Check-in:</strong> Halte deinen
-      6-stelligen <strong>Buchungscode (PNR)</strong> sowie deinen
-      Nachnamen bereit – der Online-Check-in öffnet bei den meisten
-      Airlines exakt <strong>24 bis 48 Stunden</strong> vor Abflug.
+      <strong>ℹ️ Hinweis:</strong> Rot markierte Felder sind für die gewählte
+      Airline Pflicht. Freiwillige Angaben (grau) wie
+      <strong>Ticketnummer</strong> oder <strong>Reisepassnummer</strong>
+      erscheinen zusätzlich auf Ihrem Notizzettel. Diese Angaben benötigen
+      Sie unter Umständen auf der Seite der Airline.
     </span>
     <span class="en-txt">
-      <strong>ℹ️ Privacy &amp; Storage Note:</strong>
-      All entered booking codes and travel details are stored
-      <strong>exclusively locally on your own device</strong>
-      (in browser storage) and are never sent to external servers.<br>
-      <strong>Online Check-in Tip:</strong> Keep your 6-character
-      <strong>Booking Code (PNR)</strong> and last name ready – online
-      check-in opens <strong>24 to 48 hours</strong> before departure
-      for most airlines.
+      <strong>ℹ️ Note:</strong> Red fields are required for this airline.
+      Optional fields (grey) such as <strong>Ticket Number</strong> or
+      <strong>Passport Number</strong> also appear on your sticky note. You
+      may need these details on the airline website.
     </span>
   </div>
 </div>
-<div id="calPop" class="cal-pop"
-  onclick="if(event.target===this)closeCal()"></div>
 <script>
-let calY=2026,calM=11;
+const keys="u5;u3;u_fn;u6;u4;u_tknr;u_pp".split(";");
+const upKeys="u3;u_fn;u6;u_pp".split(";");
+const cpIds="cpPnr;cpFn;cpLn;cpMail;cpTk;cpPp".split(";");
+const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
+let ci=0;
 let bgmOn=false;
 let navInProgress=false;
 let audioCtx=null;
 let audioSrcNode=null;
 let audioBuf=null;
+
+const guides={
+  tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
+  lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
+  qr:"1. 'Buchung verwalten'|2. Referenz|3. Nachname",
+  ek:"1. 'Buchung verwalten'|2. Nachname|3. Referenz",
+  sq:"1. 'Buchung verwalten'|2. Referenz|3. Nachname",
+  tg:"1. 'Meine Buchung'|2. Buchungscode|3. Nachname",
+  cx:"1. 'Buchung verwalten'|2. Vor-/Nachname|3. Referenz",
+  pr:"1. 'Manage Booking'|2. PNR eingeben|3. Nachname",
+  "5j":"1. 'Manage Booking'|2. Referenz|3. Nachname",
+  tr:"1. 'Manage My Booking'|2. Referenz|3. Nachname/E-Mail",
+  pg:"1. 'Manage Booking'|2. Referenz|3. Nachname",
+  vj:"1. 'My Booking'|2. Buchungscode|3. Nach-/Vorname",
+  ak:"1. 'Purchases'|2. Mit Buchungs-E-Mail einloggen",
+  gtg:"1. 'Meine Buchungen'|2. E-Mail|3. Bestellnummer/PNR",
+  exp:"1. 'Meine Reisen'|2. Mit Buchungs-E-Mail einloggen",
+  trp:"1. 'Buchungen suchen'|2. E-Mail|3. Buchungsnummer",
+  kwi:"1. 'Buchungen verwalten'|2. Mit Buchungs-E-Mail einloggen",
+  sky:"1. 'Anmelden'|2. Mit Buchungs-E-Mail einloggen",
+  kyk:"1. 'Trips' öffnen|2. Mit Buchungs-E-Mail einloggen",
+  mom:"1. 'Trips' öffnen|2. Mit Buchungs-E-Mail einloggen",
+  opo:"1. 'Meine Reisen'|2. E-Mail & Buchungsnummer"
+};
+
 function byId(id){return document.getElementById(id);}
 function isEn(){const r=byId("lang-en");return r&&r.checked;}
 function markNav(){
@@ -918,194 +847,189 @@ function skipPortal(){
   bgmOn=false;
   updBgmLabel();
 }
+function resetCpBtns(){
+  const cpTxt=isEn()?"📋 Copy":"📋 Kopieren";
+  cpIds.forEach(function(cid){
+    const b=byId(cid);
+    if(b){b.classList.remove("ok");b.textContent=cpTxt;}
+  });
+}
 function setLang(l){
   const isE=(l==="en");
   byId("lang-en").checked=isE;
   byId("lang-de").checked=!isE;
   document.documentElement.lang=isE?"en":"de";
+  byId("pgTit").textContent=isE
+    ?"🎫 TALAVO My Flight Bookings & Check-in"
+    :"🎫 TALAVO Meine Flugbuchungen & Check-in";
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
-  updDateDisplay();
-  renderBookings();
+  resetCpBtns();
+  sv();
   setTimeout(updBgmLabel,10);
 }
-function pad2(n){return n<10?"0"+n:""+n;}
-function todayIso(){
-  const d=new Date();
-  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
-}
-function fmtDisp(iso){
-  if(!iso)return "";
-  const p=iso.split("-");
-  return p.length===3?(p.at(2)+"."+p.at(1)+"."+p.at(0)):iso;
-}
-function updDateDisplay(){
-  byId("bkDateDisp").value=fmtDisp(byId("bkDate").value);
-}
-function buildCalDom(){
-  const pop=byId("calPop");
-  if(!pop||pop.firstChild)return;
-  pop.innerHTML=
-    '<div class="cal-box"><div class="cal-hdr">'+
-    '<span class="cal-nav" onclick="stepMonth(-1)">◀</span>'+
-    '<span id="calTitle"></span>'+
-    '<span class="cal-nav" onclick="stepMonth(1)">▶</span>'+
-    '</div><div class="cal-sub" id="calSub"></div>'+
-    '<div class="cal-wk" id="calWk"></div>'+
-    '<div class="cal-days" id="calDays"></div>'+
-    '<div class="cal-ft">'+
-    '<span class="cal-btn clr" onclick="clearCal()">🗑️ Clear</span>'+
-    '<span class="cal-btn" onclick="closeCal()">✖ OK</span>'+
-    '</div></div>';
-}
-function openCal(){
-  buildCalDom();
-  const base=(byId("bkDate").value||todayIso());
-  const p=base.split("-");
-  calY=parseInt(p.at(0),10);
-  calM=parseInt(p.at(1),10)-1;
-  renderCal();
-  byId("calPop").classList.add("open");
-}
-function closeCal(){byId("calPop").classList.remove("open");}
-function stepMonth(d){
-  calM+=d;
-  if(calM>11){calM=0;calY++;}
-  if(calM<0){calM=11;calY--;}
-  renderCal();
-}
-function clearCal(){
-  byId("bkDate").value="";
-  updDateDisplay();
-  closeCal();
-}
-function pickDate(iso){
-  byId("bkDate").value=iso;
-  updDateDisplay();
-  closeCal();
-}
-function renderCal(){
-  const e=isEn();
-  const mStr=e
-    ?"January,February,March,April,May,June,July,August,"+
-     "September,October,November,December"
-    :"Januar,Februar,März,April,Mai,Juni,Juli,August,"+
-     "September,Oktober,November,Dezember";
-  const mArr=mStr.split(",");
-  byId("calTitle").textContent=mArr.at(calM)+" "+calY;
-  byId("calSub").textContent=e
-    ?"Select Departure Date"
-    :"Abflugdatum wählen";
-  const wk=byId("calWk");
-  wk.textContent="";
-  (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So")
-    .split(",").forEach(function(w){
-      const s=document.createElement("span");
-      s.textContent=w;
-      wk.appendChild(s);
-    });
-  const daysBox=byId("calDays");
-  daysBox.textContent="";
-  const firstDow=(new Date(calY,calM,1).getDay()+6)%7;
-  const maxDays=new Date(calY,calM+1,0).getDate();
-  const selIso=byId("bkDate").value;
-  for(let i=0;i<firstDow;i++){
-    const emp=document.createElement("span");
-    emp.className="cal-day emp";
-    daysBox.appendChild(emp);
-  }
-  for(let d=1;d<=maxDays;d++){
-    const iso=calY+"-"+pad2(calM+1)+"-"+pad2(d);
-    const btn=document.createElement("span");
-    btn.className="cal-day";
-    btn.textContent=""+d;
-    if(iso===selIso)btn.classList.add("sel");
-    btn.onclick=function(){pickDate(iso);};
-    daysBox.appendChild(btn);
-  }
-}
-function loadBookings(){
-  try{
-    const raw=localStorage.getItem("talavo_bookings");
-    const arr=raw?JSON.parse(raw):new Array();
-    return Array.isArray(arr)?arr:new Array();
-  }catch(e){
-    return new Array();
-  }
-}
-function saveBookings(arr){
-  try{
-    localStorage.setItem("talavo_bookings",JSON.stringify(arr));
-  }catch(e){}
-}
-function addBooking(){
-  const pnr=(byId("bkPnr").value||"").trim().toUpperCase();
-  const air=(byId("bkAirline").value||"").trim();
-  const rte=(byId("bkRoute").value||"").trim();
-  const dt=(byId("bkDate").value||"").trim();
-  const note=(byId("bkNote").value||"").trim();
-  if(!pnr||!air||!rte||!dt){
-    alert(isEn()
-      ?"Please fill in Booking Code, Airline, Route and Date."
-      :"Bitte Buchungscode, Fluggesellschaft, Strecke und Datum ausfüllen.");
-    return;
-  }
-  const arr=loadBookings();
-  arr.unshift({pnr:pnr,air:air,rte:rte,dt:dt,note:note});
-  saveBookings(arr);
-  byId("bkPnr").value="";
-  byId("bkAirline").value="";
-  byId("bkRoute").value="";
-  byId("bkDate").value="";
-  byId("bkNote").value="";
-  updDateDisplay();
-  renderBookings();
-}
-function delBooking(idx){
-  const arr=loadBookings();
-  arr.splice(idx,1);
-  saveBookings(arr);
-  renderBookings();
-}
-function renderBookings(){
-  const box=byId("bkList");
-  if(!box)return;
-  const arr=loadBookings();
-  const e=isEn();
-  box.textContent="";
-  if(arr.length===0){
-    const emp=document.createElement("div");
-    emp.className="bk-empty";
-    emp.textContent=e
-      ?"No flight bookings saved yet."
-      :"Noch keine Flugbuchungen gespeichert.";
-    box.appendChild(emp);
-    return;
-  }
-  arr.forEach(function(item,idx){
-    const row=document.createElement("div");
-    row.className="bk-item";
-    const left=document.createElement("div");
-    left.className="bk-main";
-    const bPnr=document.createElement("span");
-    bPnr.className="bk-pnr";
-    bPnr.textContent=item.pnr;
-    left.appendChild(bPnr);
-    const strong=document.createElement("strong");
-    strong.textContent=item.air+" ("+item.rte+")";
-    left.appendChild(strong);
-    const sub=document.createElement("div");
-    sub.textContent="📅 "+fmtDisp(item.dt)+
-      (item.note?(" • "+item.note):"");
-    left.appendChild(sub);
-    const del=document.createElement("button");
-    del.type="button";
-    del.className="bk-del";
-    del.textContent=e?"🗑️ Delete":"🗑️ Löschen";
-    del.onclick=function(){delBooking(idx);};
-    row.appendChild(left);
-    row.appendChild(del);
-    box.appendChild(row);
+function normCaps(){
+  upKeys.forEach(function(k){
+    const el=byId(k);
+    if(el){
+      const up=el.value.toUpperCase();
+      if(el.value!==up)el.value=up;
+    }
   });
+}
+function cp(id,label,btn){
+  normCaps();
+  const el=byId(id),val=el.value.trim();
+  if(!val){
+    byId("ts").textContent=isEn()
+      ?"⚠️ Please enter "+label+" first!"
+      :"⚠️ Bitte zuerst "+label+" eintragen!";
+    byId("ts").style.display="block";
+    return;
+  }
+  if(navigator.clipboard)navigator.clipboard.writeText(val).catch(function(){});
+  else{el.select();try{document.execCommand("copy");}catch(e){}}
+  if(btn){
+    btn.classList.add("ok");
+    btn.textContent=isEn()?"✅ Copied":"✅ Kopiert";
+  }
+  byId("ts").textContent=isEn()
+    ?"✅ "+label+" ("+val+") copied!"
+    :"✅ "+label+" ("+val+") kopiert!";
+  byId("ts").style.display="block";
+}
+async function openNote(){
+  sv();
+  const parts=byId("u5").value.split("|"),code=parts.shift();
+  const airlineName=byId("u5").options.item(byId("u5").selectedIndex).text;
+  const stepTxt=Object.getOwnPropertyDescriptor(guides,code);
+  const stepList=(stepTxt?stepTxt.value:"").split("|");
+  const items=(
+    "PNR|u3;Vorname|u_fn;Nachname|u6;"+
+    "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
+  ).split(";");
+  let clipAll="";
+  items.forEach(function(it){
+    const p=it.split("|"),lbl=p.shift(),id=p.join("");
+    let val=byId(id).value.trim();
+    if(upKeys.includes(id))val=val.toUpperCase();
+    if(val)clipAll+=lbl+": "+val+" | ";
+  });
+  if(clipAll){
+    try{
+      navigator.clipboard.writeText(clipAll);
+      byId("ts").textContent=isEn()
+        ?"✅ Sticky note started! Now click button 2."
+        :"✅ Spickzettel gestartet! Jetzt auf Button 2 klicken.";
+      byId("ts").style.display="block";
+    }catch(e){}
+  }
+  if("documentPictureInPicture" in window){
+    try{
+      const pip=await window.documentPictureInPicture.requestWindow({
+        width:300,height:400
+      });
+      const b=pip.document.body;
+      b.style.margin="0";b.style.padding="7px";
+      b.style.background="#f0f9ff";b.style.fontFamily="sans-serif";
+      const h=pip.document.createElement("div");
+      h.textContent="📌 "+airlineName;h.style.fontWeight="bold";
+      h.style.color="#0c4a6e";h.style.fontSize="14px";
+      h.style.marginBottom="6px";h.style.borderBottom="2px solid #0284c7";
+      h.style.paddingBottom="4px";b.appendChild(h);
+      if(stepList.join("")){
+        const box=pip.document.createElement("div");
+        box.style.background="#fef2f2";box.style.border="2px solid #991b1b";
+        box.style.borderRadius="6px";box.style.padding="7px 9px";
+        box.style.marginBottom="7px";box.style.fontSize="13.5px";
+        box.style.fontWeight="bold";box.style.color="#991b1b";
+        box.style.lineHeight="1.38";
+        const gt=pip.document.createElement("div");
+        gt.style.fontSize="14.5px";gt.style.fontWeight="bold";
+        gt.style.color="#7f1d1d";gt.style.marginBottom="3px";
+        gt.textContent=isEn()?"🧭 Guide:":"🧭 Anleitung:";
+        box.appendChild(gt);
+        stepList.forEach(function(st,idx){
+          if(idx>0)box.appendChild(pip.document.createElement("br"));
+          box.appendChild(pip.document.createTextNode(st));
+        });
+        b.appendChild(box);
+      }
+      items.forEach(function(it){
+        const p=it.split("|"),lbl=p.shift(),id=p.join("");
+        let val=byId(id).value.trim();
+        if(upKeys.includes(id))val=val.toUpperCase();
+        if(val){
+          const row=pip.document.createElement("div");
+          row.style.display="flex";row.style.justifyContent="space-between";
+          row.style.alignItems="center";row.style.background="#fff";
+          row.style.border="1px solid #bae6fd";row.style.padding="3px 6px";
+          row.style.borderRadius="4px";row.style.marginBottom="4px";
+          const txt=pip.document.createElement("div");
+          const d1=pip.document.createElement("div");
+          d1.style.fontSize="9px";d1.style.color="#475569";
+          d1.style.fontWeight="bold";d1.style.lineHeight="1.1";
+          d1.textContent=lbl;
+          const d2=pip.document.createElement("div");
+          d2.style.fontSize="14px";d2.style.fontWeight="bold";
+          d2.style.color="#0f172a";d2.style.lineHeight="1.2";
+          d2.textContent=val;
+          txt.appendChild(d1);txt.appendChild(d2);
+          const btn=pip.document.createElement("button");
+          btn.textContent="📋";btn.style.background="#0284c7";
+          btn.style.color="#fff";btn.style.border="none";
+          btn.style.borderRadius="4px";btn.style.padding="4px 8px";
+          btn.style.cursor="pointer";btn.style.fontSize="12px";
+          btn.onclick=function(){
+            navigator.clipboard.writeText(val);
+            btn.style.background="#16a34a";
+            btn.textContent="✅";
+          };
+          row.appendChild(txt);row.appendChild(btn);b.appendChild(row);
+        }
+      });
+      return;
+    }catch(e){}
+  }
+}
+function updClock(){
+  const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
+  if(!dtEl)return;
+  dtEl.textContent=now.toLocaleDateString(loc)+" • "+now.toLocaleTimeString(loc);
+  const idx=ci++%cols.length;
+  dtEl.style.setProperty("background-color",cols.slice(idx,idx+1).join(""),"important");
+}
+function sv(){
+  normCaps();
+  updClock();
+  const e=isEn(),parts=byId("u5").value.split("|");
+  parts.shift();
+  const mode=parts.shift();
+  byId("go").href=parts.join("|");
+  const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
+  const reqFn=(mode==="pnr_fn_ln");
+  const reqLn=(mode==="pnr_ln"||mode==="pnr_fn_ln");
+  const reqMail=(mode==="mail_pnr"||mode==="mail_only");
+  byId("f_pnr").classList.toggle("req",reqPnr);
+  byId("f_fn").classList.toggle("req",reqFn);
+  byId("f_ln").classList.toggle("req",reqLn);
+  byId("f_mail").classList.toggle("req",reqMail);
+  if(mode==="pnr_ln")byId("hint").textContent=e
+    ?"🔴 Required: Booking Code (PNR) + Last Name"
+    :"🔴 Benötigt: Buchungscode (PNR) + Nachname";
+  if(mode==="pnr_fn_ln")byId("hint").textContent=e
+    ?"🔴 Required (VietJet Air): Booking Code (PNR) + First & Last Name"
+    :"🔴 Benötigt (VietJet Air): Buchungscode (PNR) + Vor- & Nachname";
+  if(mode==="mail_pnr")byId("hint").textContent=e
+    ?"🔴 Required: Booking Email + Booking Code (PNR)"
+    :"🔴 Benötigt: Buchungs-E-Mail + Buchungscode (PNR)";
+  if(mode==="mail_only")byId("hint").textContent=e
+    ?"🔴 Required: Log in with your booking email on the portal"
+    :"🔴 Benötigt: Login mit deiner Buchungs-E-Mail beim Portal";
+  const d={};
+  keys.forEach(function(k){
+    Object.defineProperty(d,k,{value:byId(k).value,enumerable:true});
+  });
+  try{localStorage.setItem("rk_upg",JSON.stringify(d));}catch(err){}
 }
 function hardKillAudio(){
   if(audioSrcNode){
@@ -1138,12 +1062,26 @@ document.addEventListener("visibilitychange",function(){
 function restoreState(){
   let bgmPref="on";
   try{
+    const raw=localStorage.getItem("rk_upg");
+    if(raw){
+      const d=JSON.parse(raw);
+      keys.forEach(function(k){
+        const desc=Object.getOwnPropertyDescriptor(d,k);
+        if(desc&&desc.value!==undefined)byId(k).value=desc.value;
+      });
+    }
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
   }catch(e){}
   if(bgmPref==="off")skipPortal();
-  renderBookings();
+  resetCpBtns();
+  sv();
+  setInterval(updClock,1000);
 }
+keys.forEach(function(k){
+  byId(k).addEventListener("input",function(){resetCpBtns();sv();});
+  byId(k).addEventListener("change",function(){resetCpBtns();sv();});
+});
 restoreState();
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js");
@@ -1151,3 +1089,10 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
+
+
+      
+
+
+
+  
