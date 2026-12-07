@@ -379,7 +379,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 11:07:00</div>
+    <div class="seg" id="dt">07.12.2026 • 11:20:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -871,9 +871,10 @@ function fillNoteDom(doc,stepList,items){
 }
 function pinNoteTopLeft(win){
   if(!win)return;
-  try{win.moveTo(10,10);}catch(e){}
-  setTimeout(function(){try{win.moveTo(10,10);}catch(e){}},120);
-  setTimeout(function(){try{win.moveTo(10,10);}catch(e){}},350);
+  const lx=Math.max(0,window.screenX||0);
+  try{win.moveTo(lx,0);}catch(e){}
+  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},120);
+  setTimeout(function(){try{win.moveTo(lx,0);}catch(e){}},350);
 }
 async function openNote(){
   sv();
@@ -917,9 +918,10 @@ async function openNote(){
     }catch(e){}
   }
   if(noteWinRef&&!noteWinRef.closed){try{noteWinRef.close();}catch(e){}}
+  const lx=Math.max(0,window.screenX||0);
   const pop=window.open(
     "","talavoNote_"+Date.now(),
-    "width=300,height=400,left=10,top=10,screenX=10,screenY=10,resizable=yes,scrollbars=yes"
+    "width=300,height=390,left="+lx+",top=0,resizable=yes"
   );
   if(pop){
     noteWinRef=pop;
