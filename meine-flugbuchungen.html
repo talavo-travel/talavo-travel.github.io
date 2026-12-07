@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -275,18 +274,16 @@ select{
   border-radius:11px;padding:9px 14px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
-.acts{display:grid;grid-template-columns:1fr;gap:10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .abtn{
   position:relative;display:flex;align-items:center;
   justify-content:center;height:38px;border-radius:8px;
-  font-weight:bold;font-size:.92rem;text-decoration:none;
+  font-weight:bold;font-size:.88rem;text-decoration:none;
   border:none;cursor:pointer;color:#fff;
-  text-align:center;padding:0 14px
+  text-align:center;padding:0 12px
 }
-.abtn.go{
-  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  box-shadow:0 4px 12px rgba(29,78,216,.3)
-}
+.abtn.note{background:#0369a1}
+.abtn.go{background:#1d4ed8}
 #ts{
   display:none;margin-top:6px;padding:4px 10px;
   background:#dcfce7;border:1px solid #86efac;color:#166534;
@@ -376,7 +373,7 @@ select{
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
   <div class="cp">
-    <div class="seg" id="dt">07.12.2026 • 12:44:00</div>
+    <div class="seg" id="dt">07.12.2026 • 12:55:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
       <span class="en-txt">✈️ Flight Search ➡️</span>
@@ -525,12 +522,16 @@ select{
     </div>
   </div>
 </div>
-<div class="bb">
+  <div class="bb">
   <div class="acts">
+    <button type="button" class="abtn note" id="btnNote" onclick="openLeftNote()">
+      <span class="de-txt">1️⃣ Spickzettel links anpinnen</span>
+      <span class="en-txt">1️⃣ Pin Sticky Note Left</span>
+    </button>
     <a id="go" href="#" target="_blank" rel="noopener"
-      class="abtn go" onclick="return openLeftNote(event)">
-      <span class="de-txt">✈️ Airline-Seite + Spickzettel nebeneinander öffnen ➡️</span>
-      <span class="en-txt">✈️ Open Airline + Sticky Note Side-by-Side ➡️</span>
+      class="abtn go" onclick="finishTour()">
+      <span class="de-txt">2️⃣ Airline-Seite rechts öffnen ➡️</span>
+      <span class="en-txt">2️⃣ Open Airline Website Right ➡️</span>
     </a>
   </div>
   <div id="ts"></div>
@@ -624,7 +625,8 @@ function buildTourSteps(){
   list.push({box:"f_mail",inp:"u4",de:"Buchungs-E-Mail eingeben",en:"Enter booking email"});
   list.push({box:"f_tk",inp:"u_tknr",opt:true,de:"Ticketnummer (freiwillig)",en:"Ticket number (optional)"});
   list.push({box:"f_pp",inp:"u_pp",opt:true,de:"Reisepassnummer (freiwillig)",en:"Passport number (optional)"});
-  list.push({box:"go",btn:true,de:"Airline + Spickzettel öffnen",en:"Open airline + sticky note"});
+  list.push({box:"btnNote",btn:true,de:"Spickzettel links anpinnen",en:"Pin sticky note left"});
+  list.push({box:"go",btn:true,de:"Airline-Seite rechts öffnen",en:"Open airline website"});
   return list;
 }
 function renderCurrentStep(hideBub){
@@ -869,16 +871,12 @@ function fillNoteWindow(doc,stepList,items){
     }
   });
 }
-function openLeftNote(ev){
-  sv();finishTour();
-  const href=byId("go").href;
-  if(!href||href.endsWith("#")){
-    if(ev)ev.preventDefault();
-    byId("ts").textContent=isEn()
-      ?"⚠️ Please select an airline first!"
-      :"⚠️ Bitte zuerst eine Airline auswählen!";
-    byId("ts").style.display="block";
-    return false;
+function openLeftNote(){
+  sv();
+  if(tourActive){
+    tourSteps=buildTourSteps();
+    tourIdx=tourSteps.length-1;
+    renderCurrentStep(false);
   }
   const rawVal=byId("u5").value||"";
   const parts=rawVal.split("|"),code=parts.shift()||"";
@@ -899,8 +897,11 @@ function openLeftNote(ev){
     nWin.document.title="TALAVO Spickzettel";
     nWin.document.body.textContent="";
     fillNoteWindow(nWin.document,stepList,items);
+    byId("ts").textContent=isEn()
+      ?"✅ Sticky note pinned on the left! Now click button 2."
+      :"✅ Spickzettel links angepinnt! Jetzt auf Button 2 klicken.";
+    byId("ts").style.display="block";
   }
-  return true;
 }
 function updClock(){
   const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date(),dtEl=byId("dt");
