@@ -114,7 +114,14 @@ body{
   width:100%;box-sizing:border-box;border-bottom:2px solid #0284c7;
   flex-wrap:wrap;gap:6px;flex-shrink:0
 }
-.tit{font-weight:bold;color:#fff;font-size:1.08rem;margin:0}
+.tit{
+  font-weight:bold;color:#fff;font-size:1.08rem;margin:0;
+  display:flex;align-items:center;gap:8px
+}
+.hdr-logo{
+  height:28px;width:auto;border-radius:5px;
+  border:1px solid #7dd3fc;box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
 .cp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .seg{
   font-size:.69rem;padding:4px 8px;border-radius:6px;font-weight:bold;
@@ -161,9 +168,21 @@ body{
 @media(max-width:780px){
   .card{border-left:none;border-right:none}
 }
+.card-right{
+  background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);
+  border-left:2px solid #7dd3fc
+}
+.card-right .ct{
+  background:linear-gradient(90deg,#0f2942 0%,#0369a1 100%);
+  color:#ffffff;padding:6px 10px;border-radius:8px;
+  border-bottom:none;box-shadow:0 2px 6px rgba(15,41,66,.2)
+}
 .card-right-body{
   flex:1;display:flex;flex-direction:column;
-  justify-content:space-around;gap:8px
+  justify-content:space-around;gap:8px;
+  background:rgba(255,255,255,.78);border:1.5px solid #93c5fd;
+  border-radius:10px;padding:9px 10px;
+  box-shadow:inset 0 1px 4px rgba(2,132,199,.1)
 }
 .ct{
   font-weight:bold;font-size:.96rem;color:var(--d);
@@ -205,28 +224,43 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   font-size:.78rem;font-weight:bold;white-space:nowrap
 }
 .sw-box{
-  height:32px;padding:0 7px;border:1px solid #93c5fd;border-radius:7px;
-  background:#f8fafc;display:flex;align-items:center;
-  justify-content:space-between;gap:4px;cursor:pointer;
-  user-select:none;box-sizing:border-box
+  height:36px;padding:0 9px;border:1.5px solid #38bdf8;border-radius:9px;
+  background:linear-gradient(135deg,#0f2942 0%,#1e3a8a 100%);
+  display:flex;align-items:center;
+  justify-content:space-between;gap:5px;cursor:pointer;
+  user-select:none;box-sizing:border-box;
+  box-shadow:0 3px 7px rgba(15,41,66,.22);
+  transition:all .2s ease
+}
+.sw-box:hover{
+  border-color:#7dd3fc;box-shadow:0 4px 10px rgba(2,132,199,.38)
 }
 .sw-txt{
-  font-size:.73rem;font-weight:bold;color:#0c4a6e;white-space:nowrap
+  font-size:.74rem;font-weight:bold;color:#e0f2fe;white-space:nowrap
 }
 .sw-track{
   position:relative;width:36px;height:18px;border-radius:999px;
-  background:#94a3b8;transition:background .2s;flex-shrink:0
+  background:#475569;border:1px solid #94a3b8;
+  transition:background .2s;flex-shrink:0
 }
 .sw-knob{
-  position:absolute;top:2px;left:2px;width:14px;height:14px;
-  border-radius:50%;background:#fff;
-  box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s
+  position:absolute;top:1.5px;left:2px;width:13px;height:13px;
+  border-radius:50%;background:#ffffff;
+  box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .2s
 }
-.sw-box.on .sw-track{background:#16a34a}
-.sw-box.on .sw-knob{transform:translateX(18px)}
+.sw-box.on{
+  background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);
+  border-color:#fde047;box-shadow:0 0 11px rgba(56,189,248,.6)
+}
+.sw-box.on .sw-txt{color:#fde047}
+.sw-box.on .sw-track{background:#16a34a;border-color:#86efac}
+.sw-box.on .sw-knob{transform:translateX(17px)}
 .lcc-note{
-  background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px;
-  padding:7px 10px;font-size:.77rem;color:#0f172a;line-height:1.35
+  background:linear-gradient(135deg,#ffffff 0%,#e0f2fe 100%);
+  border:1.5px solid #38bdf8;border-left:5px solid #0284c7;
+  border-radius:8px;padding:8px 10px;font-size:.77rem;
+  color:#0f2942;line-height:1.38;
+  box-shadow:0 2px 6px rgba(2,132,199,.12)
 }
 .bn{
   background:#eff6ff;border:1px solid #93c5fd;border-left:5px solid #0284c7;
@@ -357,10 +391,13 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
 .hintbox{
   display:block;background:#0f2942;color:#f8fafc;
   border:3px solid #991b1b;border-left:7px solid #dc2626;border-radius:8px;
-  padding:10px 14px;font-size:.92rem;line-height:1.4;
+  padding:10px 14px;font-size:.92rem;line-height:1.42;
   animation:pulseHint 2.2s infinite ease-in-out
 }
-.hintbox strong{color:#fde047}
+.h-warn{color:#fca5a5;font-weight:bold}
+.h-ok{color:#86efac}
+.h-act{color:#fde047}
+.h-info{color:#7dd3fc}
 @media(max-width:600px){
   .welcome{padding:12px 12px 14px 12px}
   .w-stage{padding:16px 14px}
@@ -418,8 +455,9 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
 </div>
 <div class="hdr">
   <h1 class="tit">
-    <span class="de-txt">✈️ TALAVO Flugsuche &amp; Flugkonfiguration</span>
-    <span class="en-txt">✈️ TALAVO Flight Search &amp; Configuration</span>
+    <img src="TALAVO-Logo.png" alt="TALAVO Logo" class="hdr-logo">
+    <span class="de-txt">TALAVO Flugsuche &amp; Flugkonfiguration</span>
+    <span class="en-txt">TALAVO Flight Search &amp; Configuration</span>
   </h1>
   <div class="cp">
     <span class="seg act">
@@ -477,7 +515,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   <option value="MPH">MPH - Boracay Caticlan (Philippinen)</option>
   <option value="PPS">PPS - Puerto Princesa Palawan (Philippinen)</option>
   <option value="ENI">ENI - El Nido Palawan (Philippinen)</option>
-  <option value="USU">USU - Coron Busuanga (Philippinen)</option>
+<option value="USU">USU - Coron Busuanga (Philippinen)</option>
   <option value="TAG">TAG - Panglao Bohol (Philippinen)</option>
   <option value="DVO">DVO - Davao (Philippinen)</option>
   <option value="ZAM">ZAM - Zamboanga (Philippinen)</option>
@@ -601,12 +639,12 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       </span>
     </div>
   </div>
-  <div class="card">
+  <div class="card card-right">
     <div class="ct">
       <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
       <span class="en-txt">✈️ Layovers &amp; Airlines</span>
     </div>
-    <div class="card-right-body">
+     <div class="card-right-body">
       <div class="grid3">
         <div class="f">
           <label>
@@ -619,7 +657,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
             <span class="sw-track"><span class="sw-knob"></span></span>
           </div>
         </div>
-<div class="f">
+        <div class="f">
           <label>
             <span class="de-txt">Zwischenstopp 1</span>
             <span class="en-txt">Stopover 1</span>
@@ -697,35 +735,35 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       🔍 Expedia
     </a>
   </div>
-<div class="hintbox">
+  <div class="hintbox">
     <span class="de-txt">
-      <strong>ℹ️ Wichtiger Hinweis zur Datenübergabe:</strong>
-      <strong>Direkt übernommen werden:</strong> Abflug, Ziel (auch kleinere
-      Orte wie Münster oder Pattaya über den Zielflughafen), Reisedaten,
-      Personen, Reiseklasse sowie Nonstop &amp; Stopps (bei Kayak/Momondo
-      zudem sichere Low-Cost-Airlines inkl. AirAsia-Gruppe, Philippinen,
-      Vietnam &amp; China).<br>
-      <strong>Bitte auf der Zielseite selbst auswählen:</strong> Die genaue
-      <strong>Gepäckauswahl</strong> sowie spezielle Stopp-Filter (bei
-      Skyscanner/Trip.com).<br>
-      <strong>Begründung &amp; Entschuldigung:</strong> Aus technischen
-      Sicherheits- und Tarifgründen blockieren externe Flugportale eine
-      automatische Vorbelegung von Gepäck- und Detailfiltern per Link. Wir
-      bitten diese kleinen Unannehmlichkeiten vielmals zu entschuldigen!
+      <span class="h-warn">ℹ️ Unbedingt Lesen!</span><br>
+      <span class="h-ok">Aus unserer Suche werden Direkt übernommen:</span>
+      Abflug, Ziel (auch kleinere Orte wie Münster oder Pattaya über den
+      Zielflughafen) Reisedaten, Personen, Reiseklasse sowie Nonstop &amp;
+      Stopps (bei Kayak/Momondo zudem sichere Low-Cost-Airlines inkl.
+      AirAsia-Gruppe, Philippinen, Vietnam &amp; China).<br>
+      <span class="h-act">Bitte auf der Zielseite immer selbst auswählen:</span><br>
+      Die genaue Gepäckauswahl sowie spezielle Stopp-Filter<br>
+      <span class="h-info">Begründung &amp; Entschuldigung:</span><br>
+      Aus technischen Sicherheits- und Tarifgründen blockieren externe
+      Flugportale eine automatische Vorbelegung von Gepäck- und
+      Detailfiltern per Link. Wir bitten diese kleinen Unannehmlichkeiten
+      vielmals zu entschuldigen!
     </span>
     <span class="en-txt">
-      <strong>ℹ️ Important Note on Data Transfer:</strong>
-      <strong>Automatically transferred:</strong> Departure, destination (incl.
-      smaller cities like Münster or Pattaya via regional airport), dates,
-      passengers, cabin class, and Nonstop/Stops (plus safe Low-Cost Airlines
-      incl. AirAsia Group, Philippines, Vietnam &amp; China on
-      Kayak/Momondo).<br>
-      <strong>Please select directly on the target website:</strong> Exact
-      <strong>baggage selection</strong> and specific stop filters (on
-      Skyscanner/Trip.com).<br>
-      <strong>Reason &amp; Apology:</strong> For technical security and airline
-      fare reasons, external portals do not allow pre-selecting baggage or
-      detailed filters via URL links. We sincerely apologize!
+      <span class="h-warn">ℹ️ Must Read!</span><br>
+      <span class="h-ok">Directly transferred from our search:</span>
+      Departure, destination (also smaller towns like Münster or Pattaya via
+      the destination airport) travel dates, passengers, cabin class as well as
+      Nonstop &amp; Stops (on Kayak/Momondo also safe Low-Cost airlines incl.
+      AirAsia Group, Philippines, Vietnam &amp; China).<br>
+      <span class="h-act">Please always select yourself on the target page:</span><br>
+      The exact baggage selection as well as special stop filters<br>
+      <span class="h-info">Reason &amp; Apology:</span><br>
+      For technical security and fare reasons, external flight portals block
+      automatic pre-selection of baggage and detail filters via link. We
+      sincerely apologize for these minor inconveniences!
     </span>
   </div>
 </div>
@@ -1245,6 +1283,7 @@ function openIataPop(){
   const pop=byId("iataPop");
   if(!pop)return;
   const e=isEn();
+  const wacUrl="https"+":"+"https://world-airport-codes.com";
   pop.innerHTML=
     '<div class="iata-box"><div class="cal-hdr">'+
     '<span>'+(e?'🔎 Global Airport Finder':'🔎 Weltweite IATA-Suche')+
@@ -1255,7 +1294,7 @@ function openIataPop(){
     '" oninput="filterIataList()">'+
     '</div><div class="iata-list" id="iataRes"></div>'+
     '<div class="cal-ft">'+
-    '<a class="cal-btn" href="https://world-airport-codes.com" '+
+    '<a class="cal-btn" href="'+wacUrl+'" '+
     'target="_blank" rel="noopener">'+
     (e?'🌐 More Airfields':'🌐 Weitere Flugplätze')+'</a>'+
     '<span class="cal-btn clr" onclick="closeIataPop()">✖ '+
@@ -1396,7 +1435,7 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
       ?"&market=US&locale=en-US&currency=USD"
       :"&market=DE&locale=de-DE&currency=EUR");
   }
-  if(type==="kyk"||type==="mom"){
+ if(type==="kyk"||type==="mom"){
     const h=(type==="kyk")
       ?(e?("www."+"kayak."+"com/flights/"):("www."+"kayak."+"de/flights/"))
       :(e
@@ -1561,9 +1600,14 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </body>
 </html>
 
+
+
+  
+
   
 
 
-        
+  
+
 
   
