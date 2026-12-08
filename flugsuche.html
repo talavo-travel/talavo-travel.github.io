@@ -119,8 +119,9 @@ body{
   display:flex;align-items:center;gap:8px
 }
 .hdr-logo{
-  height:28px;width:auto;border-radius:5px;
-  border:1px solid #7dd3fc;box-shadow:0 2px 6px rgba(0,0,0,.4)
+  width:52px;height:29px;border-radius:5px;overflow:hidden;
+  border:1.5px solid #7dd3fc;box-shadow:0 2px 6px rgba(0,0,0,.45);
+  background:#0a2a5e;flex-shrink:0;display:inline-block
 }
 .cp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .seg{
@@ -455,7 +456,16 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
 </div>
 <div class="hdr">
   <h1 class="tit">
-    <img src="TALAVO-Logo.png" alt="TALAVO Logo" class="hdr-logo">
+    <span class="hdr-logo">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+        <rect width="360" height="200" fill="#0a2a5e"/>
+        <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+        <text x="180" y="132" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="84" letter-spacing="2">TALAVO</text>
+      </svg>
+    </span>
     <span class="de-txt">TALAVO Flugsuche &amp; Flugkonfiguration</span>
     <span class="en-txt">TALAVO Flight Search &amp; Configuration</span>
   </h1>
