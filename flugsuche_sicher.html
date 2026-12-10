@@ -2,471 +2,275 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2942">
 <link rel="apple-touch-icon" href="TALAVO-Logo.png">
 <title>✈️ TALAVO Flugsuche &amp; Flugkonfiguration</title>
 <style>
-:root{
-  --r:#0369a1;
-  --d:#0c4a6e;
-  --t:#0f172a
+:root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
+html{
+  margin:0;padding:0;width:100%;max-width:100vw;
+  background:#0f2942;overflow-x:hidden
 }
-html,body{
-  margin:0;
-  padding:8px 14px;
-  height:100vh;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  background:linear-gradient(180deg,#dbeafe 0%,#f0f9ff 100%);
-  font-family:sans-serif;
-  color:var(--t);
-  box-sizing:border-box;
-  gap:8px;
-  overflow-x:hidden
+body{
+  margin:0;padding:0;width:100%;max-width:100vw;
+  min-height:100dvh;height:100dvh;
+  display:flex;flex-direction:column;
+  background:#ffffff;font-family:sans-serif;color:var(--t);
+  box-sizing:border-box;gap:0;overflow-x:hidden
 }
-.state-inp{
-  position:fixed;
-  opacity:0;
-  pointer-events:none
-}
-#enter-chk:checked ~ .welcome{
-  display:none
-}
-.en-txt,.svg-en{
-  display:none
-}
+.state-inp{position:fixed;opacity:0;pointer-events:none}
+#enter-chk:checked ~ .welcome{display:none}
+.en-txt,.svg-en{display:none}
 #lang-en:checked ~ .hdr .de-txt,
 #lang-en:checked ~ .row .de-txt,
 #lang-en:checked ~ .bb .de-txt,
 #lang-en:checked ~ .welcome .svg-de,
-#lang-en:checked ~ .hdr .svg-de{
-  display:none
-}
+#lang-en:checked ~ .hdr .svg-de{display:none}
 #lang-en:checked ~ .hdr .en-txt,
 #lang-en:checked ~ .row .en-txt,
 #lang-en:checked ~ .bb .en-txt,
 #lang-en:checked ~ .welcome .svg-en,
-#lang-en:checked ~ .hdr .svg-en{
-  display:inline
-}
+#lang-en:checked ~ .hdr .svg-en{display:inline}
 #lang-de:checked ~ .hdr .flg-de,
 #lang-en:checked ~ .hdr .flg-en{
-  background:#0284c7;
-  border-color:#7dd3fc;
+  background:#0284c7;border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
 .welcome{
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  box-sizing:border-box;
-  padding:16px 16px 7.5vh 16px;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-  background:#071930;
-  overflow:hidden
+  position:fixed;inset:0;z-index:2000;
+  padding:20px 20px 18px 20px;box-sizing:border-box;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:#071930;overflow:hidden
 }
 .welcome-bg-img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 24%;
-  z-index:0;
-  pointer-events:none;
-  user-select:none
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:35% center;z-index:0;
+  pointer-events:none;user-select:none
 }
 .welcome::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:linear-gradient(
-    180deg,
-    rgba(7,25,48,.10) 0%,
-    rgba(7,25,48,.30) 58%,
-    rgba(7,25,48,.80) 100%
+  content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(
+    circle at center,rgba(7,25,48,.22) 0%,rgba(7,25,48,.76) 100%
   )
 }
 @keyframes orbitSmooth{
   0%{offset-distance:0%}
   100%{offset-distance:100%}
 }
-.talavo-svg{
-  width:100%;
-  height:100%;
-  display:block
-}
+.talavo-svg{width:100%;height:100%;display:block}
 .w-stage{
-  position:relative;
-  z-index:2;
-  max-width:395px;
-  width:100%;
-  padding:14px 16px;
-  border-radius:16px;
-  text-align:center;
-  background:rgba(10,34,66,.83);
-  border:2px solid #7dd3fc;
-  box-shadow:0 14px 36px rgba(0,0,0,.75)
+  position:relative;z-index:2;max-width:540px;width:100%;
+  padding:20px 20px;border-radius:20px;text-align:center;
+  background:rgba(10,34,66,.78);border:2px solid #7dd3fc;
+  box-shadow:0 18px 46px rgba(0,0,0,.75)
 }
 .w-logo-box{
-  width:124px;
-  height:68px;
-  margin:0 auto 8px auto;
-  border-radius:10px;
-  overflow:hidden;
-  border:1.5px solid #bae6fd;
-  box-shadow:0 4px 12px rgba(0,0,0,.6);
-  background:#0a2a5e
+  width:180px;height:100px;margin:0 auto 12px auto;
+  border-radius:14px;overflow:hidden;border:2px solid #bae6fd;
+  box-shadow:0 6px 18px rgba(0,0,0,.6);background:#0a2a5e
 }
 .w-stage h2{
-  margin:0 0 4px 0;
-  color:#ffffff;
-  font-size:1.16rem;
-  font-weight:900;
-  text-shadow:0 2px 8px rgba(0,0,0,.85)
+  margin:0 0 8px 0;color:#ffffff;font-size:1.5rem;font-weight:900;
+  text-shadow:0 2px 10px rgba(0,0,0,.85)
 }
 .w-stage p{
-  margin:0 0 12px 0;
-  color:#e0f2fe;
-  font-size:.82rem;
-  line-height:1.35;
-  font-weight:bold;
-  text-shadow:0 1px 5px rgba(0,0,0,.85)
+  margin:0 0 16px 0;color:#e0f2fe;font-size:.94rem;
+  line-height:1.42;font-weight:bold;text-shadow:0 1px 6px rgba(0,0,0,.85)
 }
-.w-sub-en{
-  display:block;
-  color:#7dd3fc;
-  font-size:.76rem;
-  margin-top:2px
-}
+.w-sub-en{display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px}
 .wing-start-btn{
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:100%;
-  max-width:335px;
-  min-height:47px;
-  margin:0 auto;
-  box-sizing:border-box;
+  position:relative;overflow:hidden;display:flex;align-items:center;
+  justify-content:center;gap:10px;width:100%;max-width:480px;
+  min-height:60px;margin:0 auto;box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;
-  border:2px solid #7dd3fc;
-  border-radius:13px;
-  padding:9px 15px;
-  font-size:.91rem;
-  font-weight:900;
-  cursor:pointer;
-  text-align:center;
-  font-family:inherit;
-  box-shadow:0 8px 20px rgba(2,132,199,.6);
-  touch-action:manipulation;
-  user-select:none
+  color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
+  padding:14px 20px;font-size:.86rem;font-weight:900;
+  cursor:pointer;text-align:center;font-family:inherit;
+  box-shadow:0 10px 26px rgba(2,132,199,.6);
+  touch-action:manipulation;user-select:none
 }
-.wing-start-btn:hover{
-  box-shadow:0 12px 26px rgba(56,189,248,.85)
-}
+.wing-start-btn:hover{box-shadow:0 14px 30px rgba(56,189,248,.8)}
 .wing-btn-txt{
-  position:relative;
-  z-index:3;
-  pointer-events:none;
-  text-shadow:0 2px 6px rgba(0,0,0,.6)
+  position:relative;z-index:3;pointer-events:none;
+  white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.6)
 }
 .btn-p{
-  position:absolute;
-  top:0;
-  left:0;
-  margin:0;
-  font-size:.88rem;
-  pointer-events:none;
-  user-select:none;
-  offset-path:inset(4px round 10px);
-  offset-rotate:auto 45deg;
-  opacity:.92;
-  animation:orbitSmooth 22s infinite linear;
-  z-index:2
+  position:absolute;top:0;left:0;margin:0;font-size:.98rem;
+  pointer-events:none;user-select:none;offset-path:inset(5px round 12px);
+  offset-rotate:auto 45deg;opacity:.92;
+  animation:orbitSmooth 22s infinite linear;z-index:2
 }
 .btn-p.p1{animation-delay:0s}
 .btn-p.p2{animation-delay:-5.5s}
 .btn-p.p3{animation-delay:-11s}
 .btn-p.p4{animation-delay:-16.5s}
 .hdr{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#0f2942;
-  padding:7px 14px;
-  border-radius:11px;
-  flex-wrap:wrap;
-  gap:6px;
-  flex-shrink:0
+  display:flex;justify-content:space-between;align-items:center;
+  background:#0f2942;padding:8px 12px;border-radius:0;margin:0;
+  width:100%;box-sizing:border-box;border-bottom:2px solid #0284c7;
+  flex-wrap:wrap;gap:6px;flex-shrink:0
 }
 .tit{
-  font-weight:bold;
-  color:#fff;
-  font-size:1.08rem;
-  margin:0
+  font-weight:bold;color:#fff;font-size:1.08rem;margin:0;
+  display:flex;align-items:center;gap:8px
 }
-.cp{
-  display:flex;
-  gap:5px;
-  align-items:center;
-  flex-wrap:wrap
+.hdr-logo{
+  width:52px;height:29px;border-radius:5px;overflow:hidden;
+  border:1.5px solid #7dd3fc;box-shadow:0 2px 6px rgba(0,0,0,.45);
+  background:#0a2a5e;flex-shrink:0;display:inline-block
 }
+.cp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .seg{
-  font-size:.69rem;
-  padding:4px 8px;
-  border-radius:6px;
-  font-weight:bold;
-  color:#fff;
-  text-transform:uppercase;
-  background:#0284c7;
-  text-decoration:none;
-  border:1px solid #38bdf8;
-  white-space:nowrap
+  font-size:.69rem;padding:4px 8px;border-radius:6px;font-weight:bold;
+  color:#fff;text-transform:uppercase;background:#0284c7;
+  text-decoration:none;border:1px solid #38bdf8;white-space:nowrap
 }
-.seg.nav{
-  background:#1e40af
-}
-.seg.upg{
-  background:#0369a1
-}
+.seg.nav{background:#1e40af}
+.seg.upg{background:#0369a1}
 .seg.act{
   background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
-  border:2px solid #e0f2fe;
-  padding:3px 9px;
-  cursor:default
+  border:2px solid #e0f2fe;padding:3px 9px;cursor:default
 }
 .mbtn{
-  background:#1e3a8a;
-  color:#fff;
-  border:1px solid #60a5fa;
-  border-radius:6px;
-  padding:4px 8px;
-  font-size:.72rem;
-  font-weight:bold;
-  cursor:pointer;
-  white-space:nowrap
+  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
+  padding:4px 8px;font-size:.72rem;font-weight:bold;
+  cursor:pointer;white-space:nowrap
 }
 .mbtn.on{
-  background:#0284c7;
-  border-color:#7dd3fc;
+  background:#0284c7;border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
 .flg{
-  background:#1e3a8a;
-  color:#fff;
-  border:1px solid #60a5fa;
-  border-radius:6px;
-  padding:4px 8px;
-  font-size:.75rem;
-  font-weight:bold;
-  cursor:pointer;
-  user-select:none
+  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
+  padding:4px 8px;font-size:.75rem;font-weight:bold;
+  cursor:pointer;user-select:none
 }
 .row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  flex:0 0 auto;
-  align-items:stretch
+  display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;
+  margin:0;padding:0;flex:1;min-height:0;
+  align-items:stretch;background:#ffffff
 }
 @media(max-width:780px){
-  html,body{height:auto}
-  .row{grid-template-columns:1fr}
+  body{height:auto}
+  .row{grid-template-columns:1fr;flex:0 0 auto}
 }
 .card{
-  box-sizing:border-box;
-  border:1px solid #93c5fd;
-  border-radius:11px;
-  padding:9px 14px;
-  background:#fff;
-  box-shadow:0 4px 12px rgba(3,105,161,.08);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between
+  box-sizing:border-box;border:1px solid #cbd5e1;border-top:none;
+  border-radius:0;padding:9px 12px;background:#ffffff;
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-width:0
+}
+.card > div:first-child{
+  flex:1;display:flex;flex-direction:column;justify-content:space-around
+}
+@media(max-width:780px){
+  .card{border-left:none;border-right:none}
+}
+.card-right{
+  background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);
+  border-left:2px solid #7dd3fc
+}
+.card-right .ct{
+  background:linear-gradient(90deg,#0f2942 0%,#0369a1 100%);
+  color:#ffffff;padding:6px 10px;border-radius:8px;
+  border-bottom:none;box-shadow:0 2px 6px rgba(15,41,66,.2)
 }
 .card-right-body{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-around;
-  gap:8px
+  flex:1;display:flex;flex-direction:column;
+  justify-content:space-around;gap:8px;
+  background:rgba(255,255,255,.78);border:1.5px solid #93c5fd;
+  border-radius:10px;padding:9px 10px;
+  box-shadow:inset 0 1px 4px rgba(2,132,199,.1)
 }
 .ct{
-  font-weight:bold;
-  font-size:.96rem;
-  color:var(--d);
-  border-bottom:2px solid #e0f2fe;
-  padding-bottom:4px;
-  margin-bottom:6px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center
+  font-weight:bold;font-size:.96rem;color:var(--d);
+  border-bottom:2px solid #e0f2fe;padding-bottom:4px;margin-bottom:6px;
+  display:flex;justify-content:space-between;align-items:center
 }
 .iata-lnk{
-  font-size:.74rem;
-  background:#0284c7;
-  color:#fff;
-  padding:3px 9px;
-  border-radius:5px;
-  text-decoration:none;
-  border:1px solid #0369a1;
-  font-weight:bold;
-  cursor:pointer;
-  font-family:inherit
+  font-size:.74rem;background:#0284c7;color:#fff;padding:3px 9px;
+  border-radius:5px;text-decoration:none;border:1px solid #0369a1;
+  font-weight:bold;cursor:pointer;font-family:inherit
 }
-.iata-lnk:hover{
-  background:#0369a1
-}
-.f{
-  margin-bottom:6px;
-  display:flex;
-  flex-direction:column
-}
-.f:last-child{
-  margin-bottom:0
-}
-.grid2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px
-}
-.grid3{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:6px
-}
+.iata-lnk:hover{background:#0369a1}
+.f{margin-bottom:6px;display:flex;flex-direction:column;min-width:0}
+.f:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 @media(max-width:600px){
   .grid2,.grid3{grid-template-columns:1fr}
 }
-label{
-  font-weight:bold;
-  font-size:.77rem;
-  margin-bottom:2px;
-  color:#0c4a6e
-}
-.f.req label{
-  color:#b91c1c
-}
+label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
+.f.req label{color:#b91c1c}
 .txt-inp,.date-inp,.sel-inp{
-  height:32px;
-  padding:0 9px;
-  border:1px solid #93c5fd;
-  border-radius:7px;
-  box-sizing:border-box;
-  font-size:.86rem;
-  background:#f8fafc;
-  color:var(--t);
-  width:100%
+  height:32px;padding:0 9px;border:1px solid #93c5fd;border-radius:7px;
+  box-sizing:border-box;font-size:.86rem;background:#f8fafc;
+  color:var(--t);width:100%;max-width:100%;min-width:0
 }
 .date-inp{
-  cursor:pointer;
-  background:#f0f9ff;
-  font-weight:bold;
-  color:#0c4a6e
+  cursor:pointer;background:#f0f9ff;font-weight:bold;color:#0c4a6e
 }
 .f.req .txt-inp,.f.req .date-inp{
-  border:2px solid #dc2626;
-  background:#fef2f2;
-  color:#7f1d1d;
-  font-weight:bold
+  border:2px solid #dc2626;background:#fef2f2;
+  color:#7f1d1d;font-weight:bold
 }
-.rng-row{
-  display:flex;
-  align-items:center;
-  gap:10px
-}
-.rng-inp{
-  flex:1;
-  accent-color:#0284c7;
-  cursor:pointer;
-  height:20px
-}
+.rng-row{display:flex;align-items:center;gap:10px}
+.rng-inp{flex:1;accent-color:#0284c7;cursor:pointer;height:20px}
 .rng-val{
-  min-width:94px;
-  text-align:center;
-  background:#e0f2fe;
-  color:#0c4a6e;
-  border:1px solid #7dd3fc;
-  border-radius:6px;
-  padding:3px 7px;
-  font-size:.78rem;
-  font-weight:bold;
-  white-space:nowrap
+  min-width:94px;text-align:center;background:#e0f2fe;color:#0c4a6e;
+  border:1px solid #7dd3fc;border-radius:6px;padding:3px 7px;
+  font-size:.78rem;font-weight:bold;white-space:nowrap
 }
 .sw-box{
-  height:32px;
-  padding:0 7px;
-  border:1px solid #93c5fd;
-  border-radius:7px;
-  background:#f8fafc;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:4px;
-  cursor:pointer;
-  user-select:none;
-  box-sizing:border-box
+  height:36px;padding:0 9px;border:1.5px solid #38bdf8;border-radius:9px;
+  background:linear-gradient(135deg,#0f2942 0%,#1e3a8a 100%);
+  display:flex;align-items:center;
+  justify-content:space-between;gap:5px;cursor:pointer;
+  user-select:none;box-sizing:border-box;
+  box-shadow:0 3px 7px rgba(15,41,66,.22);
+  transition:all .2s ease
+}
+.sw-box:hover{
+  border-color:#7dd3fc;box-shadow:0 4px 10px rgba(2,132,199,.38)
 }
 .sw-txt{
-  font-size:.73rem;
-  font-weight:bold;
-  color:#0c4a6e;
-  white-space:nowrap
+  font-size:.74rem;font-weight:bold;color:#e0f2fe;white-space:nowrap
 }
 .sw-track{
-  position:relative;
-  width:36px;
-  height:18px;
-  border-radius:999px;
-  background:#94a3b8;
-  transition:background .2s;
-  flex-shrink:0
+  position:relative;width:36px;height:18px;border-radius:999px;
+  background:#475569;border:1px solid #94a3b8;
+  transition:background .2s;flex-shrink:0
 }
 .sw-knob{
-  position:absolute;
-  top:2px;
-  left:2px;
-  width:14px;
-  height:14px;
-  border-radius:50%;
-  background:#fff;
-  box-shadow:0 1px 3px rgba(0,0,0,.35);
-  transition:transform .2s
+  position:absolute;top:1.5px;left:2px;width:13px;height:13px;
+  border-radius:50%;background:#ffffff;
+  box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .2s
 }
-.sw-box.on .sw-track{
-  background:#16a34a
+.sw-box.on{
+  background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);
+  border-color:#fde047;box-shadow:0 0 11px rgba(56,189,248,.6)
 }
-.sw-box.on .sw-knob{
-  transform:translateX(18px)
+.sw-box.on .sw-txt{color:#fde047}
+.sw-box.on .sw-track{background:#16a34a;border-color:#86efac}
+.sw-box.on .sw-knob{transform:translateX(17px)}
+.lcc-note{
+  background:linear-gradient(135deg,#ffffff 0%,#e0f2fe 100%);
+  border:1.5px solid #38bdf8;border-left:5px solid #0284c7;
+  border-radius:8px;padding:8px 10px;font-size:.77rem;
+  color:#0f2942;line-height:1.38;
+  box-shadow:0 2px 6px rgba(2,132,199,.12)
 }
 .bn{
-  background:#eff6ff;
-  border:1px solid #93c5fd;
-  border-left:5px solid #0284c7;
-  border-radius:7px;
-  padding:6px 10px;
-  color:#1e3a8a;
-  font-weight:bold;
-  font-size:.79rem;
-  margin-top:6px
+  background:#eff6ff;border:1px solid #93c5fd;border-left:5px solid #0284c7;
+  border-radius:7px;padding:6px 10px;color:#1e3a8a;
+  font-weight:bold;font-size:.79rem;margin-top:6px
 }
 .port-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:7px;
-  flex-shrink:0
+  display:grid;grid-template-columns:repeat(6,1fr);gap:7px;flex-shrink:0
 }
 @media(max-width:960px){
   .port-grid{grid-template-columns:repeat(3,1fr)}
@@ -475,288 +279,134 @@ label{
   .port-grid{grid-template-columns:repeat(2,1fr)}
 }
 .pbtn{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  min-height:38px;
-  border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:38px;border-radius:8px;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;
-  text-decoration:none;
-  font-weight:bold;
-  font-size:.84rem;
-  line-height:1.15;
-  border:1px solid #38bdf8;
-  text-align:center;
-  padding:3px 6px;
-  box-shadow:0 3px 8px rgba(2,132,199,.25)
+  color:#fff;text-decoration:none;font-weight:bold;font-size:.84rem;
+  line-height:1.15;border:1px solid #38bdf8;text-align:center;
+  padding:3px 6px;box-shadow:0 3px 8px rgba(2,132,199,.25)
 }
-.pbtn small{
-  font-size:.66rem;
-  font-weight:bold;
-  color:#fde047;
-  display:block
-}
-.pbtn:hover{
-  background:#0369a1
-}
+.pbtn small{font-size:.66rem;font-weight:bold;color:#fde047;display:block}
+.pbtn:hover{background:#0369a1}
 .cal-pop{
-  position:fixed;
-  inset:0;
-  background:rgba(15,41,66,.65);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:2500;
-  padding:16px
+  position:fixed;inset:0;background:rgba(15,41,66,.65);display:none;
+  align-items:center;justify-content:center;z-index:2500;padding:16px
 }
-.cal-pop.open{
-  display:flex
-}
+.cal-pop.open{display:flex}
 .cal-box{
   background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
-  border:2px solid #0284c7;
-  border-radius:14px;
-  width:100%;
-  max-width:330px;
-  box-shadow:0 14px 34px rgba(15,41,66,.45);
-  overflow:hidden
+  border:2px solid #0284c7;border-radius:14px;width:100%;max-width:330px;
+  box-shadow:0 14px 34px rgba(15,41,66,.45);overflow:hidden
 }
 .iata-box{
   background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
-  border:2px solid #0284c7;
-  border-radius:14px;
-  width:100%;
-  max-width:540px;
-  max-height:84vh;
-  display:flex;
-  flex-direction:column;
-  box-shadow:0 16px 40px rgba(15,41,66,.55);
-  overflow:hidden
+  border:2px solid #0284c7;border-radius:14px;width:100%;max-width:540px;
+  max-height:84vh;display:flex;flex-direction:column;
+  box-shadow:0 16px 40px rgba(15,41,66,.55);overflow:hidden
 }
 .iata-srch{
-  padding:10px 12px;
-  background:#e0f2fe;
-  border-bottom:1px solid #bae6fd
+  padding:10px 12px;background:#e0f2fe;border-bottom:1px solid #bae6fd
 }
 .iata-srch input{
-  width:100%;
-  height:36px;
-  padding:0 12px;
-  border:2px solid #0284c7;
-  border-radius:8px;
-  font-size:.92rem;
-  font-weight:bold;
-  box-sizing:border-box;
-  background:#fff;
-  color:#0f172a
+  width:100%;height:36px;padding:0 12px;border:2px solid #0284c7;
+  border-radius:8px;font-size:.92rem;font-weight:bold;
+  box-sizing:border-box;background:#fff;color:#0f172a
 }
 .iata-list{
-  flex:1;
-  overflow-y:auto;
-  padding:8px 12px;
-  display:flex;
-  flex-direction:column;
-  gap:6px
+  flex:1;overflow-y:auto;padding:8px 12px;
+  display:flex;flex-direction:column;gap:6px
 }
 .iata-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  background:#fff;
-  border:1px solid #bae6fd;
-  border-radius:8px;
-  padding:7px 10px
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;background:#fff;border:1px solid #bae6fd;
+  border-radius:8px;padding:7px 10px
 }
 .iata-code{
-  background:#0f2942;
-  color:#fde047;
-  font-weight:900;
-  font-size:.86rem;
-  padding:3px 7px;
-  border-radius:5px;
-  margin-right:7px
+  background:#0f2942;color:#fde047;font-weight:900;font-size:.86rem;
+  padding:3px 7px;border-radius:5px;margin-right:7px
 }
-.iata-name{
-  font-size:.84rem;
-  font-weight:bold;
-  color:#0f172a
-}
-.iata-acts{
-  display:flex;
-  gap:5px;
-  flex-shrink:0
-}
+.iata-name{font-size:.84rem;font-weight:bold;color:#0f172a}
+.iata-acts{display:flex;gap:5px;flex-shrink:0}
 .iata-pick{
-  background:#0284c7;
-  color:#fff;
-  border:1px solid #38bdf8;
-  border-radius:6px;
-  padding:4px 8px;
-  font-size:.75rem;
-  font-weight:bold;
-  cursor:pointer
+  background:#0284c7;color:#fff;border:1px solid #38bdf8;border-radius:6px;
+  padding:4px 8px;font-size:.75rem;font-weight:bold;cursor:pointer
 }
-.iata-pick.dst{
-  background:#1d4ed8
-}
-.iata-pick:hover{
-  background:#0369a1
-}
+.iata-pick.dst{background:#1d4ed8}
+.iata-pick:hover{background:#0369a1}
 .cal-hdr{
   background:linear-gradient(135deg,#0f2942 0%,#0369a1 100%);
-  color:#fff;
-  padding:10px 12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-weight:bold
+  color:#fff;padding:10px 12px;display:flex;align-items:center;
+  justify-content:space-between;font-weight:bold
 }
 .cal-nav{
-  background:#0284c7;
-  color:#fff;
-  border:1px solid #7dd3fc;
-  border-radius:6px;
-  width:30px;
-  height:28px;
-  font-weight:bold;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  user-select:none
+  background:#0284c7;color:#fff;border:1px solid #7dd3fc;border-radius:6px;
+  width:30px;height:28px;font-weight:bold;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;user-select:none
 }
 .cal-sub{
-  background:#e0f2fe;
-  color:#0c4a6e;
-  font-size:.78rem;
-  font-weight:bold;
-  text-align:center;
-  padding:5px;
-  border-bottom:1px solid #bae6fd
+  background:#e0f2fe;color:#0c4a6e;font-size:.78rem;font-weight:bold;
+  text-align:center;padding:5px;border-bottom:1px solid #bae6fd
 }
 .cal-wk,.cal-days{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:4px;
-  padding:6px 10px
+  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 10px
 }
 .cal-wk span{
-  text-align:center;
-  font-size:.75rem;
-  font-weight:bold;
-  color:#0369a1
+  text-align:center;font-size:.75rem;font-weight:bold;color:#0369a1
 }
 .cal-day{
-  height:34px;
-  border-radius:7px;
-  border:1px solid #bae6fd;
-  background:#fff;
-  color:#0f172a;
-  font-weight:bold;
-  font-size:.84rem;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  user-select:none
+  height:34px;border-radius:7px;border:1px solid #bae6fd;background:#fff;
+  color:#0f172a;font-weight:bold;font-size:.84rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;user-select:none
 }
-.cal-day:hover{
-  background:#bae6fd;
-  color:#0c4a6e
-}
+.cal-day:hover{background:#bae6fd;color:#0c4a6e}
 .cal-day.sel{
-  background:#0284c7;
-  color:#fff;
-  border-color:#0f2942;
+  background:#0284c7;color:#fff;border-color:#0f2942;
   box-shadow:0 0 8px rgba(2,132,199,.5)
 }
 .cal-day.dis{
-  background:#cbd5e1;
-  color:#64748b;
-  border-color:#94a3b8;
-  text-decoration:line-through;
-  cursor:not-allowed;
-  pointer-events:none;
-  opacity:.52
+  background:#cbd5e1;color:#64748b;border-color:#94a3b8;
+  text-decoration:line-through;cursor:not-allowed;
+  pointer-events:none;opacity:.52
 }
-.cal-day.emp{
-  border:none;
-  background:transparent;
-  pointer-events:none
-}
+.cal-day.emp{border:none;background:transparent;pointer-events:none}
 .cal-ft{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  padding:8px 10px 10px 10px;
-  border-top:1px solid #bae6fd
+  display:flex;justify-content:space-between;gap:8px;
+  padding:8px 10px 10px 10px;border-top:1px solid #bae6fd
 }
 .cal-btn{
-  flex:1;
-  height:30px;
-  border-radius:6px;
-  border:1px solid #38bdf8;
-  background:#0284c7;
-  color:#fff;
-  font-weight:bold;
-  font-size:.78rem;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  user-select:none;
-  text-decoration:none
+  flex:1;height:30px;border-radius:6px;border:1px solid #38bdf8;
+  background:#0284c7;color:#fff;font-weight:bold;font-size:.78rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  user-select:none;text-decoration:none
 }
-.cal-btn.clr{
-  background:#64748b;
-  border-color:#94a3b8
-}
+.cal-btn.clr{background:#64748b;border-color:#94a3b8}
 @keyframes pulseHint{
   0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
   50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
 }
 .bb{
-  width:100%;
-  box-sizing:border-box;
-  flex:1;
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  border:1px solid #93c5fd;
-  background:#fff;
-  border-radius:11px;
-  padding:9px 14px;
-  gap:8px;
-  box-shadow:0 4px 12px rgba(3,105,161,.08)
+  width:100%;box-sizing:border-box;flex-shrink:0;
+  display:flex;flex-direction:column;
+  border-top:1px solid #cbd5e1;background:#ffffff;
+  border-radius:0;padding:10px 12px;margin:0;gap:8px
 }
 .hintbox{
-  flex:1;
-  display:flex;
-  align-items:center;
-  background:#0f2942;
-  color:#f8fafc;
-  border:3px solid #991b1b;
-  border-left:7px solid #dc2626;
-  border-radius:8px;
-  padding:11px 16px;
-  font-size:.96rem;
-  line-height:1.42;
+  display:block;background:#0f2942;color:#f8fafc;
+  border:3px solid #991b1b;border-left:7px solid #dc2626;border-radius:8px;
+  padding:10px 14px;font-size:.92rem;line-height:1.42;
   animation:pulseHint 2.2s infinite ease-in-out
 }
-.hintbox strong{
-  color:#fde047
-}
+.h-warn{color:#fca5a5;font-weight:bold}
+.h-ok{color:#86efac}
+.h-act{color:#fde047}
+.h-info{color:#7dd3fc}
 @media(max-width:600px){
-  .welcome{padding-bottom:6vh}
-  .w-stage{max-width:340px;padding:11px 12px}
-  .w-logo-box{width:108px;height:60px}
-  .w-stage h2{font-size:1.04rem}
-  .w-stage p{font-size:.78rem}
-  .wing-start-btn{font-size:.86rem;padding:8px 12px}
+  .welcome{padding:12px 12px 14px 12px}
+  .w-stage{padding:16px 14px}
+  .w-logo-box{width:136px;height:76px}
+  .w-stage h2{font-size:1.22rem}
+  .w-stage p{font-size:.84rem}
+  .wing-start-btn{font-size:.74rem;padding:12px 10px}
   .hintbox{font-size:.86rem}
 }
 </style>
@@ -765,12 +415,13 @@ label{
 <input type="checkbox" id="enter-chk" class="state-inp">
 <input type="radio" name="lang" id="lang-de" class="state-inp" checked>
 <input type="radio" name="lang" id="lang-en" class="state-inp">
-<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
 <div class="welcome" id="wOverlay">
-  <img src="Flügel.jpg" alt="" class="welcome-bg-img" fetchpriority="high">
+  <img src="Flügel.jpg" alt="" class="welcome-bg-img"
+    fetchpriority="high" decoding="sync">
   <div class="w-stage">
     <div class="w-logo-box">
-      <svg class="talavo-svg" viewBox="0 0 360 200" preserveAspectRatio="none">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
         <rect width="360" height="200" fill="#0a2a5e"/>
         <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
         <text x="180" y="116" text-anchor="middle" fill="#ffffff"
@@ -783,18 +434,21 @@ label{
         </text>
       </svg>
     </div>
-    <h2>TALAVO Flugsuche!</h2>
+    <h2>✈️ TALAVO Flugsuche!</h2>
     <p>
       Starte jetzt deine weltweite Flugkonfiguration mit Hintergrundmusik.
       <span class="w-sub-en">
         Start your worldwide flight configuration with background music now.
       </span>
     </p>
-    <button type="button" class="wing-start-btn" onclick="enterPortal()">
-      <span class="btn-p p1">✈️</span>
-      <span class="btn-p p2">✈️</span>
-      <span class="btn-p p3">✈️</span>
-      <span class="btn-p p4">✈️</span>
+    <button type="button" class="wing-start-btn"
+      onclick="document.getElementById('wOverlay').style.display='none';
+        document.getElementById('enter-chk').checked=true;
+        if(window.startBgm)startBgm();">
+      <span class="btn-p p1" aria-hidden="true">✈️</span>
+      <span class="btn-p p2" aria-hidden="true">✈️</span>
+      <span class="btn-p p3" aria-hidden="true">✈️</span>
+      <span class="btn-p p4" aria-hidden="true">✈️</span>
       <span class="wing-btn-txt">
         Flugsuche starten / Start Flight Search ➡️
       </span>
@@ -803,23 +457,35 @@ label{
 </div>
 <div class="hdr">
   <h1 class="tit">
-    <span class="de-txt">✈️ TALAVO Flugsuche &amp; Flugkonfiguration</span>
-    <span class="en-txt">✈️ TALAVO Flight Search &amp; Configuration</span>
+    <span class="hdr-logo">
+      <svg class="talavo-svg" viewBox="0 0 360 200"
+        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+        <rect width="360" height="200" fill="#0a2a5e"/>
+        <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+        <text x="180" y="132" text-anchor="middle" fill="#ffffff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="84" letter-spacing="2">TALAVO</text>
+      </svg>
+    </span>
+    <span class="de-txt">TALAVO Flugsuche &amp; Flugkonfiguration</span>
+    <span class="en-txt">TALAVO Flight Search &amp; Configuration</span>
   </h1>
   <div class="cp">
     <span class="seg act">
       <span class="de-txt">✈️ FLUGSUCHE (AKTIV)</span>
       <span class="en-txt">✈️ FLIGHT SEARCH (ACTIVE)</span>
     </span>
-    <a id="lnkHtl" href="meine-hotelsuche.html" class="seg upg">
+    <a id="lnkHtl" href="meine-hotelsuche.html" class="seg upg"
+      onclick="markNav()">
       <span class="de-txt">🏨 Hotelsuche ➡️</span>
       <span class="en-txt">🏨 Hotel Search ➡️</span>
     </a>
-    <a href="meine-flugbuchungen.html" class="seg nav">
-      <span class="de-txt">🎫 Meine Flugbuchungen</span>
-      <span class="en-txt">🎫 My Flight Bookings</span>
+    <a href="meine-flugbuchungen.html" class="seg nav"
+      onclick="markNav()">
+      <span class="de-txt">✈️ Meine Flugbuchungen</span>
+      <span class="en-txt">✈️ My Flight Bookings</span>
     </a>
-    <a href="index.html" class="seg nav">
+    <a href="index.html" class="seg nav" onclick="markNav()">
       <span class="de-txt">🏠 Zurück zur Startseite</span>
       <span class="en-txt">🏠 Back to Home</span>
     </a>
@@ -853,7 +519,7 @@ label{
   <option value="DXB">DXB - Dubai (VAE)</option>
   <option value="DOH">DOH - Doha (Katar)</option>
   <option value="MNL">MNL - Manila (Philippinen)</option>
-  <option value="CEB">CEB - Cebu (Philippinen)</option>
+ <option value="CEB">CEB - Cebu (Philippinen)</option>
   <option value="PAG">PAG - Pagadian (Philippinen)</option>
   <option value="DGT">DGT - Dumaguete (Philippinen)</option>
   <option value="CRK">CRK - Clark (Philippinen)</option>
@@ -984,7 +650,7 @@ label{
       </span>
     </div>
   </div>
- <div class="card">
+ <div class="card card-right">
     <div class="ct">
       <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
       <span class="en-txt">✈️ Layovers &amp; Airlines</span>
@@ -1027,14 +693,26 @@ label{
       </div>
       <div class="f">
         <label>
-          <span class="de-txt">Low-Cost-Airlines (Ein/Aus)</span>
-          <span class="en-txt">Low-Cost Airlines (On/Off)</span>
+          <span class="de-txt">💸 Low-Cost Airlines einbeziehen</span>
+          <span class="en-txt">💸 Include Low-Cost Airlines</span>
         </label>
         <div id="btnLowCost" class="sw-box" tabindex="0"
           onclick="toggleOpt('lowcost')">
           <span id="txtLowCost" class="sw-txt">Low-Cost: AUS</span>
           <span class="sw-track"><span class="sw-knob"></span></span>
         </div>
+      </div>
+      <div class="lcc-note">
+        <span class="de-txt">
+          🛫 <b>Sichere Low-Cost-Airlines (bei EIN auf Kayak &amp; Momondo):</b>
+          Inkl. Ryanair, easyJet, Wizz Air, Eurowings, AirAsia-Gruppe, Cebu
+          Pacific, VietJet Air, Scoot &amp; geprüfte Regional-Carrier.
+        </span>
+        <span class="en-txt">
+          🛫 <b>Safe Low-Cost Airlines (when ON at Kayak &amp; Momondo):</b>
+          Incl. Ryanair, easyJet, Wizz Air, Eurowings, AirAsia Group, Cebu
+          Pacific, VietJet Air, Scoot &amp; verified regional carriers.
+        </span>
       </div>
     </div>
   </div>
@@ -1070,33 +748,33 @@ label{
   </div>
   <div class="hintbox">
     <span class="de-txt">
-      <strong>ℹ️ Wichtiger Hinweis zur Datenübergabe:</strong>
-      <strong>Direkt übernommen werden:</strong> Abflug, Ziel (auch kleinere
-      Orte wie Münster oder Pattaya über den Zielflughafen), Reisedaten,
-      Personen, Reiseklasse sowie Nonstop &amp; Stopps (bei Kayak/Momondo
-      zudem sichere Low-Cost-Airlines inkl. AirAsia-Gruppe, Philippinen,
-      Vietnam &amp; China).<br>
-      <strong>Bitte auf der Zielseite selbst auswählen:</strong> Die genaue
-      <strong>Gepäckauswahl</strong> sowie spezielle Stopp-Filter (bei
-      Skyscanner/Trip.com).<br>
-      <strong>Begründung &amp; Entschuldigung:</strong> Aus technischen
-      Sicherheits- und Tarifgründen blockieren externe Flugportale eine
-      automatische Vorbelegung von Gepäck- und Detailfiltern per Link. Wir
-      bitten diese kleinen Unannehmlichkeiten vielmals zu entschuldigen!
+      <span class="h-warn">ℹ️ Unbedingt Lesen!</span><br>
+      <span class="h-ok">Aus unserer Suche werden Direkt übernommen:</span>
+      Abflug, Ziel (auch kleinere Orte wie Münster oder Pattaya über den
+      Zielflughafen) Reisedaten, Personen, Reiseklasse sowie Nonstop &amp;
+      Stopps (bei Kayak/Momondo zudem sichere Low-Cost-Airlines inkl.
+      AirAsia-Gruppe, Philippinen, Vietnam &amp; China).<br>
+      <span class="h-act">Bitte auf der Zielseite immer selbst auswählen:</span><br>
+      Die genaue Gepäckauswahl sowie spezielle Stopp-Filter<br>
+      <span class="h-info">Begründung &amp; Entschuldigung:</span><br>
+      Aus technischen Sicherheits- und Tarifgründen blockieren externe
+      Flugportale eine automatische Vorbelegung von Gepäck- und
+      Detailfiltern per Link. Wir bitten diese kleinen Unannehmlichkeiten
+      vielmals zu entschuldigen!
     </span>
     <span class="en-txt">
-      <strong>ℹ️ Important Note on Data Transfer:</strong>
-      <strong>Automatically transferred:</strong> Departure, destination (incl.
-      smaller cities like Münster or Pattaya via regional airport), dates,
-      passengers, cabin class, and Nonstop/Stops (plus safe Low-Cost Airlines
-      incl. AirAsia Group, Philippines, Vietnam &amp; China on
-      Kayak/Momondo).<br>
-      <strong>Please select directly on the target website:</strong> Exact
-      <strong>baggage selection</strong> and specific stop filters (on
-      Skyscanner/Trip.com).<br>
-      <strong>Reason &amp; Apology:</strong> For technical security and airline
-      fare reasons, external portals do not allow pre-selecting baggage or
-      detailed filters via URL links. We sincerely apologize!
+      <span class="h-warn">ℹ️ Must Read!</span><br>
+      <span class="h-ok">Directly transferred from our search:</span>
+      Departure, destination (also smaller towns like Münster or Pattaya via
+      the destination airport) travel dates, passengers, cabin class as well as
+      Nonstop &amp; Stops (on Kayak/Momondo also safe Low-Cost airlines incl.
+      AirAsia Group, Philippines, Vietnam &amp; China).<br>
+      <span class="h-act">Please always select yourself on the target page:</span><br>
+      The exact baggage selection as well as special stop filters<br>
+      <span class="h-info">Reason &amp; Apology:</span><br>
+      For technical security and fare reasons, external flight portals block
+      automatic pre-selection of baggage and detail filters via link. We
+      sincerely apologize for these minor inconveniences!
     </span>
   </div>
 </div>
@@ -1108,197 +786,200 @@ label{
 let calMode="hin",calY=2026,calM=11;
 let optNonStop=false,optStop1=false,optStop2=false,optLowCost=false;
 let bgmOn=false;
-const SAFE_LCC=[
-  "FR","U2","W6","EW","VY","DY","HV","PC","FZ","G9",
-  "AK","D7","Z2","FD","XJ","QZ","KT",
-  "5J","DG","2R","VJ","BL","VU","QH",
-  "TR","JQ","3K","MM","ZG","7C","LJ","TW","BX","6E","QP",
-  "9C","HO","KN","8L","JD","GS","PN","AQ","UQ"
-];
-const WORLD_AIRPORTS=[
-  ["FRA","Frankfurt am Main (Deutschland)"],
-  ["MUC","München (Deutschland)"],
-  ["BER","Berlin Brandenburg (Deutschland)"],
-  ["DUS","Düsseldorf (Deutschland)"],
-  ["HAM","Hamburg (Deutschland)"],
-  ["LEJ","Leipzig / Halle (Deutschland)"],
-  ["FMO","Münster / Osnabrück (Deutschland)"],
-  ["DTM","Dortmund (Deutschland)"],
-  ["CGN","Köln / Bonn (Deutschland)"],
-  ["STR","Stuttgart (Deutschland)"],
-  ["HAJ","Hannover (Deutschland)"],
-  ["BRE","Bremen (Deutschland)"],
-  ["NUE","Nürnberg (Deutschland)"],
-  ["DRS","Dresden (Deutschland)"],
-  ["FMM","Memmingen / Allgäu (Deutschland)"],
-  ["VIE","Wien / Vienna (Österreich)"],
-  ["SZG","Salzburg (Österreich)"],
-  ["INN","Innsbruck (Österreich)"],
-  ["ZRH","Zürich (Schweiz)"],
-  ["GVA","Genf / Geneva (Schweiz)"],
-  ["BSL","Basel / Mulhouse (Schweiz)"],
-  ["AMS","Amsterdam (Niederlande)"],
-  ["BRU","Brüssel (Belgien)"],
-  ["LHR","London Heathrow (Großbritannien)"],
-  ["LGW","London Gatwick (Großbritannien)"],
-  ["MAN","Manchester (Großbritannien)"],
-  ["DUB","Dublin (Irland)"],
-  ["CDG","Paris Charles de Gaulle (Frankreich)"],
-  ["NCE","Nizza / Côte d'Azur (Frankreich)"],
-  ["MAD","Madrid (Spanien)"],
-  ["BCN","Barcelona (Spanien)"],
-  ["PMI","Palma de Mallorca (Spanien)"],
-  ["IBZ","Ibiza (Spanien)"],
-  ["AGP","Málaga / Costa del Sol (Spanien)"],
-  ["ALC","Alicante (Spanien)"],
-  ["LPA","Gran Canaria (Kanaren)"],
-  ["TFS","Teneriffa Süd (Kanaren)"],
-  ["ACE","Lanzarote (Kanaren)"],
-  ["FUE","Fuerteventura (Kanaren)"],
-  ["LIS","Lissabon (Portugal)"],
-  ["OPO","Porto (Portugal)"],
-  ["FAO","Faro / Algarve (Portugal)"],
-  ["FNC","Funchal / Madeira (Portugal)"],
-  ["FCO","Rom Fiumicino (Italien)"],
-  ["MXP","Mailand Malpensa (Italien)"],
-  ["VCE","Venedig (Italien)"],
-  ["NAP","Neapel (Italien)"],
-  ["CTA","Catania / Sizilien (Italien)"],
-  ["OLB","Olbia / Sardinien (Italien)"],
-  ["ATH","Athen (Griechenland)"],
-  ["HER","Heraklion / Kreta (Griechenland)"],
-  ["RHO","Rhodos (Griechenland)"],
-  ["KGS","Kos (Griechenland)"],
-  ["CFU","Korfu (Griechenland)"],
-  ["JTR","Santorin (Griechenland)"],
-  ["PFO","Paphos (Zypern)"],
-  ["LCA","Larnaka (Zypern)"],
-  ["MLA","Malta (Malta)"],
-  ["IST","Istanbul (Türkei)"],
-  ["AYT","Antalya (Türkei)"],
-  ["ADB","Izmir (Türkei)"],
-  ["CPH","Kopenhagen (Dänemark)"],
-  ["ARN","Stockholm Arlanda (Schweden)"],
-  ["OSL","Oslo (Norwegen)"],
-  ["HEL","Helsinki (Finnland)"],
-  ["WAW","Warschau (Polen)"],
-  ["PRG","Prag (Tschechien)"],
-  ["BUD","Budapest (Ungarn)"],
-  ["SPU","Split (Kroatien)"],
-  ["DBV","Dubrovnik (Kroatien)"],
-  ["DXB","Dubai (VAE)"],
-  ["AUH","Abu Dhabi (VAE)"],
-  ["DOH","Doha (Katar)"],
-  ["MCT","Maskat (Oman)"],
-  ["MNL","Manila Ninoy Aquino (Philippinen)"],
-  ["CRK","Clark / Angeles (Philippinen)"],
-  ["CEB","Cebu Mactan (Philippinen)"],
-  ["PAG","Pagadian (Philippinen)"],
-  ["DGT","Dumaguete (Philippinen)"],
-  ["MPH","Boracay / Caticlan (Philippinen)"],
-  ["KLO","Kalibo / Boracay (Philippinen)"],
-  ["PPS","Puerto Princesa / Palawan (Philippinen)"],
-  ["ENI","El Nido / Palawan (Philippinen)"],
-  ["USU","Coron / Busuanga (Philippinen)"],
-  ["TAG","Panglao / Bohol (Philippinen)"],
-  ["DVO","Davao (Philippinen)"],
-  ["ZAM","Zamboanga (Philippinen)"],
-  ["GES","General Santos (Philippinen)"],
-  ["BXU","Butuan (Philippinen)"],
-  ["CGY","Cagayan de Oro (Philippinen)"],
-  ["TAC","Tacloban (Philippinen)"],
-  ["IAO","Siargao (Philippinen)"],
-  ["ILO","Iloilo (Philippinen)"],
-  ["BCD","Bacolod (Philippinen)"]
-];
-const MORE_AIRPORTS=[
-  ["BKK","Bangkok Suvarnabhumi (Thailand)"],
-  ["DMK","Bangkok Don Mueang (Thailand)"],
-  ["UTP","Pattaya / U-Tapao (Thailand)"],
-  ["HKT","Phuket (Thailand)"],
-  ["CNX","Chiang Mai (Thailand)"],
-  ["USM","Koh Samui (Thailand)"],
-  ["KBV","Krabi (Thailand)"],
-  ["SGN","Ho-Chi-Minh-Stadt / Saigon (Vietnam)"],
-  ["HAN","Hanoi (Vietnam)"],
-  ["DAD","Da Nang (Vietnam)"],
-  ["PQC","Phu Quoc (Vietnam)"],
-  ["CXR","Nha Trang (Vietnam)"],
-  ["SIN","Singapur Changi (Singapur)"],
-  ["KUL","Kuala Lumpur (Malaysia)"],
-  ["PEN","Penang (Malaysia)"],
-  ["LGK","Langkawi (Malaysia)"],
-  ["CGK","Jakarta (Indonesien)"],
-  ["DPS","Denpasar / Bali (Indonesien)"],
-  ["LOP","Lombok (Indonesien)"],
-  ["PNH","Phnom Penh (Kambodscha)"],
-  ["SAI","Siem Reap / Angkor (Kambodscha)"],
-  ["HKG","Hongkong (China)"],
-  ["MFM","Macau (China)"],
-  ["PEK","Peking Capital (China)"],
-  ["PKX","Peking Daxing (China)"],
-  ["PVG","Shanghai Pudong (China)"],
-  ["CAN","Guangzhou / Kanton (China)"],
-  ["SZX","Shenzhen (China)"],
-  ["CTU","Chengdu (China)"],
-  ["CKG","Chongqing (China)"],
-  ["XIY","Xi'an (China)"],
-  ["SYX","Sanya / Hainan (China)"],
-  ["TPE","Taipeh Taoyuan (Taiwan)"],
-  ["HND","Tokio Haneda (Japan)"],
-  ["NRT","Tokio Narita (Japan)"],
-  ["KIX","Osaka Kansai (Japan)"],
-  ["ICN","Seoul Incheon (Südkorea)"],
-  ["PUS","Busan (Südkorea)"],
-  ["DEL","Neu-Delhi (Indien)"],
-  ["BOM","Mumbai / Bombay (Indien)"],
-  ["GOI","Goa (Indien)"],
-  ["CMB","Colombo (Sri Lanka)"],
-  ["MLE","Malé (Malediven)"],
-  ["KTM","Kathmandu (Nepal)"],
-  ["JFK","New York JFK (USA)"],
-  ["EWR","New York Newark (USA)"],
-  ["LAX","Los Angeles (USA)"],
-  ["SFO","San Francisco (USA)"],
-  ["MIA","Miami (USA)"],
-  ["MCO","Orlando (USA)"],
-  ["LAS","Las Vegas (USA)"],
-  ["ORD","Chicago O'Hare (USA)"],
-  ["BOS","Boston (USA)"],
-  ["IAD","Washington Dulles (USA)"],
-  ["HNL","Honolulu / Hawaii (USA)"],
-  ["YYZ","Toronto Pearson (Kanada)"],
-  ["YVR","Vancouver (Kanada)"],
-  ["YUL","Montreal (Kanada)"],
-  ["YYC","Calgary (Kanada)"],
-  ["CUN","Cancún (Mexiko)"],
-  ["MEX","Mexiko-Stadt (Mexiko)"],
-  ["PUJ","Punta Cana (Dom. Republik)"],
-  ["HAV","Havanna (Kuba)"],
-  ["GRU","São Paulo (Brasilien)"],
-  ["GIG","Rio de Janeiro (Brasilien)"],
-  ["EZE","Buenos Aires (Argentinien)"],
-  ["BOG","Bogotá (Kolumbien)"],
-  ["LIM","Lima (Peru)"],
-  ["SCL","Santiago de Chile (Chile)"],
-  ["CPT","Kapstadt (Südafrika)"],
-  ["JNB","Johannesburg (Südafrika)"],
-  ["CAI","Kairo (Ägypten)"],
-  ["HRG","Hurghada (Ägypten)"],
-  ["RMF","Marsa Alam (Ägypten)"],
-  ["RAK","Marrakesch (Marokko)"],
-  ["NBO","Nairobi (Kenia)"],
-  ["ZNZ","Sansibar (Tansania)"],
-  ["MRU","Mauritius (Mauritius)"],
-  ["SEZ","Mahé (Seychellen)"],
-  ["SYD","Sydney (Australien)"],
-  ["MEL","Melbourne (Australien)"],
-  ["BNE","Brisbane (Australien)"],
-  ["PER","Perth (Australien)"],
-  ["AKL","Auckland (Neuseeland)"],
-  ["NAN","Nadi (Fidschi)"]
-];
-const ALL_AIRPORTS=WORLD_AIRPORTS.concat(MORE_AIRPORTS);
+let navInProgress=false;
+let audioCtx=null;
+let audioSrcNode=null;
+let audioBuf=null;
+const SAFE_LCC=(
+  "FR,U2,W6,EW,VY,DY,HV,PC,FZ,G9,"+
+  "AK,D7,Z2,FD,XJ,QZ,KT,"+
+  "5J,DG,2R,VJ,BL,VU,QH,"+
+  "TR,JQ,3K,MM,ZG,7C,LJ,TW,BX,6E,QP,"+
+  "9C,HO,KN,8L,JD,GS,PN,AQ,UQ"
+).split(",");
+const WORLD_RAW=
+  "FRA|Frankfurt am Main (Deutschland);"+
+  "MUC|München (Deutschland);"+
+  "BER|Berlin Brandenburg (Deutschland);"+
+  "DUS|Düsseldorf (Deutschland);"+
+  "HAM|Hamburg (Deutschland);"+
+  "LEJ|Leipzig / Halle (Deutschland);"+
+  "FMO|Münster / Osnabrück (Deutschland);"+
+  "DTM|Dortmund (Deutschland);"+
+  "CGN|Köln / Bonn (Deutschland);"+
+  "STR|Stuttgart (Deutschland);"+
+  "HAJ|Hannover (Deutschland);"+
+  "BRE|Bremen (Deutschland);"+
+  "NUE|Nürnberg (Deutschland);"+
+  "DRS|Dresden (Deutschland);"+
+  "FMM|Memmingen / Allgäu (Deutschland);"+
+  "VIE|Wien / Vienna (Österreich);"+
+  "SZG|Salzburg (Österreich);"+
+  "INN|Innsbruck (Österreich);"+
+  "ZRH|Zürich (Schweiz);"+
+  "GVA|Genf / Geneva (Schweiz);"+
+  "BSL|Basel / Mulhouse (Schweiz);"+
+  "AMS|Amsterdam (Niederlande);"+
+  "BRU|Brüssel (Belgien);"+
+  "LHR|London Heathrow (Großbritannien);"+
+  "LGW|London Gatwick (Großbritannien);"+
+  "MAN|Manchester (Großbritannien);"+
+  "DUB|Dublin (Irland);"+
+  "CDG|Paris Charles de Gaulle (Frankreich);"+
+  "NCE|Nizza / Côte d'Azur (Frankreich);"+
+  "MAD|Madrid (Spanien);"+
+  "BCN|Barcelona (Spanien);"+
+  "PMI|Palma de Mallorca (Spanien);"+
+  "IBZ|Ibiza (Spanien);"+
+  "AGP|Málaga / Costa del Sol (Spanien);"+
+  "ALC|Alicante (Spanien);"+
+  "LPA|Gran Canaria (Kanaren);"+
+  "TFS|Teneriffa Süd (Kanaren);"+
+  "ACE|Lanzarote (Kanaren);"+
+  "FUE|Fuerteventura (Kanaren);"+
+  "LIS|Lissabon (Portugal);"+
+  "OPO|Porto (Portugal);"+
+  "FAO|Faro / Algarve (Portugal);"+
+  "FNC|Funchal / Madeira (Portugal);"+
+  "FCO|Rom Fiumicino (Italien);"+
+  "MXP|Mailand Malpensa (Italien);"+
+  "VCE|Venedig (Italien);"+
+  "NAP|Neapel (Italien);"+
+  "CTA|Catania / Sizilien (Italien);"+
+  "OLB|Olbia / Sardinien (Italien);"+
+  "ATH|Athen (Griechenland);"+
+  "HER|Heraklion / Kreta (Griechenland);"+
+  "RHO|Rhodos (Griechenland);"+
+  "KGS|Kos (Griechenland);"+
+  "CFU|Korfu (Griechenland);"+
+  "JTR|Santorin (Griechenland);"+
+  "PFO|Paphos (Zypern);"+
+  "LCA|Larnaka (Zypern);"+
+  "MLA|Malta (Malta);";
+const MORE_RAW=
+  "IST|Istanbul (Türkei);"+
+  "AYT|Antalya (Türkei);"+
+  "ADB|Izmir (Türkei);"+
+  "CPH|Kopenhagen (Dänemark);"+
+  "ARN|Stockholm Arlanda (Schweden);"+
+  "OSL|Oslo (Norwegen);"+
+  "HEL|Helsinki (Finnland);"+
+  "WAW|Warschau (Polen);"+
+  "PRG|Prag (Tschechien);"+
+  "BUD|Budapest (Ungarn);"+
+  "SPU|Split (Kroatien);"+
+  "DBV|Dubrovnik (Kroatien);"+
+  "DXB|Dubai (VAE);"+
+  "AUH|Abu Dhabi (VAE);"+
+  "DOH|Doha (Katar);"+
+  "MCT|Maskat (Oman);"+
+  "MNL|Manila Ninoy Aquino (Philippinen);"+
+  "CRK|Clark / Angeles (Philippinen);"+
+  "CEB|Cebu Mactan (Philippinen);"+
+  "PAG|Pagadian (Philippinen);"+
+  "DGT|Dumaguete (Philippinen);"+
+  "MPH|Boracay / Caticlan (Philippinen);"+
+  "KLO|Kalibo / Boracay (Philippinen);"+
+  "PPS|Puerto Princesa / Palawan (Philippinen);"+
+  "ENI|El Nido / Palawan (Philippinen);"+
+  "USU|Coron / Busuanga (Philippinen);"+
+  "TAG|Panglao / Bohol (Philippinen);"+
+  "DVO|Davao (Philippinen);"+
+  "ZAM|Zamboanga (Philippinen);"+
+  "GES|General Santos (Philippinen);"+
+  "BXU|Butuan (Philippinen);"+
+  "CGY|Cagayan de Oro (Philippinen);"+
+  "TAC|Tacloban (Philippinen);"+
+  "IAO|Siargao (Philippinen);"+
+  "ILO|Iloilo (Philippinen);"+
+  "BCD|Bacolod (Philippinen);"+
+  "BKK|Bangkok Suvarnabhumi (Thailand);"+
+  "DMK|Bangkok Don Mueang (Thailand);"+
+  "UTP|Pattaya / U-Tapao (Thailand);"+
+  "HKT|Phuket (Thailand);"+
+  "CNX|Chiang Mai (Thailand);"+
+  "USM|Koh Samui (Thailand);"+
+  "KBV|Krabi (Thailand);"+
+  "SGN|Ho-Chi-Minh-Stadt / Saigon (Vietnam);"+
+  "HAN|Hanoi (Vietnam);"+
+  "DAD|Da Nang (Vietnam);"+
+  "PQC|Phu Quoc (Vietnam);"+
+  "CXR|Nha Trang (Vietnam);"+
+  "SIN|Singapur Changi (Singapur);"+
+  "KUL|Kuala Lumpur (Malaysia);"+
+  "PEN|Penang (Malaysia);"+
+  "LGK|Langkawi (Malaysia);"+
+  "CGK|Jakarta (Indonesien);"+
+  "DPS|Denpasar / Bali (Indonesien);"+
+  "LOP|Lombok (Indonesien);"+
+  "PNH|Phnom Penh (Kambodscha);"+
+  "SAI|Siem Reap / Angkor (Kambodscha);";
+const EXTRA_RAW=
+  "HKG|Hongkong (China);"+
+  "MFM|Macau (China);"+
+  "PEK|Peking Capital (China);"+
+  "PKX|Peking Daxing (China);"+
+  "PVG|Shanghai Pudong (China);"+
+  "CAN|Guangzhou / Kanton (China);"+
+  "SZX|Shenzhen (China);"+
+  "CTU|Chengdu (China);"+
+  "CKG|Chongqing (China);"+
+  "XIY|Xi'an (China);"+
+  "SYX|Sanya / Hainan (China);"+
+  "TPE|Taipeh Taoyuan (Taiwan);"+
+  "HND|Tokio Haneda (Japan);"+
+  "NRT|Tokio Narita (Japan);"+
+  "KIX|Osaka Kansai (Japan);"+
+  "ICN|Seoul Incheon (Südkorea);"+
+  "PUS|Busan (Südkorea);"+
+  "DEL|Neu-Delhi (Indien);"+
+  "BOM|Mumbai / Bombay (Indien);"+
+  "GOI|Goa (Indien);"+
+  "CMB|Colombo (Sri Lanka);"+
+  "MLE|Malé (Malediven);"+
+  "KTM|Kathmandu (Nepal);"+
+  "JFK|New York JFK (USA);"+
+  "EWR|New York Newark (USA);"+
+  "LAX|Los Angeles (USA);"+
+  "SFO|San Francisco (USA);"+
+  "MIA|Miami (USA);"+
+  "MCO|Orlando (USA);"+
+  "LAS|Las Vegas (USA);"+
+  "ORD|Chicago (USA);"+
+  "BOS|Boston (USA);"+
+  "IAD|Washington (USA);"+
+  "HNL|Honolulu / Hawaii (USA);"+
+  "YYZ|Toronto (Kanada);"+
+  "YVR|Vancouver (Kanada);"+
+  "YUL|Montreal (Kanada);"+
+  "YYC|Calgary (Kanada);"+
+  "CUN|Cancún (Mexiko);"+
+  "MEX|Mexiko-Stadt (Mexiko);"+
+  "PUJ|Punta Cana (Dom. Republik);"+
+  "HAV|Havanna (Kuba);"+
+  "GRU|São Paulo (Brasilien);"+
+  "GIG|Rio de Janeiro (Brasilien);"+
+  "EZE|Buenos Aires (Argentinien);"+
+  "BOG|Bogotá (Kolumbien);"+
+  "LIM|Lima (Peru);"+
+  "SCL|Santiago de Chile (Chile);"+
+  "CPT|Kapstadt (Südafrika);"+
+  "JNB|Johannesburg (Südafrika);"+
+  "CAI|Kairo (Ägypten);"+
+  "HRG|Hurghada (Ägypten);"+
+  "RMF|Marsa Alam (Ägypten);"+
+  "RAK|Marrakesch (Marokko);"+
+  "NBO|Nairobi (Kenia);"+
+  "ZNZ|Sansibar (Tansania);"+
+  "MRU|Mauritius (Mauritius);"+
+  "SEZ|Seychellen (Seychellen);"+
+  "SYD|Sydney (Australien);"+
+  "MEL|Melbourne (Australien);"+
+  "BNE|Brisbane (Australien);"+
+  "PER|Perth (Australien);"+
+  "AKL|Auckland (Neuseeland);"+
+  "NAN|Nadi / Fidschi (Fidschi)";
+const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW+EXTRA_RAW).split(";");
 const CITY_TO_IATA={
   "frankfurt":"FRA","muenchen":"MUC","munchen":"MUC","munich":"MUC",
   "berlin":"BER","duesseldorf":"DUS","dusseldorf":"DUS","hamburg":"HAM",
@@ -1331,7 +1012,9 @@ const CITY_TO_IATA={
   "el nido":"ENI","elnido":"ENI","coron":"USU","busuanga":"USU",
   "bohol":"TAG","panglao":"TAG","davao":"DVO","zamboanga":"ZAM",
   "general santos":"GES","butuan":"BXU","cagayan de oro":"CGY",
-  "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD",
+  "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD"
+};
+const MORE_CITIES={
   "bangkok":"BKK","pattaya":"UTP","rayong":"UTP","koh chang":"UTP",
   "phuket":"HKT","chiang mai":"CNX","koh samui":"USM","samui":"USM",
   "krabi":"KBV","saigon":"SGN","ho chi minh":"SGN","hanoi":"HAN",
@@ -1360,8 +1043,13 @@ const CITY_TO_IATA={
   "seychellen":"SEZ","sydney":"SYD","melbourne":"MEL",
   "brisbane":"BNE","perth":"PER","auckland":"AKL","fidschi":"NAN"
 };
+Object.assign(CITY_TO_IATA,MORE_CITIES);
 function byId(id){return document.getElementById(id);}
 function isEn(){const r=byId("lang-en");return r&&r.checked;}
+function markNav(){
+  navInProgress=true;
+  try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
+}
 function updBgmLabel(){
   const b=byId("mbtn");
   if(!b)return;
@@ -1370,19 +1058,47 @@ function updBgmLabel(){
     ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
     :(isEn()?"🎵 Music On":"🎵 Musik An");
 }
+function playWebAudioBuffer(buf){
+  if(!bgmOn||!audioCtx||!buf)return;
+  if(audioSrcNode){
+    try{audioSrcNode.stop();}catch(e){}
+    audioSrcNode=null;
+  }
+  const src=audioCtx.createBufferSource();
+  src.buffer=buf;
+  src.loop=true;
+  src.connect(audioCtx.destination);
+  src.start(0);
+  audioSrcNode=src;
+}
 function startBgm(){
   bgmOn=true;
   try{localStorage.setItem("pab_bgm","on");}catch(e){}
   updBgmLabel();
-  const a=byId("bgm");
-  if(a){a.volume=1.0;a.play().catch(function(){});}
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==="suspended"){
+    audioCtx.resume().catch(function(){});
+  }
+  if(audioBuf){
+    playWebAudioBuffer(audioBuf);
+    return;
+  }
+  fetch("musik.mp3")
+    .then(function(r){return r.arrayBuffer();})
+    .then(function(ab){return audioCtx.decodeAudioData(ab);})
+    .then(function(decoded){
+      audioBuf=decoded;
+      playWebAudioBuffer(audioBuf);
+    })
+    .catch(function(){});
 }
 function stopBgm(){
   bgmOn=false;
   try{localStorage.setItem("pab_bgm","off");}catch(e){}
   updBgmLabel();
-  const a=byId("bgm");
-  if(a)a.pause();
+  hardKillAudio();
 }
 function toggleBgm(){if(bgmOn){stopBgm();}else{startBgm();}}
 function enterPortal(){
@@ -1440,7 +1156,7 @@ function updOptButtons(){
     elS2.classList.toggle("on",optStop2);
     txS2.textContent=optStop2
       ?(e?"2 Stops: ON":"2 Stopps: EIN")
-      :(e?"2 Stops: OFF":"2 Stopps: AUS");
+      :(e?"2 Stop: OFF":"2 Stopps: AUS");
   }
   if(elLc&&txLc){
     elLc.classList.toggle("on",optLowCost);
@@ -1468,7 +1184,7 @@ function todayIso(){
 function fmtDisp(iso){
   if(!iso)return "";
   const p=iso.split("-");
-  return p.length===3?(p[2]+"."+p[1]+"."+p[0]):iso;
+  return p.length===3?(p.at(2)+"."+p.at(1)+"."+p.at(0)):iso;
 }
 function updDateDisplays(){
   byId("hinDisp").value=fmtDisp(byId("hin").value);
@@ -1495,8 +1211,8 @@ function openCal(mode){
   calMode=mode;
   const base=(byId(mode).value||byId("hin").value||todayIso());
   const p=base.split("-");
-  calY=parseInt(p[0],10);
-  calM=parseInt(p[1],10)-1;
+  calY=parseInt(p.at(0),10);
+  calM=parseInt(p.at(1),10)-1;
   renderCal();
   byId("calPop").classList.add("open");
 }
@@ -1535,8 +1251,7 @@ function renderCal(){
      "September,October,November,December"
     :"Januar,Februar,März,April,Mai,Juni,Juli,August,"+
      "September,Oktober,November,Dezember";
-  const mArr=mStr.split(",");
-  byId("calTitle").textContent=mArr[calM]+" "+calY;
+  byId("calTitle").textContent=mStr.split(",").at(calM)+" "+calY;
   byId("calSub").textContent=(calMode==="hin")
     ?(e?"Select Departure Date":"Hinflug-Datum wählen")
     :(e?"Select Return Date":"Rückflug-Datum wählen");
@@ -1579,6 +1294,7 @@ function openIataPop(){
   const pop=byId("iataPop");
   if(!pop)return;
   const e=isEn();
+  const wacUrl="https"+":"+"https://world-airport-codes.com";
   pop.innerHTML=
     '<div class="iata-box"><div class="cal-hdr">'+
     '<span>'+(e?'🔎 Global Airport Finder':'🔎 Weltweite IATA-Suche')+
@@ -1589,7 +1305,7 @@ function openIataPop(){
     '" oninput="filterIataList()">'+
     '</div><div class="iata-list" id="iataRes"></div>'+
     '<div class="cal-ft">'+
-    '<a class="cal-btn" href="https://world-airport-codes.com" '+
+    '<a class="cal-btn" href="'+wacUrl+'" '+
     'target="_blank" rel="noopener">'+
     (e?'🌐 More Airfields':'🌐 Weitere Flugplätze')+'</a>'+
     '<span class="cal-btn clr" onclick="closeIataPop()">✖ '+
@@ -1619,7 +1335,10 @@ function filterIataList(){
   res.textContent="";
   let count=0;
   for(let i=0;i<ALL_AIRPORTS.length;i++){
-    const code=ALL_AIRPORTS[i][0],name=ALL_AIRPORTS[i][1];
+    const entry=ALL_AIRPORTS.at(i);
+    if(!entry)continue;
+    const parts=entry.split("|");
+    const code=parts.at(0),name=parts.at(1);
     if(!q||normTxt(code+" "+name).indexOf(q)!==-1){
       const row=document.createElement("div");
       row.className="iata-item";
@@ -1674,13 +1393,17 @@ function cleanIata(val){
   const raw=(val||"").trim();
   if(!raw)return "";
   const mCode=raw.match(/^([A-Za-z]{3})(?:\b|\s|-)/);
-  if(mCode&&raw.length===3)return mCode[1].toUpperCase();
-  if(mCode&&raw.indexOf("-")>0)return mCode[1].toUpperCase();
+  if(mCode&&raw.length===3)return mCode.at(1).toUpperCase();
+  if(mCode&&raw.indexOf("-")>0)return mCode.at(1).toUpperCase();
   const norm=normTxt(raw);
-  if(CITY_TO_IATA[norm])return CITY_TO_IATA[norm];
+  const exact=Object.getOwnPropertyDescriptor(CITY_TO_IATA,norm);
+  if(exact)return exact.value;
   const keys=Object.keys(CITY_TO_IATA);
   for(let i=0;i<keys.length;i++){
-    if(norm.indexOf(keys[i])!==-1)return CITY_TO_IATA[keys[i]];
+    const k=keys.at(i);
+    if(norm.indexOf(k)!==-1){
+      return Object.getOwnPropertyDescriptor(CITY_TO_IATA,k).value;
+    }
   }
   const letters=raw.replace(/[^A-Za-z]/g,"").toUpperCase();
   return letters.length===3?letters:"";
@@ -1689,21 +1412,19 @@ function cleanCityLabel(val){
   const raw=(val||"").trim();
   if(!raw)return "";
   const mFull=raw.match(/^[A-Za-z]{3}\s*-\s*([^(]+)/);
-  if(mFull)return mFull[1].trim();
+  if(mFull)return mFull.at(1).trim();
   return raw;
 }
-function skyDate(d){
-  return d?d.replace(/-/g,"").slice(2):"";
-}
+function skyDate(d){return d?d.replace(/-/g,"").slice(2):"";}
 function deDate(d){
   if(!d)return "";
   const p=d.split("-");
-  return p.length===3?(p[2]+"/"+p[1]+"/"+p[0]):"";
+  return p.length===3?(p.at(2)+"/"+p.at(1)+"/"+p.at(0)):"";
 }
 function enDate(d){
   if(!d)return "";
   const p=d.split("-");
-  return p.length===3?(p[1]+"/"+p[2]+"/"+p[0]):"";
+  return p.length===3?(p.at(1)+"/"+p.at(2)+"/"+p.at(0)):"";
 }
 function buildUrl(type,von,nach,hin,rueck,pax,cls){
   const e=isEn();
@@ -1720,12 +1441,10 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     let u=pfx+sDom+"/transport/flights/"+vLow+"/"+nLow+"/"+sHin+"/";
     if(sRueck)u+=sRueck+"/";
     u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
-    u+="&rtn="+(rueck?"1":"0");
-    u+="&preferdirects="+(directOnly?"true":"false");
-    u+=e
+    u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
+    return u+(e
       ?"&market=US&locale=en-US&currency=USD"
-      :"&market=DE&locale=de-DE&currency=EUR";
-    return u;
+      :"&market=DE&locale=de-DE&currency=EUR");
   }
   if(type==="kyk"||type==="mom"){
     const h=(type==="kyk")
@@ -1734,8 +1453,8 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
         ?("www."+"momondo."+"com/flight-search/")
         :("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
-    u+="/"+pax+"adults?sort=bestflight_a";
-    const fs=[];
+  u+="/"+pax+"adults?sort=bestflight_a";
+    const fs=new Array();
     if(directOnly)fs.push("stops=0");
     else if(optStop1&&!optStop2)fs.push("stops=1");
     else if(optStop2&&!optStop1)fs.push("stops=2");
@@ -1758,13 +1477,10 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     u+="&adult="+pax+"&class="+tCls;
     if(e)u+="&locale=en-XX";
     if(directOnly)u+="&nonstoponly=on";
-    return rueck
-      ?(u+"&rdate="+rueck+"&flighttype=rt")
-      :(u+"&flighttype=ow");
+    return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
   }
   if(type==="kwi"){
-    const kLang=e?"/en":"";
-    let u=pfx+"www."+"kiwi."+"com"+kLang+"/deep?from="+von;
+    let u=pfx+"www."+"kiwi."+"com"+(e?"/en":"")+"/deep?from="+von;
     u+="&to="+nach+"&departure="+hin;
     if(rueck)u+="&return="+rueck;
     u+="&adults="+pax;
@@ -1790,16 +1506,11 @@ function updLinks(){
   const nachOrt=cleanCityLabel(nachRaw)||nach;
   let hin=byId("hin").value||"",rueck=byId("rueck").value||"";
   if(hin&&hin<todayIso()){
-    hin="";
-    byId("hin").value="";
-    rueck="";
-    byId("rueck").value="";
+    hin="";byId("hin").value="";rueck="";byId("rueck").value="";
     updDateDisplays();
   }
   if(hin&&rueck&&rueck<hin){
-    rueck="";
-    byId("rueck").value="";
-    updDateDisplays();
+    rueck="";byId("rueck").value="";updDateDisplays();
   }
   const pax=byId("pax").value||"1",cls=byId("cls").value||"economy";
   try{
@@ -1854,14 +1565,34 @@ function goPortal(type){
   window.open(buildUrl(type,von,nach,hin,rueck,pax,cls),"_blank");
   return false;
 }
+function hardKillAudio(){
+  if(audioSrcNode){try{audioSrcNode.stop();}catch(e){}audioSrcNode=null;}
+  if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
+  bgmOn=false;
+  updBgmLabel();
+}
+function handleAppHide(){
+  hardKillAudio();
+  if(!navInProgress){
+    try{
+      sessionStorage.removeItem("pab_ok");
+      localStorage.removeItem("pab_ok");
+    }catch(e){}
+  }
+}
+window.addEventListener("pagehide",handleAppHide);
+window.addEventListener("beforeunload",handleAppHide);
+window.addEventListener("freeze",handleAppHide);
+window.addEventListener("blur",handleAppHide);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)handleAppHide();
+});
 function restoreState(){
   let bgmPref="on";
   try{
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
-    const savedBgm=localStorage.getItem("pab_bgm");
-    if(savedBgm==="off")bgmPref="off";
-    const keys=["von","nach","hin","rueck","pax"];
-    keys.forEach(function(k){
+    if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
+    "von;nach;hin;rueck;pax".split(";").forEach(function(k){
       const v=localStorage.getItem("fyt_"+k);
       if(v&&byId(k))byId(k).value=v;
     });
@@ -1875,10 +1606,14 @@ function restoreState(){
   updLinks();
 }
 restoreState();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
 </html>
-
+  
+  
 
   
+
+
   
