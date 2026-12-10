@@ -375,12 +375,13 @@ body.dock-mode #dockPane{display:block}
 </div>
 <div class="hdr">
   <h1 class="tit">
-    <svg class="talavo-mini" viewBox="0 0 36 24" aria-hidden="true">
-      <rect width="36" height="24" fill="#0a2a5e"/>
-      <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
-      <text x="18" y="18" text-anchor="middle" fill="#fff"
+    <svg class="talavo-mini" viewBox="0 0 90 36" aria-hidden="true"
+      style="width:46px;height:19px">
+      <rect width="90" height="36" fill="#0a2a5e"/>
+      <polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>
+      <text x="45" y="24" text-anchor="middle" fill="#fff"
         font-family="Arial Black,Impact,sans-serif" font-weight="900"
-        font-size="17">T</text>
+        font-size="17" letter-spacing="1">TALAVO</text>
     </svg>
     <span class="de-txt">TALAVO Meine Flugbuchungen &amp; Check-in</span>
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
@@ -396,13 +397,13 @@ body.dock-mode #dockPane{display:block}
       <span class="en-txt">🏨 Hotel Search ➡️</span>
     </a>
     <span class="seg act">
-      <svg class="talavo-mini" viewBox="0 0 36 24" aria-hidden="true"
-        style="width:18px;height:12px;vertical-align:-1px;margin-right:4px">
-        <rect width="36" height="24" fill="#0a2a5e"/>
-        <polygon points="0,24 22,0 30,0 8,24" fill="#dc2626"/>
-        <text x="18" y="18" text-anchor="middle" fill="#fff"
+      <svg class="talavo-mini" viewBox="0 0 90 36" aria-hidden="true"
+        style="width:36px;height:15px;vertical-align:-1px;margin-right:4px">
+        <rect width="90" height="36" fill="#0a2a5e"/>
+        <polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>
+        <text x="45" y="24" text-anchor="middle" fill="#fff"
           font-family="Arial Black,Impact,sans-serif" font-weight="900"
-          font-size="17">T</text>
+          font-size="17" letter-spacing="1">TALAVO</text>
       </svg>
       <span class="de-txt">FLUGBUCHUNGEN (AKTIV)</span>
       <span class="en-txt">FLIGHT BOOKINGS (ACTIVE)</span>
@@ -455,7 +456,7 @@ body.dock-mode #dockPane{display:block}
           <option value="opo|mail_pnr|https://opodo.de">Opodo</option>
         </select>
       </div>
-           <div class="f" id="f_pnr">
+      <div class="f" id="f_pnr">
         <label for="u3">
           <span class="de-txt">Buchungscode (PNR)</span>
           <span class="en-txt">Booking Code (PNR)</span>
@@ -876,7 +877,7 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
     });
     boxTarget.appendChild(box);
   }
-  const logoBadge=
+ const logoBadge=
     '<svg viewBox="0 0 36 24" width="24" height="16" '+
     'style="display:block;border-radius:2px">'+
     '<rect width="36" height="24" fill="#0a2a5e"/>'+
