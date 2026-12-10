@@ -88,7 +88,7 @@ body{
   min-height:60px;margin:0 auto;box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
-  padding:14px 20px;font-size:1.02rem;font-weight:900;
+  padding:14px 20px;font-size:.86rem;font-weight:900;
   cursor:pointer;text-align:center;font-family:inherit;
   box-shadow:0 10px 26px rgba(2,132,199,.6);
   touch-action:manipulation;user-select:none
@@ -161,7 +161,8 @@ body{
 .card{
   box-sizing:border-box;border:1px solid #cbd5e1;border-top:none;
   border-radius:0;padding:9px 12px;background:#ffffff;
-  display:flex;flex-direction:column;justify-content:space-between
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-width:0
 }
 .card > div:first-child{
   flex:1;display:flex;flex-direction:column;justify-content:space-around
@@ -196,7 +197,7 @@ body{
   font-weight:bold;cursor:pointer;font-family:inherit
 }
 .iata-lnk:hover{background:#0369a1}
-.f{margin-bottom:6px;display:flex;flex-direction:column}
+.f{margin-bottom:6px;display:flex;flex-direction:column;min-width:0}
 .f:last-child{margin-bottom:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -208,7 +209,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
 .txt-inp,.date-inp,.sel-inp{
   height:32px;padding:0 9px;border:1px solid #93c5fd;border-radius:7px;
   box-sizing:border-box;font-size:.86rem;background:#f8fafc;
-  color:var(--t);width:100%
+  color:var(--t);width:100%;max-width:100%;min-width:0
 }
 .date-inp{
   cursor:pointer;background:#f0f9ff;font-weight:bold;color:#0c4a6e
@@ -405,7 +406,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   .w-logo-box{width:136px;height:76px}
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
-  .wing-start-btn{font-size:.9rem;padding:12px 10px}
+  .wing-start-btn{font-size:.74rem;padding:12px 10px}
   .hintbox{font-size:.86rem}
 }
 </style>
@@ -518,14 +519,14 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   <option value="DXB">DXB - Dubai (VAE)</option>
   <option value="DOH">DOH - Doha (Katar)</option>
   <option value="MNL">MNL - Manila (Philippinen)</option>
-  <option value="CEB">CEB - Cebu (Philippinen)</option>
+ <option value="CEB">CEB - Cebu (Philippinen)</option>
   <option value="PAG">PAG - Pagadian (Philippinen)</option>
   <option value="DGT">DGT - Dumaguete (Philippinen)</option>
   <option value="CRK">CRK - Clark (Philippinen)</option>
   <option value="MPH">MPH - Boracay Caticlan (Philippinen)</option>
   <option value="PPS">PPS - Puerto Princesa Palawan (Philippinen)</option>
   <option value="ENI">ENI - El Nido Palawan (Philippinen)</option>
-<option value="USU">USU - Coron Busuanga (Philippinen)</option>
+  <option value="USU">USU - Coron Busuanga (Philippinen)</option>
   <option value="TAG">TAG - Panglao Bohol (Philippinen)</option>
   <option value="DVO">DVO - Davao (Philippinen)</option>
   <option value="ZAM">ZAM - Zamboanga (Philippinen)</option>
@@ -579,7 +580,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
             placeholder="z.B. Pattaya, Pagadian" oninput="updLinks()">
         </div>
       </div>
-       <div class="grid2">
+      <div class="grid2">
         <div class="f req">
           <label for="hinDisp">
             <span class="de-txt">📅 Hinflug-Datum</span>
@@ -649,12 +650,12 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       </span>
     </div>
   </div>
-  <div class="card card-right">
+ <div class="card card-right">
     <div class="ct">
       <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
       <span class="en-txt">✈️ Layovers &amp; Airlines</span>
     </div>
-     <div class="card-right-body">
+    <div class="card-right-body">
       <div class="grid3">
         <div class="f">
           <label>
@@ -855,7 +856,7 @@ const WORLD_RAW=
   "PFO|Paphos (Zypern);"+
   "LCA|Larnaka (Zypern);"+
   "MLA|Malta (Malta);";
-  const MORE_RAW=
+const MORE_RAW=
   "IST|Istanbul (Türkei);"+
   "AYT|Antalya (Türkei);"+
   "ADB|Izmir (Türkei);"+
@@ -913,7 +914,7 @@ const WORLD_RAW=
   "LOP|Lombok (Indonesien);"+
   "PNH|Phnom Penh (Kambodscha);"+
   "SAI|Siem Reap / Angkor (Kambodscha);";
-  const EXTRA_RAW=
+const EXTRA_RAW=
   "HKG|Hongkong (China);"+
   "MFM|Macau (China);"+
   "PEK|Peking Capital (China);"+
@@ -979,7 +980,7 @@ const WORLD_RAW=
   "AKL|Auckland (Neuseeland);"+
   "NAN|Nadi / Fidschi (Fidschi)";
 const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW+EXTRA_RAW).split(";");
-  const CITY_TO_IATA={
+const CITY_TO_IATA={
   "frankfurt":"FRA","muenchen":"MUC","munchen":"MUC","munich":"MUC",
   "berlin":"BER","duesseldorf":"DUS","dusseldorf":"DUS","hamburg":"HAM",
   "leipzig":"LEJ","halle":"LEJ","muenster":"FMO","munster":"FMO",
@@ -1013,7 +1014,7 @@ const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW+EXTRA_RAW).split(";");
   "general santos":"GES","butuan":"BXU","cagayan de oro":"CGY",
   "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD"
 };
-  const MORE_CITIES={
+const MORE_CITIES={
   "bangkok":"BKK","pattaya":"UTP","rayong":"UTP","koh chang":"UTP",
   "phuket":"HKT","chiang mai":"CNX","koh samui":"USM","samui":"USM",
   "krabi":"KBV","saigon":"SGN","ho chi minh":"SGN","hanoi":"HAN",
@@ -1155,7 +1156,7 @@ function updOptButtons(){
     elS2.classList.toggle("on",optStop2);
     txS2.textContent=optStop2
       ?(e?"2 Stops: ON":"2 Stopps: EIN")
-      :(e?"2 Stops: OFF":"2 Stopps: AUS");
+      :(e?"2 Stop: OFF":"2 Stopps: AUS");
   }
   if(elLc&&txLc){
     elLc.classList.toggle("on",optLowCost);
@@ -1445,14 +1446,14 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
       ?"&market=US&locale=en-US&currency=USD"
       :"&market=DE&locale=de-DE&currency=EUR");
   }
- if(type==="kyk"||type==="mom"){
+  if(type==="kyk"||type==="mom"){
     const h=(type==="kyk")
       ?(e?("www."+"kayak."+"com/flights/"):("www."+"kayak."+"de/flights/"))
       :(e
         ?("www."+"momondo."+"com/flight-search/")
         :("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
-    u+="/"+pax+"adults?sort=bestflight_a";
+  u+="/"+pax+"adults?sort=bestflight_a";
     const fs=new Array();
     if(directOnly)fs.push("stops=0");
     else if(optStop1&&!optStop2)fs.push("stops=1");
@@ -1609,13 +1610,8 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
 </html>
-
-
-
   
-
   
-
 
   
 
