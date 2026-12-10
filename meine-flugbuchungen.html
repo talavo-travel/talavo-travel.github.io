@@ -103,7 +103,7 @@ body{
   align-items:center;justify-content:center;gap:10px;
   width:100%;max-width:420px;min-height:60px;margin:0 auto;
   box-sizing:border-box;
-   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
+  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
   padding:14px 22px;font-size:1.05rem;font-weight:900;
   cursor:pointer;text-align:center;font-family:inherit;
@@ -246,14 +246,8 @@ select{
   }
 }
 @keyframes bubblePop{
-  0%{
-    opacity:0;
-    transform:translateX(-50%) translateY(5px) scale(.92)
-  }
-  100%{
-    opacity:1;
-    transform:translateX(-50%) translateY(0) scale(1)
-  }
+  0%{opacity:0;transform:translateX(-50%) translateY(5px) scale(.92)}
+  100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 }
 .abtn.tour-focus{
   position:relative;z-index:1200;
@@ -309,9 +303,7 @@ select{
   width:225px;z-index:2500;padding:8px;box-sizing:border-box;
   overflow-y:auto;border-right:2px solid #d4af37;
   background:
-    linear-gradient(
-      180deg,rgba(7,25,48,.94) 0%,rgba(12,45,82,.9) 100%
-    ),
+    linear-gradient(180deg,rgba(7,25,48,.94) 0%,rgba(12,45,82,.9) 100%),
     url('Flügel.jpg') center / cover no-repeat
 }
 body.dock-mode{
@@ -347,7 +339,7 @@ body.dock-mode #dockPane{display:block}
         <text x="180" y="116" text-anchor="middle" fill="#fff"
           font-family="Arial Black,Impact,sans-serif" font-weight="900"
           font-size="68" letter-spacing="2">TALAVO</text>
-        <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+   <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
           font-family="sans-serif" font-weight="bold" font-size="16">
           <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
           <tspan class="svg-en">Find your Hotel / Flight</tspan>
@@ -356,7 +348,7 @@ body.dock-mode #dockPane{display:block}
     </div>
     <h2>
       <svg class="talavo-mini lg" viewBox="0 0 90 36" aria-hidden="true"
-        style="width:52px;height:21px">
+        style="width:50px;height:20px">
         <rect width="90" height="36" fill="#0a2a5e"/>
         <polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>
         <text x="45" y="24" text-anchor="middle" fill="#fff"
@@ -368,7 +360,7 @@ body.dock-mode #dockPane{display:block}
     <p>
       Verwalte deine Buchungscodes und Check-in Links entspannt mit Musik.
       <span class="w-sub-en">
-        Manage your booking codes and check-in links with music.
+        Manage your booking codes and check-in links with relaxing music.
       </span>
     </p>
     <button type="button" class="wing-start-btn" onclick="enterPortal()">
@@ -430,7 +422,151 @@ body.dock-mode #dockPane{display:block}
       onclick="setLang('en')">🇬🇧</label>
   </div>
 </div>
- <div class="f" id="f_pp">
+<div class="row">
+  <div class="card" id="cardLeft">
+    <div>
+      <div class="ct">
+        <span class="de-txt">🎫 Airline &amp; Buchungsdaten</span>
+        <span class="en-txt">🎫 Airline &amp; Booking Details</span>
+      </div>
+      <div class="f" id="f_port">
+        <label for="u5" style="color:#1e3a8a">
+          <span class="de-txt">Airline oder Buchungsportal wählen</span>
+          <span class="en-txt">Select Airline or Booking Portal</span>
+        </label>
+        <select id="u5">
+          <option value="" id="optNone">
+            -- Bitte Airline / Portal wählen --
+          </option>
+          <option value="tk|pnr_ln|https://turkishairlines.com">
+            Turkish Airlines
+          </option>
+          <option value="lh|pnr_ln|https://lufthansa.com">
+            Lufthansa
+          </option>
+          <option value="qr|pnr_ln|https://qatarairways.com">
+            Qatar Airways
+          </option>
+          <option value="ek|pnr_ln|https://emirates.com">
+            Emirates
+          </option>
+<option value="sq|pnr_ln|https://singaporeair.com">
+            Singapore Airlines
+          </option>
+          <option value="tg|pnr_ln|https://thaiairways.com">
+            Thai Airways
+          </option>
+          <option value="cx|pnr_ln|https://cathaypacific.com">
+            Cathay Pacific
+          </option>
+          <option value="pr|pnr_ln|https://philippineairlines.com">
+            Philippine Airlines
+          </option>
+          <option value="5j|pnr_ln|https://cebupacificair.com">
+            Cebu Pacific
+          </option>
+          <option value="tr|pnr_ln|https://flyscoot.com">
+            Scoot
+          </option>
+          <option value="pg|pnr_ln|https://bangkokair.com">
+            Bangkok Airways
+          </option>
+          <option value="vj|pnr_fn_ln|https://vietjetair.com">
+            VietJet Air
+          </option>
+          <option value="ak|mail_pnr|https://airasia.com">
+            AirAsia
+          </option>
+          <option value="gtg|mail_pnr|https://gotogate.de">
+            Gotogate
+          </option>
+          <option value="exp|mail_only|https://expedia.de">
+            Expedia
+          </option>
+          <option value="trp|mail_pnr|https://trip.com">
+            Trip.com
+          </option>
+          <option value="kwi|mail_only|https://kiwi.com">
+            Kiwi.com
+          </option>
+          <option value="sky|mail_only|https://skyscanner.de">
+            Skyscanner
+          </option>
+          <option value="kyk|mail_only|https://kayak.de">
+            Kayak
+          </option>
+          <option value="mom|mail_only|https://momondo.de">
+            Momondo
+          </option>
+          <option value="opo|mail_pnr|https://opodo.de">
+            Opodo
+          </option>
+        </select>
+      </div>
+      <div class="f" id="f_pnr">
+        <label for="u3">
+          <span class="de-txt">Buchungscode (PNR)</span>
+          <span class="en-txt">Booking Code (PNR)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u3" placeholder="z.B. ABC123">
+          <button type="button" class="cpbtn" id="cpPnr"
+            onclick="cp('u3','PNR',this)">📋 Kopieren</button>
+        </div>
+      </div>
+      <div class="f" id="f_fn">
+        <label for="u_fn">
+          <span class="de-txt">Vorname (wie im Pass)</span>
+          <span class="en-txt">First Name (as in passport)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u_fn" placeholder="z.B. MAX">
+          <button type="button" class="cpbtn" id="cpFn"
+            onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
+        </div>
+      </div>
+      <div class="f" id="f_ln">
+        <label for="u6">
+          <span class="de-txt">Nachname (wie im Pass)</span>
+          <span class="en-txt">Last Name (as in passport)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u6" placeholder="z.B. MUSTERMANN">
+          <button type="button" class="cpbtn" id="cpLn"
+            onclick="cp('u6','Nachname',this)">📋 Kopieren</button>
+        </div>
+      </div>
+      <div class="f" id="f_mail">
+        <label for="u4">
+          <span class="de-txt">Buchungs-E-Mail</span>
+          <span class="en-txt">Booking Email</span>
+        </label>
+        <div class="inrow">
+          <input type="email" id="u4" placeholder="name@beispiel.de">
+          <button type="button" class="cpbtn" id="cpMail"
+            onclick="cp('u4','E-Mail',this)">📋 Kopieren</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="cardRight">
+    <div>
+      <div class="ct">
+        <span class="de-txt">🛂 Reisedokumente &amp; Status</span>
+        <span class="en-txt">🛂 Travel Documents &amp; Status</span>
+      </div>
+      <div class="f" id="f_tk">
+        <label for="u_tknr">
+          <span class="de-txt">Ticketnummer (freiwillig)</span>
+          <span class="en-txt">Ticket Number (optional)</span>
+        </label>
+        <div class="inrow">
+          <input type="text" id="u_tknr" placeholder="z.B. 235-1234567890">
+          <button type="button" class="cpbtn" id="cpTk"
+            onclick="cp('u_tknr','Ticket-Nr.',this)">📋 Kopieren</button>
+        </div>
+      </div>
+        <div class="f" id="f_pp">
         <label for="u_pp">
           <span class="de-txt">Reisepassnummer (freiwillig)</span>
           <span class="en-txt">Passport Number (optional)</span>
@@ -545,7 +681,7 @@ function buildTourSteps(){
   list.push({
     box:"f_port",inp:"u5",de:"1. Airline wählen",en:"1. Select airline"
   });
-   if(reqPnr){
+  if(reqPnr){
     list.push({
       box:"f_pnr",inp:"u3",
       de:"Buchungscode eingeben",en:"Enter booking code"
@@ -772,7 +908,7 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
   h.style.gap="3px";h.style.marginBottom="7px";
   h.style.borderBottom="1.5px solid #d4af37";
   h.style.paddingBottom="6px";
-const leftH=doc.createElement("div");
+   const leftH=doc.createElement("div");
   leftH.style.display="flex";leftH.style.alignItems="center";
   leftH.style.gap="4px";leftH.style.minWidth="0";
   leftH.innerHTML=
@@ -1033,9 +1169,3 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
-
-
-  
-
-
-  
