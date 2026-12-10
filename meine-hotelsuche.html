@@ -70,7 +70,7 @@ body{
   min-height:60px;margin:0 auto;box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
   color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
-  padding:14px 20px;font-size:1.02rem;font-weight:900;
+  padding:14px 20px;font-size:.86rem;font-weight:900;
   cursor:pointer;text-align:center;font-family:inherit;
   box-shadow:0 10px 26px rgba(2,132,199,.6);
   touch-action:manipulation;user-select:none
@@ -98,7 +98,7 @@ body{
   .w-logo-box{width:136px;height:76px}
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
-  .wing-start-btn{font-size:.9rem;padding:12px 10px}
+  .wing-start-btn{font-size:.74rem;padding:12px 10px}
 }
 .hdr{
   display:flex;justify-content:space-between;align-items:center;
@@ -468,7 +468,7 @@ input,select{
       <input type="hidden" name="ss" id="b_ss">
       <input type="hidden" name="ssne" id="b_ssne">
       <input type="hidden" name="ssne_untouched" id="b_ssu">
-      <input type="hidden" name="dest_id" id="b_did" disabled>
+ <input type="hidden" name="dest_id" id="b_did" disabled>
       <input type="hidden" name="dest_type" id="b_dty" disabled>
       <input type="hidden" name="checkin" id="b_ci">
       <input type="hidden" name="checkout" id="b_co">
@@ -516,7 +516,7 @@ input,select{
     <a id="h8" href="#" target="_blank"
       class="btn b8 off" onclick="return checkAirbnbGo()">Airbnb</a>
   </div>
-<div class="hint" id="hintBox">
+  <div class="hint" id="hintBox">
     <div>
       <span class="hint-tit">ℹ️ Wichtiger Hinweis zur Hotelsuche:</span>
       Leider übernehmen
@@ -582,7 +582,7 @@ var AG_DB="seevetal:71402;bangkok:9395;mailand:4894;milan:4894;"+
   "manila:15644;cebu:4001;cebu city:4001;dumaguete:14925;"+
   "pagadian:85509;phuket:16056;singapur:4064;singapore:4064;"+
   "tokio:5085;tokyo:5085;london:233;new york:318";
-var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
+  var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "palermo:-123798;berlin:-1746443;hamburg:-1785434;"+
   "muenchen:-1829149;munich:-1829149;frankfurt:-1771148;"+
   "frankfurt am main:-1771148;koeln:-1810561;cologne:-1810561;"+
@@ -640,7 +640,7 @@ function applyLang(){
   $("navBkg").textContent=e
     ?"\u2708\uFE0F My Current Bookings \u27A1\uFE0F"
     :"\u2708\uFE0F Meine aktuellen Buchungen \u27A1\uFE0F";
-$("c1Tit").textContent=e
+  $("c1Tit").textContent=e
     ?"\uD83D\uDCCD Destination & Travel Dates"
     :"\uD83D\uDCCD Zielort & Reisedaten";
   $("lblCity").textContent=e
@@ -691,9 +691,10 @@ $("c1Tit").textContent=e
   $("h2").textContent="Expedia Hotels";
   $("h3").textContent="Momondo";
   $("h8").textContent="Airbnb";
-  var tMsg=e
-    ?"Please urgently read the instructions below in this search \u00A0\u2022\u00A0"
-    :"Beachten Sie dringend die unten stehenden Hinweise in dieser Suche \u00A0\u2022\u00A0";
+var tMsg=e
+    ?"Please urgently read the instructions below \u00A0\u2022\u00A0"
+    :"Beachten Sie dringend die unten stehenden Hinweise "+
+      "in dieser Suche \u00A0\u2022\u00A0";
   document.querySelectorAll(".agTick,.trTick").forEach(function(el){
     el.textContent=tMsg;
   });
@@ -705,7 +706,7 @@ $("c1Tit").textContent=e
     ?"\u2139\uFE0F Important Note on Hotel Search:"
     :"\u2139\uFE0F Wichtiger Hinweis zur Hotelsuche:";
   wrap.appendChild(b1);
-   if(e){
+  if(e){
     wrap.appendChild(document.createTextNode(
       "Unfortunately, "
     ));
@@ -791,7 +792,9 @@ function playBgm(){
   var Ctx=window.AudioContext||window.webkitAudioContext;
   if(!Ctx)return;
   if(!audioCtx)audioCtx=new Ctx();
-  if(audioCtx.state==="suspended")audioCtx.resume().catch(function(){});
+  if(audioCtx.state==="suspended"){
+    audioCtx.resume().catch(function(){});
+  }
   if(audioBuf){playWebAudioBuffer(audioBuf);return;}
   fetch("musik.mp3")
     .then(function(r){return r.arrayBuffer();})
@@ -809,8 +812,14 @@ function toggleBgm(){
   if(bgmOn){stopBgm();}else{playBgm();}
 }
 function hardKillAudio(){
-  if(audioSrcNode){try{audioSrcNode.stop();}catch(e){}audioSrcNode=null;}
-  if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
+  if(audioSrcNode){
+    try{audioSrcNode.stop();}catch(e){}
+    audioSrcNode=null;
+  }
+  if(audioCtx){
+    try{audioCtx.close();}catch(e){}
+    audioCtx=null;
+  }
   bgmOn=false;updBgmBtn();
 }
 function handleAppHide(){
@@ -863,7 +872,7 @@ function upd(){
     rmBox.classList.remove("req");
     rmBox.classList.remove("ab-ok");
   }
-   var aid=getAid(city),bid=getBid(city),tid=getTid(city);
+  var aid=getAid(city),bid=getBid(city),tid=getTid(city);
   $("f4").action=P+H_BK+"/searchresults.html";
   document.querySelectorAll(".htl").forEach(function(el){
     el.classList.toggle("off",ab);
@@ -878,7 +887,8 @@ function upd(){
     $("info").style.color="#991b1b";
     $("info").textContent=e
       ?"\uD83D\uDD34 Please choose Private Room or Entire Place first!"
-      :"\uD83D\uDD34 Bitte zuerst Zimmer oder Gesamte Unterkunft ausw\u00e4hlen!";
+      :"\uD83D\uDD34 Bitte zuerst Zimmer oder Gesamte "+
+        "Unterkunft ausw\u00e4hlen!";
   }else if(ci&&co&&!bad){
     var dA=new Date(ci+"T12:00:00"),dB=new Date(co+"T12:00:00");
     var n=Math.max(1,Math.round((dB-dA)/86400000));
@@ -1090,5 +1100,6 @@ if("serviceWorker" in navigator){
 </html>
 
 
-
   
+
+      
