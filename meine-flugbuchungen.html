@@ -234,10 +234,6 @@ body.has-focus .focus-backdrop{display:block}
   height:48px !important;font-size:1.15rem !important;
   padding:0 12px !important;border:2px solid #0284c7 !important
 }
-.f.is-focused .cpbtn{
-  height:48px !important;font-size:.95rem !important;
-  padding:0 14px !important
-}
 .focus-done-btn{
   display:none;margin-top:12px;width:100%;height:44px;
   background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);
@@ -253,19 +249,6 @@ body.has-focus .focus-backdrop{display:block}
 .f.next-req input,.f.next-req select{
   border:2px solid #f59e0b;background:#fffbeb;
   color:#78350f;animation:nextReqGlow 1.1s infinite ease-in-out
-}
-.f.next-req .cpbtn{
-  background:#fef3c7;border-color:#f59e0b;color:#92400e
-}
-.cpbtn{
-  height:27px;padding:0 8px;background:#e0f2fe;
-  color:#0369a1;border:1px solid #7dd3fc;border-radius:6px;
-  font-weight:bold;cursor:pointer;white-space:nowrap;
-  font-size:.74rem;transition:background .2s,color .2s;flex-shrink:0
-}
-.cpbtn:hover{background:#bae6fd}
-.cpbtn.ok,.cpbtn.ok:hover{
-  background:#16a34a;color:#fff;border-color:#15803d
 }
 .timer-box{
   background:linear-gradient(135deg,#0f2942 0%,#1e3a8a 100%);
@@ -478,8 +461,8 @@ body.dock-mode #dockPane{display:block}
           font-size="17" letter-spacing="1">TALAVO</text>
       </svg>
       <span>Meine Flugbuchungen!</span>
-    </h2>  
-  <p>
+    </h2>
+   <p>
       Verwalte deine Buchungscodes und Check-in Links entspannt mit Musik.
       <span class="w-sub-en">
         Manage your booking codes and check-in links with relaxing music.
@@ -557,8 +540,8 @@ body.dock-mode #dockPane{display:block}
             <span class="de-txt">Airline oder Buchungsportal wählen</span>
             <span class="en-txt">Select Airline or Booking Portal</span>
           </label>
-          <select id="u5">
-            <option value="" id="optNone">
+          <select id="u5" autocomplete="off">
+            <option value="" id="optNone" selected>
               -- Bitte Airline / Portal wählen --
             </option>
             <option value="tk|pnr_ln|https://turkishairlines.com">
@@ -635,8 +618,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="text" id="u3" placeholder="z.B. ABC123">
-            <button type="button" class="cpbtn" id="cpPnr"
-              onclick="cp('u3','PNR',this)">📋 Kopieren</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -648,8 +629,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="text" id="u_fn" placeholder="z.B. MAX">
-            <button type="button" class="cpbtn" id="cpFn"
-              onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -661,8 +640,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="text" id="u6" placeholder="z.B. MUSTERMANN">
-            <button type="button" class="cpbtn" id="cpLn"
-              onclick="cp('u6','Nachname',this)">📋 Kopieren</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -674,8 +651,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="email" id="u4" placeholder="name@beispiel.de">
-            <button type="button" class="cpbtn" id="cpMail"
-              onclick="cp('u4','E-Mail',this)">📋 Kopieren</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -700,8 +675,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="text" id="u_tknr" placeholder="235-1234567890">
-            <button type="button" class="cpbtn" id="cpTk"
-              onclick="cp('u_tknr','Ticket-Nr.',this)">📋</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -713,8 +686,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="text" id="u_pp" placeholder="C01X00T47">
-            <button type="button" class="cpbtn" id="cpPp"
-              onclick="cp('u_pp','Pass-Nr.',this)">📋</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -726,8 +697,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="text" id="u_bag1" placeholder="z.B. 8 kg">
-            <button type="button" class="cpbtn" id="cpBag1"
-              onclick="cp('u_bag1','Handgepäck',this)">📋</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -739,8 +708,6 @@ body.dock-mode #dockPane{display:block}
           </label>
           <div class="inrow">
             <input type="text" id="u_bag2" placeholder="z.B. 23 kg">
-            <button type="button" class="cpbtn" id="cpBag2"
-              onclick="cp('u_bag2','Aufgabegepäck',this)">📋</button>
           </div>
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
@@ -765,8 +732,8 @@ body.dock-mode #dockPane{display:block}
           🔍 Gepäckregeln auf Airline-Seite
         </button>
       </div>
-    </div>
-   <div class="timer-box" id="timerBox">
+      </div>
+       <div class="timer-box" id="timerBox">
       <div style="font-size:.74rem;font-weight:bold;color:#e0f2fe">
         <span class="de-txt">⏱️ Live-Reise-Countdown</span>
         <span class="en-txt">⏱️ Live Travel Countdown</span>
@@ -810,23 +777,19 @@ body.dock-mode #dockPane{display:block}
     <span class="de-txt">
       <strong>ℹ️ Hinweis:</strong> Rot markierte Felder sind Pflicht.
       Tippe ein Feld an, um es groß im Vordergrund auszufüllen.
-      Gepäckwerte sind Standard-Richtwerte und hängen vom gebuchten Tarif ab.
+      Alle Eingaben erscheinen automatisch live auf deinem Spickzettel.
     </span>
     <span class="en-txt">
       <strong>ℹ️ Note:</strong> Red fields are required. Tap any field
-      to enlarge it in the foreground for easy typing. Baggage limits are
-      standard estimates depending on your fare.
+      to enlarge it in the foreground. All entries appear live on your
+      sticky note automatically.
     </span>
   </div>
 </div>
 <script>
 const keys="u5;u3;u_fn;u6;u4;u_tknr;u_pp;u_bag1;u_bag2;u_dep".split(";");
+const dataKeys="u3;u_fn;u6;u4;u_tknr;u_pp;u_bag1;u_bag2;u_dep".split(";");
 const upKeys="u3;u_fn;u6;u_pp".split(";");
-const cpIds="cpPnr;cpFn;cpLn;cpMail;cpTk;cpPp;cpBag1;cpBag2".split(";");
-const inpToCp={
-  u3:"cpPnr",u_fn:"cpFn",u6:"cpLn",u4:"cpMail",
-  u_tknr:"cpTk",u_pp:"cpPp",u_bag1:"cpBag1",u_bag2:"cpBag2"
-};
 const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
 let ci=0,bgmOn=false,navInProgress=false;
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
@@ -884,6 +847,14 @@ function markNav(){
   navInProgress=true;
   try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
 }
+function resetAirlineSelection(){
+  const sel=byId("u5");
+  if(sel){
+    sel.selectedIndex=0;
+    sel.value="";
+  }
+  try{sessionStorage.removeItem("talavo_active_airline");}catch(e){}
+}
 function closeFieldFocus(){
   document.body.classList.remove("has-focus");
   document.querySelectorAll(".f.is-focused").forEach(function(el){
@@ -912,11 +883,9 @@ function applyAirlineBagDefaults(code){
   const b1=byId("u_bag1"),b2=byId("u_bag2");
   if(b1&&!b1.dataset.custom){
     b1.value=parts.shift()||"";
-    resetSingleCpBtn("u_bag1");
   }
   if(b2&&!b2.dataset.custom){
     b2.value=parts.shift()||"";
-    resetSingleCpBtn("u_bag2");
   }
 }
 function openBagRules(){
@@ -1035,16 +1004,6 @@ function onTourInput(inpId){
     else{renderCurrentStep(false);}
   },850);
 }
-function onTourCopy(inpId){
-  if(!tourActive)return;
-  if(tourPauseT)clearTimeout(tourPauseT);
-  if(tourSkipT)clearTimeout(tourSkipT);
-  tourSteps=buildTourSteps();
-  const st=tourSteps.slice(tourIdx,tourIdx+1).shift();
-  if(st&&st.inp===inpId){
-    tourIdx++;renderCurrentStep(false);
-  }
-}
 function updBgmLabel(){
   const b=byId("mbtn");
   if(b){
@@ -1107,28 +1066,6 @@ function skipPortal(){
   if(w)w.style.display="none";
   if(c)c.checked=true;
   bgmOn=false;updBgmLabel();
-}
-function resetSingleCpBtn(inpId){
-  const desc=Object.getOwnPropertyDescriptor(inpToCp,inpId);
-  if(!desc)return;
-  const b=byId(desc.value);
-  if(b){
-    b.classList.remove("ok");
-    b.textContent=isEn()?"📋 Copy":"📋 Kopieren";
-  }
-}
-function refreshCpBtnTexts(){
-  const smallIds="cpTk;cpPp;cpBag1;cpBag2".split(";");
-  cpIds.forEach(function(cid){
-    const b=byId(cid);
-    if(!b)return;
-    const isSmall=smallIds.includes(cid);
-    if(b.classList.contains("ok")){
-      b.textContent=isSmall?"✅":(isEn()?"✅ Copied":"✅ Kopiert");
-    }else{
-      b.textContent=isSmall?"📋":(isEn()?"📋 Copy":"📋 Kopieren");
-    }
-  });
 }
 function pad2(n){return n<10?"0"+n:""+n;}
 function fmtDiff(ms){
@@ -1200,7 +1137,7 @@ function setLang(l){
     ?"-- Please select Airline / Portal --"
     :"-- Bitte Airline / Portal wählen --";
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
-  refreshCpBtnTexts();sv();updClock();
+  sv();updClock();syncLiveNote();
   if(tourActive)renderCurrentStep(false);
   setTimeout(updBgmLabel,10);
 }
@@ -1212,32 +1149,6 @@ function normCaps(){
       if(el.value!==up)el.value=up;
     }
   });
-}
-function cp(id,label,btn){
-  normCaps();
-  const el=byId(id),val=el.value.trim();
-  if(!val){
-    byId("ts").textContent=isEn()
-      ?"⚠️ Please enter "+label+" first!"
-      :"⚠️ Bitte zuerst "+label+" eintragen!";
-    byId("ts").style.display="block";return;
-  }
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(val).catch(function(){});
-  }else{
-    el.select();try{document.execCommand("copy");}catch(e){}
-  }
-  const smallIds="cpTk;cpPp;cpBag1;cpBag2".split(";");
-  if(btn){
-    btn.classList.add("ok");
-    const isSmall=btn.id&&smallIds.includes(btn.id);
-    btn.textContent=isSmall?"✅":(isEn()?"✅ Copied":"✅ Kopiert");
-  }
-  byId("ts").textContent=isEn()
-    ?"✅ "+label+" ("+val+") copied!"
-    :"✅ "+label+" ("+val+") kopiert!";
-  byId("ts").style.display="block";
-  onTourCopy(id);
 }
 function openAirlineTab(url){
   if(!url)return;
@@ -1258,6 +1169,13 @@ function openAirlineTab(url){
     ",top=0,resizable=yes,scrollbars=yes,location=yes";
   const aWin=window.open(url,"talavoAirRight_"+Date.now(),winOpts);
   if(aWin)airWinRef=aWin;
+}
+function formatDepForNote(raw){
+  if(!raw)return"";
+  const d=new Date(raw);
+  if(isNaN(d.getTime()))return raw;
+  return pad2(d.getDate())+"."+pad2(d.getMonth()+1)+"."+
+    d.getFullYear()+" • "+pad2(d.getHours())+":"+pad2(d.getMinutes());
 }
 function renderNoteInContainer(
   boxTarget,doc,stepList,items,withClose,airUrl
@@ -1285,7 +1203,7 @@ function renderNoteInContainer(
     'white-space:nowrap">'+
     (isEn()?"Note":"Spickzettel")+'</span>';
   h.appendChild(leftH);
-  const rightH=doc.createElement("div");
+   const rightH=doc.createElement("div");
   rightH.style.display="flex";rightH.style.alignItems="center";
   rightH.style.gap="3px";rightH.style.flexShrink="0";
   const mBtn=doc.createElement("button");
@@ -1333,54 +1251,28 @@ function renderNoteInContainer(
     });
     boxTarget.appendChild(box);
   }
-   const logoBadge=
-    '<svg viewBox="0 0 90 36" width="42" height="17" '+
-    'style="display:block;border-radius:2px">'+
-    '<rect width="90" height="36" fill="#0a2a5e"/>'+
-    '<polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>'+
-    '<text x="45" y="24" text-anchor="middle" fill="#fff" '+
-    'font-family="Arial Black,Impact,sans-serif" font-weight="900" '+
-    'font-size="17" letter-spacing="1">TALAVO</text></svg>';
   items.forEach(function(it){
     const p=it.split("|"),lbl=p.shift(),id=p.join("");
     let val=byId(id).value.trim();
     if(upKeys.includes(id))val=val.toUpperCase();
+    if(id==="u_dep"&&val)val=formatDepForNote(val);
     if(val){
       const row=doc.createElement("div");
-      row.style.display="flex";
-      row.style.justifyContent="space-between";
-      row.style.alignItems="center";
       row.style.background="rgba(255,255,255,0.96)";
       row.style.border="1px solid #d4af37";
-      row.style.padding="4px 6px";
+      row.style.padding="5px 7px";
       row.style.borderRadius="6px";
       row.style.marginBottom="5px";
-      const txt=doc.createElement("div");
-      txt.style.minWidth="0";txt.style.paddingRight="4px";
       const d1=doc.createElement("div");
       d1.style.fontSize="8.5px";d1.style.color="#0369a1";
       d1.style.fontWeight="bold";d1.style.lineHeight="1.1";
       d1.textContent=lbl;
       const d2=doc.createElement("div");
       d2.style.fontSize="12px";d2.style.fontWeight="bold";
-      d2.style.color="#0f172a";d2.style.lineHeight="1.2";
+      d2.style.color="#0f172a";d2.style.lineHeight="1.25";
       d2.style.wordBreak="break-all";
       d2.textContent=val;
-      txt.appendChild(d1);txt.appendChild(d2);
-      const btn=doc.createElement("button");
-      btn.innerHTML=logoBadge;btn.title=isEn()?"Copy":"Kopieren";
-      btn.style.background="#0a2a5e";
-      btn.style.color="#fff";btn.style.border="1px solid #d4af37";
-      btn.style.borderRadius="4px";btn.style.padding="2px 3px";
-      btn.style.cursor="pointer";btn.style.fontSize="11px";
-      btn.style.flexShrink="0";
-      btn.onclick=function(){
-        if(navigator.clipboard){
-          navigator.clipboard.writeText(val).catch(function(){});
-        }
-        btn.style.background="#16a34a";btn.textContent="✅";
-      };
-      row.appendChild(txt);row.appendChild(btn);
+      row.appendChild(d1);row.appendChild(d2);
       boxTarget.appendChild(row);
     }
   });
@@ -1416,12 +1308,27 @@ function renderNoteInContainer(
     boxTarget.appendChild(navBox);
   }
 }
-function openSideBySide(){
-  sv();finishTour();closeFieldFocus();
+function syncLiveNote(){
   const rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
   const code=parts.shift()||"";
   parts.shift();
+  const url=parts.join("|");
+  const stepTxt=code?Object.getOwnPropertyDescriptor(guides,code):null;
+  const stepList=(stepTxt?stepTxt.value:"").split("|");
+  const items=(
+    "PNR|u3;Vorname|u_fn;Nachname|u6;E-Mail|u4;Ticket-Nr.|u_tknr;"+
+    "Pass-Nr.|u_pp;Handgepäck|u_bag1;Gepäck|u_bag2;Abflug|u_dep"
+  ).split(";");
+  renderNoteInContainer(
+    byId("dockPane"),document,stepList,items,true,url
+  );
+}
+function openSideBySide(){
+  sv();finishTour();closeFieldFocus();
+  const rawVal=byId("u5").value||"";
+  const parts=rawVal.split("|");
+  parts.shift();parts.shift();
   const url=parts.join("|");
   if(!url){
     byId("ts").textContent=isEn()
@@ -1430,15 +1337,7 @@ function openSideBySide(){
     byId("ts").style.display="block";
     return;
   }
-  const stepTxt=code?Object.getOwnPropertyDescriptor(guides,code):null;
-  const stepList=(stepTxt?stepTxt.value:"").split("|");
-  const items=(
-    "PNR|u3;Vorname|u_fn;Nachname|u6;E-Mail|u4;"+
-    "Ticket-Nr.|u_tknr;Pass-Nr.|u_pp;Handgepäck|u_bag1;Gepäck|u_bag2"
-  ).split(";");
-  renderNoteInContainer(
-    byId("dockPane"),document,stepList,items,true,url
-  );
+  syncLiveNote();
   document.body.classList.add("dock-mode");
   if(window.innerWidth<=820){
     byId("ts").textContent=isEn()
@@ -1458,7 +1357,7 @@ function sv(){
   const e=isEn();
   const rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
-  const code=parts.shift()||"";
+  parts.shift();
   const mode=parts.shift()||"";
   const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
   const reqFn=(mode==="pnr_fn_ln");
@@ -1484,10 +1383,14 @@ function sv(){
     ?"🔴 Required: Log in with your booking email on the portal"
     :"🔴 Benötigt: Login mit deiner Buchungs-E-Mail beim Portal";
   const d={};
-  keys.forEach(function(k){
+  dataKeys.forEach(function(k){
     Object.defineProperty(d,k,{value:byId(k).value,enumerable:true});
   });
-  try{localStorage.setItem("rk_upg",JSON.stringify(d));}catch(err){}
+  try{
+    localStorage.setItem("rk_upg",JSON.stringify(d));
+    if(rawVal)sessionStorage.setItem("talavo_active_airline",rawVal);
+    else sessionStorage.removeItem("talavo_active_airline");
+  }catch(err){}
 }
 function hardKillAudio(){
   if(audioSrcNode){
@@ -1503,6 +1406,7 @@ function hardKillAudio(){
 function handleAppHide(){
   hardKillAudio();
   if(!navInProgress){
+    resetAirlineSelection();
     try{
       sessionStorage.removeItem("pab_ok");
       localStorage.removeItem("pab_ok");
@@ -1517,19 +1421,26 @@ document.addEventListener("visibilitychange",function(){
 });
 function restoreState(){
   let bgmPref="on";
+  resetAirlineSelection();
   try{
     const raw=localStorage.getItem("rk_upg");
     if(raw){
       const d=JSON.parse(raw);
-      keys.forEach(function(k){
+      dataKeys.forEach(function(k){
         const desc=Object.getOwnPropertyDescriptor(d,k);
         if(desc&&desc.value!==undefined)byId(k).value=desc.value;
       });
     }
+    const wasNav=sessionStorage.getItem("talavo_nav");
+    const sessAir=sessionStorage.getItem("talavo_active_airline");
+    if(wasNav==="1"&&sessAir){
+      byId("u5").value=sessAir;
+    }
+    sessionStorage.removeItem("talavo_nav");
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
   }catch(e){}
-  refreshCpBtnTexts();sv();updClock();
+  sv();updClock();syncLiveNote();
   if(bgmPref==="off"){skipPortal();startFieldTour();}
   setInterval(updClock,1000);
 }
@@ -1537,8 +1448,8 @@ bindFieldFocus();
 keys.forEach(function(k){
   byId(k).addEventListener("input",function(){
     if(k==="u_bag1"||k==="u_bag2")byId(k).dataset.custom="1";
-    if(k!=="u5")resetSingleCpBtn(k);
-    sv();updClock();if(k!=="u5")onTourInput(k);
+    sv();updClock();syncLiveNote();
+    if(k!=="u5")onTourInput(k);
   });
   byId(k).addEventListener("change",function(){
     if(k==="u5"){
@@ -1546,7 +1457,7 @@ keys.forEach(function(k){
       const code=raw.split("|").shift()||"";
       applyAirlineBagDefaults(code);
     }
-    sv();updClock();
+    sv();updClock();syncLiveNote();
     if(k==="u5"&&tourActive){
       if(byId("u5").value!=="")tourIdx=1;
       else tourIdx=0;
@@ -1561,11 +1472,3 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
-
-
-
-  
-
-
-
-  
