@@ -96,6 +96,8 @@ body{
   text-shadow:0 1px 6px rgba(0,0,0,.85)
 }
 .w-sub-en{
+  display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px
+}
 .wing-start-btn{
   position:relative;overflow:hidden;display:flex;
   align-items:center;justify-content:center;gap:10px;
@@ -308,15 +310,6 @@ body.dock-mode{
   padding-left:233px;background:#071930
 }
 body.dock-mode #dockPane{display:block}
-@media(max-width:820px){
-  body.dock-mode{padding-left:12px}
-  body.dock-mode #dockPane{
-    width:100%;max-width:100vw;border-right:none;
-    padding:14px;z-index:3000
-  }
-  #dockPane div{font-size:15px !important}
-  #dockPane button{padding:7px 11px !important;font-size:13px !important}
-}
 @media(max-width:600px){
   .welcome{padding:12px}
   .w-stage{padding:16px 14px}
@@ -346,7 +339,7 @@ body.dock-mode #dockPane{display:block}
         <text x="180" y="116" text-anchor="middle" fill="#fff"
           font-family="Arial Black,Impact,sans-serif" font-weight="900"
           font-size="68" letter-spacing="2">TALAVO</text>
-        <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+   <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
           font-family="sans-serif" font-weight="bold" font-size="16">
           <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
           <tspan class="svg-en">Find your Hotel / Flight</tspan>
@@ -394,7 +387,7 @@ body.dock-mode #dockPane{display:block}
     <span class="de-txt">TALAVO Meine Flugbuchungen &amp; Check-in</span>
     <span class="en-txt">TALAVO My Flight Bookings &amp; Check-in</span>
   </h1>
- <div class="cp">
+  <div class="cp">
     <div class="seg" id="dt">07.12.2026 • 15:42:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
       <span class="de-txt">✈️ Flugsuche ➡️</span>
@@ -457,7 +450,7 @@ body.dock-mode #dockPane{display:block}
           <option value="ek|pnr_ln|https://emirates.com">
             Emirates
           </option>
-          <option value="sq|pnr_ln|https://singaporeair.com">
+<option value="sq|pnr_ln|https://singaporeair.com">
             Singapore Airlines
           </option>
           <option value="tg|pnr_ln|https://thaiairways.com">
@@ -573,7 +566,7 @@ body.dock-mode #dockPane{display:block}
             onclick="cp('u_tknr','Ticket-Nr.',this)">📋 Kopieren</button>
         </div>
       </div>
-      <div class="f" id="f_pp">
+        <div class="f" id="f_pp">
         <label for="u_pp">
           <span class="de-txt">Reisepassnummer (freiwillig)</span>
           <span class="en-txt">Passport Number (optional)</span>
@@ -915,7 +908,7 @@ function renderNoteInContainer(boxTarget,doc,stepList,items,withClose){
   h.style.gap="3px";h.style.marginBottom="7px";
   h.style.borderBottom="1.5px solid #d4af37";
   h.style.paddingBottom="6px";
-  const leftH=doc.createElement("div");
+   const leftH=doc.createElement("div");
   leftH.style.display="flex";leftH.style.alignItems="center";
   leftH.style.gap="4px";leftH.style.minWidth="0";
   leftH.innerHTML=
@@ -1176,25 +1169,3 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
-
-  
-
-
-  
-
-
-
-  
-
-
-  
-
-  
-
-
-  
-
-
-  
-  display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px
-}
