@@ -168,68 +168,143 @@ body{
 .card{
   position:relative;box-sizing:border-box;
   border:1px solid #93c5fd;border-radius:11px;
-  padding:8px 14px;background:#fff;
+  padding:8px 12px;background:#fff;
   box-shadow:0 4px 12px rgba(3,105,161,.08);
   display:flex;flex-direction:column;
   justify-content:space-between;min-height:0;overflow:visible
 }
 .ct{
-  font-weight:bold;font-size:.96rem;color:var(--d);
-  border-bottom:2px solid #e0f2fe;padding-bottom:4px;
+  font-weight:bold;font-size:.92rem;color:var(--d);
+  border-bottom:2px solid #e0f2fe;padding-bottom:3px;
   margin-bottom:5px
 }
+.fgrid{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px 8px
+}
+.fgrid .f.full{grid-column:1 / -1}
+@media(max-width:520px){
+  .fgrid{grid-template-columns:1fr}
+}
 .f{
-  position:relative;margin-bottom:4px;
-  display:flex;flex-direction:column
+  position:relative;margin-bottom:0;
+  display:flex;flex-direction:column;
+  background:#f8fafc;border:1px solid #e2e8f0;
+  border-radius:7px;padding:4px 7px;
+  transition:transform .2s,box-shadow .2s
 }
-.f:last-child{margin-bottom:0}
 label{
-  font-weight:bold;font-size:.77rem;margin-bottom:2px;
-  color:#64748b;transition:color .2s
+  font-weight:bold;font-size:.71rem;margin-bottom:2px;
+  color:#475569;transition:color .2s
 }
+.f.req{border-color:#fca5a5;background:#fef2f2}
 .f.req label{color:#b91c1c}
-.inrow{display:flex;gap:8px;align-items:center}
+.inrow{display:flex;gap:5px;align-items:center}
 input,select{
-  height:31px;padding:0 10px;border:1px solid #cbd5e1;
-  border-radius:7px;box-sizing:border-box;font-size:.87rem;
-  background:#f8fafc;color:#475569;width:100%;
+  height:27px;padding:0 7px;border:1px solid #cbd5e1;
+  border-radius:6px;box-sizing:border-box;font-size:.82rem;
+  background:#fff;color:#0f172a;width:100%;font-weight:bold;
   transition:background .25s,border-color .25s,box-shadow .25s
 }
 select{
-  border-color:#93c5fd;color:var(--t);font-weight:bold;
-  cursor:pointer
+  border-color:#93c5fd;color:var(--t);cursor:pointer
 }
 .f.req input{
-  border:2px solid #dc2626;background:#fef2f2;
-  color:#7f1d1d;font-weight:bold
+  border:1.5px solid #dc2626;background:#fff;
+  color:#7f1d1d
 }
+.focus-backdrop{
+  display:none;position:fixed;inset:0;z-index:2800;
+  background:rgba(7,25,48,.78);backdrop-filter:blur(2px)
+}
+body.has-focus .focus-backdrop{display:block}
+.f.is-focused{
+  position:fixed !important;left:50% !important;top:38% !important;
+  transform:translate(-50%,-50%) !important;
+  width:92vw !important;max-width:460px !important;
+  z-index:2900 !important;padding:16px !important;
+  background:#fff !important;border:3px solid #0284c7 !important;
+  border-radius:16px !important;
+  box-shadow:0 22px 50px rgba(0,0,0,.65) !important
+}
+.f.is-focused label{
+  font-size:1rem !important;color:#0f2942 !important;
+  margin-bottom:8px !important
+}
+.f.is-focused input,.f.is-focused select{
+  height:48px !important;font-size:1.15rem !important;
+  padding:0 12px !important;border:2px solid #0284c7 !important
+}
+.f.is-focused .cpbtn{
+  height:48px !important;font-size:.95rem !important;
+  padding:0 14px !important
+}
+.focus-done-btn{
+  display:none;margin-top:12px;width:100%;height:44px;
+  background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);
+  color:#fff;border:none;border-radius:10px;
+  font-size:1rem;font-weight:900;cursor:pointer
+}
+.f.is-focused .focus-done-btn{display:block}
 @keyframes nextReqGlow{
   0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.45)}
   50%{box-shadow:0 0 0 5px rgba(245,158,11,.95)}
 }
 .f.next-req label{color:#b45309}
 .f.next-req input,.f.next-req select{
-  border:2.5px solid #f59e0b;background:#fffbeb;
+  border:2px solid #f59e0b;background:#fffbeb;
   color:#78350f;animation:nextReqGlow 1.1s infinite ease-in-out
 }
 .f.next-req .cpbtn{
   background:#fef3c7;border-color:#f59e0b;color:#92400e
 }
 .cpbtn{
-  height:31px;padding:0 11px;background:#e0f2fe;
-  color:#0369a1;border:1px solid #7dd3fc;border-radius:7px;
+  height:27px;padding:0 8px;background:#e0f2fe;
+  color:#0369a1;border:1px solid #7dd3fc;border-radius:6px;
   font-weight:bold;cursor:pointer;white-space:nowrap;
-  font-size:.78rem;transition:background .2s,color .2s
+  font-size:.74rem;transition:background .2s,color .2s;flex-shrink:0
 }
 .cpbtn:hover{background:#bae6fd}
 .cpbtn.ok,.cpbtn.ok:hover{
   background:#16a34a;color:#fff;border-color:#15803d
 }
+.timer-box{
+  background:linear-gradient(135deg,#0f2942 0%,#1e3a8a 100%);
+  color:#fff;border:2px solid #38bdf8;border-radius:9px;
+  padding:7px 10px;margin-top:6px;
+  box-shadow:0 4px 12px rgba(15,41,66,.2)
+}
+.timer-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  margin-top:4px
+}
+.t-cell{
+  background:rgba(255,255,255,.1);border:1px solid rgba(125,211,252,.35);
+  border-radius:6px;padding:4px 7px
+}
+.t-lbl{
+  font-size:.66rem;color:#bae6fd;font-weight:bold;
+  text-transform:uppercase
+}
+.t-val{
+  font-size:.82rem;color:#fde047;font-weight:900;
+  margin-top:1px
+}
+.t-val.ready{color:#4ade80}
+.bag-note{
+  font-size:.7rem;color:#0369a1;font-weight:bold;
+  margin-top:4px;display:flex;justify-content:space-between;
+  align-items:center;gap:6px;flex-wrap:wrap
+}
+.bag-link{
+  color:#1d4ed8;text-decoration:underline;cursor:pointer;
+  background:none;border:none;padding:0;font-size:.7rem;
+  font-weight:bold
+}
 .bn{
   background:#eff6ff;border:1px solid #93c5fd;
   border-left:5px solid #0284c7;border-radius:7px;
-  padding:7px 11px;color:#1e3a8a;font-weight:bold;
-  font-size:.82rem;margin-top:6px
+  padding:5px 9px;color:#1e3a8a;font-weight:bold;
+  font-size:.76rem;margin-top:6px
 }
 @keyframes pulseHint{
   0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
@@ -271,30 +346,30 @@ select{
 .bb{
   width:100%;box-sizing:border-box;flex-shrink:0;
   border:1px solid #93c5fd;background:#fff;
-  border-radius:11px;padding:9px 14px;
+  border-radius:11px;padding:7px 14px;
   box-shadow:0 4px 12px rgba(3,105,161,.08)
 }
-.acts{display:grid;grid-template-columns:1fr;gap:10px}
+.acts{display:grid;grid-template-columns:1fr;gap:8px}
 .abtn{
   position:relative;display:flex;align-items:center;
-  justify-content:center;height:40px;border-radius:8px;
-  font-weight:bold;font-size:.92rem;text-decoration:none;
+  justify-content:center;height:38px;border-radius:8px;
+  font-weight:bold;font-size:.9rem;text-decoration:none;
   border:none;cursor:pointer;color:#fff;
   text-align:center;padding:0 14px;
   background:linear-gradient(135deg,#0369a1 0%,#1d4ed8 100%)
 }
 .abtn:hover{filter:brightness(1.07)}
 #ts{
-  display:none;margin-top:6px;padding:4px 10px;
+  display:none;margin-top:5px;padding:4px 10px;
   background:#dcfce7;border:1px solid #86efac;color:#166534;
-  border-radius:7px;font-weight:bold;font-size:.8rem
+  border-radius:7px;font-weight:bold;font-size:.78rem
 }
 .hintbox{
-  margin-top:8px;min-height:96px;display:flex;
+  margin-top:6px;min-height:54px;display:flex;
   align-items:center;background:#0f2942;color:#f8fafc;
-  border:3px solid #991b1b;border-left:7px solid #dc2626;
-  border-radius:8px;padding:14px 18px;font-size:.96rem;
-  line-height:1.45;box-sizing:border-box;
+  border:2px solid #991b1b;border-left:6px solid #dc2626;
+  border-radius:8px;padding:8px 14px;font-size:.84rem;
+  line-height:1.35;box-sizing:border-box;
   animation:pulseHint 2.2s infinite ease-in-out
 }
 .hintbox strong{color:#fde047}
@@ -363,12 +438,13 @@ body.dock-mode #dockPane{display:block}
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
   .wing-start-btn{font-size:.94rem;padding:12px 14px}
-  .hintbox{font-size:.86rem;min-height:86px;padding:12px 14px}
+  .hintbox{font-size:.82rem;min-height:54px;padding:8px 12px}
   .tour-bubble{font-size:.76rem;padding:4px 9px}
 }
 </style>
 </head>
 <body>
+<div class="focus-backdrop" id="focusBackdrop" onclick="closeFieldFocus()"></div>
 <div id="dockPane"></div>
 <input type="checkbox" id="enter-chk" class="state-inp">
 <input type="radio" name="lang" id="lang-de" class="state-inp" checked>
@@ -385,7 +461,7 @@ body.dock-mode #dockPane{display:block}
         <text x="180" y="116" text-anchor="middle" fill="#fff"
           font-family="Arial Black,Impact,sans-serif" font-weight="900"
           font-size="68" letter-spacing="2">TALAVO</text>
-   <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+        <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
           font-family="sans-serif" font-weight="bold" font-size="16">
           <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
           <tspan class="svg-en">Find your Hotel / Flight</tspan>
@@ -402,8 +478,8 @@ body.dock-mode #dockPane{display:block}
           font-size="17" letter-spacing="1">TALAVO</text>
       </svg>
       <span>Meine Flugbuchungen!</span>
-    </h2>
-    <p>
+    </h2>  
+  <p>
       Verwalte deine Buchungscodes und Check-in Links entspannt mit Musik.
       <span class="w-sub-en">
         Manage your booking codes and check-in links with relaxing music.
@@ -475,152 +551,134 @@ body.dock-mode #dockPane{display:block}
         <span class="de-txt">🎫 Airline &amp; Buchungsdaten</span>
         <span class="en-txt">🎫 Airline &amp; Booking Details</span>
       </div>
-      <div class="f" id="f_port">
-        <label for="u5" style="color:#1e3a8a">
-          <span class="de-txt">Airline oder Buchungsportal wählen</span>
-          <span class="en-txt">Select Airline or Booking Portal</span>
-        </label>
-        <select id="u5">
-          <option value="" id="optNone">
-            -- Bitte Airline / Portal wählen --
-          </option>
-          <option value="tk|pnr_ln|https://turkishairlines.com">
-            Turkish Airlines
-          </option>
-          <option value="lh|pnr_ln|https://lufthansa.com">
-            Lufthansa
-          </option>
-          <option value="qr|pnr_ln|https://qatarairways.com">
-            Qatar Airways
-          </option>
-          <option value="ek|pnr_ln|https://emirates.com">
-            Emirates
-          </option>
-          <option value="sq|pnr_ln|https://singaporeair.com">
-            Singapore Airlines
-          </option>
-          <option value="tg|pnr_ln|https://thaiairways.com">
-            Thai Airways
-          </option>
-          <option value="cx|pnr_ln|https://cathaypacific.com">
-            Cathay Pacific
-          </option>
-          <option value="pr|pnr_ln|https://philippineairlines.com">
-            Philippine Airlines
-          </option>
-          <option value="5j|pnr_ln|https://cebupacificair.com">
-            Cebu Pacific
-          </option>
-          <option value="tr|pnr_ln|https://flyscoot.com">
-            Scoot
-          </option>
-          <option value="pg|pnr_ln|https://bangkokair.com">
-            Bangkok Airways
-          </option>
-          <option value="vj|pnr_fn_ln|https://vietjetair.com">
-            VietJet Air
-          </option>
-          <option value="ak|mail_pnr|https://airasia.com">
-            AirAsia
-          </option>
-          <option value="gtg|mail_pnr|https://gotogate.de">
-            Gotogate
-          </option>
-          <option value="exp|mail_only|https://expedia.de">
-            Expedia
-          </option>
-          <option value="trp|mail_pnr|https://trip.com">
-            Trip.com
-          </option>
-          <option value="kwi|mail_only|https://kiwi.com">
-            Kiwi.com
-          </option>
-          <option value="sky|mail_only|https://skyscanner.de">
-            Skyscanner
-          </option>
-          <option value="kyk|mail_only|https://kayak.de">
-            Kayak
-          </option>
-          <option value="mom|mail_only|https://momondo.de">
-            Momondo
-          </option>
-          <option value="opo|mail_pnr|https://opodo.de">
-            Opodo
-          </option>
-        </select>
-      </div>
-      <div class="f" id="f_pnr">
-        <label for="u3">
-          <span class="de-txt">Buchungscode (PNR)</span>
-          <span class="en-txt">Booking Code (PNR)</span>
-        </label>
-        <div class="inrow">
-          <input type="text" id="u3" placeholder="z.B. ABC123">
-          <button type="button" class="cpbtn" id="cpPnr"
-            onclick="cp('u3','PNR',this)">📋 Kopieren</button>
+      <div class="fgrid">
+        <div class="f full" id="f_port">
+          <label for="u5" style="color:#1e3a8a">
+            <span class="de-txt">Airline oder Buchungsportal wählen</span>
+            <span class="en-txt">Select Airline or Booking Portal</span>
+          </label>
+          <select id="u5">
+            <option value="" id="optNone">
+              -- Bitte Airline / Portal wählen --
+            </option>
+            <option value="tk|pnr_ln|https://turkishairlines.com">
+              Turkish Airlines
+            </option>
+            <option value="lh|pnr_ln|https://lufthansa.com">
+              Lufthansa
+            </option>
+            <option value="qr|pnr_ln|https://qatarairways.com">
+              Qatar Airways
+            </option>
+            <option value="ek|pnr_ln|https://emirates.com">
+              Emirates
+            </option>
+            <option value="sq|pnr_ln|https://singaporeair.com">
+              Singapore Airlines
+            </option>
+            <option value="tg|pnr_ln|https://thaiairways.com">
+              Thai Airways
+            </option>
+            <option value="cx|pnr_ln|https://cathaypacific.com">
+              Cathay Pacific
+            </option>
+            <option value="pr|pnr_ln|https://philippineairlines.com">
+              Philippine Airlines
+            </option>
+            <option value="5j|pnr_ln|https://cebupacificair.com">
+              Cebu Pacific
+            </option>
+            <option value="tr|pnr_ln|https://flyscoot.com">
+              Scoot
+            </option>
+            <option value="pg|pnr_ln|https://bangkokair.com">
+              Bangkok Airways
+            </option>
+            <option value="vj|pnr_fn_ln|https://vietjetair.com">
+              VietJet Air
+            </option>
+            <option value="ak|mail_pnr|https://airasia.com">
+              AirAsia
+            </option>
+            <option value="gtg|mail_pnr|https://gotogate.de">
+              Gotogate
+            </option>
+            <option value="exp|mail_only|https://expedia.de">
+              Expedia
+            </option>
+            <option value="trp|mail_pnr|https://trip.com">
+              Trip.com
+            </option>
+            <option value="kwi|mail_only|https://kiwi.com">
+              Kiwi.com
+            </option>
+            <option value="sky|mail_only|https://skyscanner.de">
+              Skyscanner
+            </option>
+            <option value="kyk|mail_only|https://kayak.de">
+              Kayak
+            </option>
+            <option value="mom|mail_only|https://momondo.de">
+              Momondo
+            </option>
+            <option value="opo|mail_pnr|https://opodo.de">
+              Opodo
+            </option>
+          </select>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
         </div>
-      </div>
-      <div class="f" id="f_fn">
-        <label for="u_fn">
-          <span class="de-txt">Vorname (wie im Pass)</span>
-          <span class="en-txt">First Name (as in passport)</span>
-        </label>
-        <div class="inrow">
-          <input type="text" id="u_fn" placeholder="z.B. MAX">
-          <button type="button" class="cpbtn" id="cpFn"
-            onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
+         <div class="f" id="f_pnr">
+          <label for="u3">
+            <span class="de-txt">Buchungscode (PNR)</span>
+            <span class="en-txt">Booking Code (PNR)</span>
+          </label>
+          <div class="inrow">
+            <input type="text" id="u3" placeholder="z.B. ABC123">
+            <button type="button" class="cpbtn" id="cpPnr"
+              onclick="cp('u3','PNR',this)">📋 Kopieren</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
         </div>
-      </div>
-      <div class="f" id="f_ln">
-        <label for="u6">
-          <span class="de-txt">Nachname (wie im Pass)</span>
-          <span class="en-txt">Last Name (as in passport)</span>
-        </label>
-        <div class="inrow">
-          <input type="text" id="u6" placeholder="z.B. MUSTERMANN">
-          <button type="button" class="cpbtn" id="cpLn"
-            onclick="cp('u6','Nachname',this)">📋 Kopieren</button>
+        <div class="f" id="f_fn">
+          <label for="u_fn">
+            <span class="de-txt">Vorname (wie im Pass)</span>
+            <span class="en-txt">First Name (as in passport)</span>
+          </label>
+          <div class="inrow">
+            <input type="text" id="u_fn" placeholder="z.B. MAX">
+            <button type="button" class="cpbtn" id="cpFn"
+              onclick="cp('u_fn','Vorname',this)">📋 Kopieren</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
         </div>
-      </div>
-      <div class="f" id="f_mail">
-        <label for="u4">
-          <span class="de-txt">Buchungs-E-Mail</span>
-          <span class="en-txt">Booking Email</span>
-        </label>
-        <div class="inrow">
-          <input type="email" id="u4" placeholder="name@beispiel.de">
-          <button type="button" class="cpbtn" id="cpMail"
-            onclick="cp('u4','E-Mail',this)">📋 Kopieren</button>
+        <div class="f" id="f_ln">
+          <label for="u6">
+            <span class="de-txt">Nachname (wie im Pass)</span>
+            <span class="en-txt">Last Name (as in passport)</span>
+          </label>
+          <div class="inrow">
+            <input type="text" id="u6" placeholder="z.B. MUSTERMANN">
+            <button type="button" class="cpbtn" id="cpLn"
+              onclick="cp('u6','Nachname',this)">📋 Kopieren</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
         </div>
-      </div>
-    </div>
-  </div>
- <div class="card" id="cardRight">
-    <div>
-      <div class="ct">
-        <span class="de-txt">🛂 Reisedokumente &amp; Status</span>
-        <span class="en-txt">🛂 Travel Documents &amp; Status</span>
-      </div>
-      <div class="f" id="f_tk">
-        <label for="u_tknr">
-          <span class="de-txt">Ticketnummer (freiwillig)</span>
-          <span class="en-txt">Ticket Number (optional)</span>
-        </label>
-        <div class="inrow">
-          <input type="text" id="u_tknr" placeholder="z.B. 235-1234567890">
-          <button type="button" class="cpbtn" id="cpTk"
-            onclick="cp('u_tknr','Ticket-Nr.',this)">📋 Kopieren</button>
-        </div>
-      </div>
-      <div class="f" id="f_pp">
-        <label for="u_pp">
-          <span class="de-txt">Reisepassnummer (freiwillig)</span>
-          <span class="en-txt">Passport Number (optional)</span>
-        </label>
-        <div class="inrow">
-          <input type="text" id="u_pp" placeholder="z.B. C01X00T47">
-          <button type="button" class="cpbtn" id="cpPp"
-            onclick="cp('u_pp','Pass-Nr.',this)">📋 Kopieren</button>
+        <div class="f" id="f_mail">
+          <label for="u4">
+            <span class="de-txt">Buchungs-E-Mail</span>
+            <span class="en-txt">Booking Email</span>
+          </label>
+          <div class="inrow">
+            <input type="email" id="u4" placeholder="name@beispiel.de">
+            <button type="button" class="cpbtn" id="cpMail"
+              onclick="cp('u4','E-Mail',this)">📋 Kopieren</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
         </div>
       </div>
     </div>
@@ -628,47 +686,175 @@ body.dock-mode #dockPane{display:block}
       ☝️ Bitte zuerst Airline oder Buchungsportal wählen
     </div>
   </div>
+  <div class="card" id="cardRight">
+    <div>
+      <div class="ct">
+        <span class="de-txt">🛂 Dokumente, Gepäck &amp; Countdown</span>
+        <span class="en-txt">🛂 Documents, Baggage &amp; Countdown</span>
+      </div>
+      <div class="fgrid">
+        <div class="f" id="f_tk">
+          <label for="u_tknr">
+            <span class="de-txt">Ticketnummer</span>
+            <span class="en-txt">Ticket Number</span>
+          </label>
+          <div class="inrow">
+            <input type="text" id="u_tknr" placeholder="235-1234567890">
+            <button type="button" class="cpbtn" id="cpTk"
+              onclick="cp('u_tknr','Ticket-Nr.',this)">📋</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
+        </div>
+        <div class="f" id="f_pp">
+          <label for="u_pp">
+            <span class="de-txt">Reisepassnummer</span>
+            <span class="en-txt">Passport Number</span>
+          </label>
+          <div class="inrow">
+            <input type="text" id="u_pp" placeholder="C01X00T47">
+            <button type="button" class="cpbtn" id="cpPp"
+              onclick="cp('u_pp','Pass-Nr.',this)">📋</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
+        </div>
+        <div class="f" id="f_bag1">
+          <label for="u_bag1">
+            <span class="de-txt">🎒 Handgepäck (kg)</span>
+            <span class="en-txt">🎒 Cabin Bag (kg)</span>
+          </label>
+          <div class="inrow">
+            <input type="text" id="u_bag1" placeholder="z.B. 8 kg">
+            <button type="button" class="cpbtn" id="cpBag1"
+              onclick="cp('u_bag1','Handgepäck',this)">📋</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
+        </div>
+        <div class="f" id="f_bag2">
+          <label for="u_bag2">
+            <span class="de-txt">🧳 Aufgabegepäck (kg)</span>
+            <span class="en-txt">🧳 Checked Bag (kg)</span>
+          </label>
+          <div class="inrow">
+            <input type="text" id="u_bag2" placeholder="z.B. 23 kg">
+            <button type="button" class="cpbtn" id="cpBag2"
+              onclick="cp('u_bag2','Aufgabegepäck',this)">📋</button>
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
+        </div>
+        <div class="f full" id="f_dep">
+          <label for="u_dep">
+            <span class="de-txt">🕒 Abflugdatum &amp; Uhrzeit</span>
+            <span class="en-txt">🕒 Departure Date &amp; Time</span>
+          </label>
+          <div class="inrow">
+            <input type="datetime-local" id="u_dep">
+          </div>
+          <button type="button" class="focus-done-btn"
+            onclick="closeFieldFocus()">✅ Fertig / Done</button>
+        </div>
+      </div>
+      <div class="bag-note">
+        <span id="bagInfoTxt">
+          ℹ️ Richtwerte (je nach Tarif prüfen)
+        </span>
+        <button type="button" class="bag-link" onclick="openBagRules()">
+          🔍 Gepäckregeln auf Airline-Seite
+        </button>
+      </div>
+    </div>
+   <div class="timer-box" id="timerBox">
+      <div style="font-size:.74rem;font-weight:bold;color:#e0f2fe">
+        <span class="de-txt">⏱️ Live-Reise-Countdown</span>
+        <span class="en-txt">⏱️ Live Travel Countdown</span>
+      </div>
+      <div class="timer-grid">
+        <div class="t-cell">
+          <div class="t-lbl">
+            <span class="de-txt">✈️ Abflug in</span>
+            <span class="en-txt">✈️ Departure in</span>
+          </div>
+          <div class="t-val" id="tmDep">--</div>
+        </div>
+        <div class="t-cell">
+          <div class="t-lbl">
+            <span class="de-txt">📲 Check-in Start</span>
+            <span class="en-txt">📲 Check-in Opens</span>
+          </div>
+          <div class="t-val" id="tmChk">--</div>
+        </div>
+      </div>
+      <div style="font-size:.7rem;color:#bae6fd;margin-top:4px"
+        id="tmAirp">
+        🏢 Empfohlene Ankunft am Flughafen: Datum oben wählen
+      </div>
+    </div>
+  </div>
 </div>
 <div class="bb">
   <div class="acts">
     <button type="button" class="abtn" id="go" onclick="openSideBySide()">
       <span class="de-txt">
-        🚀 Spickzettel links &amp; Airline rechts öffnen ➡️
+        🚀 Spickzettel &amp; Airline öffnen ➡️
       </span>
       <span class="en-txt">
-        🚀 Open Sticky Note Left &amp; Airline Right ➡️
+        🚀 Open Sticky Note &amp; Airline ➡️
       </span>
     </button>
   </div>
   <div id="ts"></div>
   <div class="hintbox">
     <span class="de-txt">
-      <strong>ℹ️ Hinweis:</strong> Rot markierte Felder sind für die gewählte
-      Airline Pflicht. Freiwillige Angaben (grau) wie
-      <strong>Ticketnummer</strong> oder <strong>Reisepassnummer</strong>
-      erscheinen zusätzlich auf Ihrem Spickzettel links neben der
-      Airline-Seite.
+      <strong>ℹ️ Hinweis:</strong> Rot markierte Felder sind Pflicht.
+      Tippe ein Feld an, um es groß im Vordergrund auszufüllen.
+      Gepäckwerte sind Standard-Richtwerte und hängen vom gebuchten Tarif ab.
     </span>
     <span class="en-txt">
-      <strong>ℹ️ Note:</strong> Red fields are required for this airline.
-      Optional fields (grey) such as <strong>Ticket Number</strong> or
-      <strong>Passport Number</strong> also appear on your sticky note on
-      the left next to the airline website.
+      <strong>ℹ️ Note:</strong> Red fields are required. Tap any field
+      to enlarge it in the foreground for easy typing. Baggage limits are
+      standard estimates depending on your fare.
     </span>
   </div>
 </div>
 <script>
-const keys="u5;u3;u_fn;u6;u4;u_tknr;u_pp".split(";");
+const keys="u5;u3;u_fn;u6;u4;u_tknr;u_pp;u_bag1;u_bag2;u_dep".split(";");
 const upKeys="u3;u_fn;u6;u_pp".split(";");
-const cpIds="cpPnr;cpFn;cpLn;cpMail;cpTk;cpPp".split(";");
+const cpIds="cpPnr;cpFn;cpLn;cpMail;cpTk;cpPp;cpBag1;cpBag2".split(";");
 const inpToCp={
-  u3:"cpPnr",u_fn:"cpFn",u6:"cpLn",u4:"cpMail",u_tknr:"cpTk",u_pp:"cpPp"
+  u3:"cpPnr",u_fn:"cpFn",u6:"cpLn",u4:"cpMail",
+  u_tknr:"cpTk",u_pp:"cpPp",u_bag1:"cpBag1",u_bag2:"cpBag2"
 };
 const cols="#0284c7;#0369a1;#1d4ed8;#0077b6;#0ea5e9;#1e40af".split(";");
 let ci=0,bgmOn=false,navInProgress=false;
 let audioCtx=null,audioSrcNode=null,audioBuf=null;
 let tourActive=false,tourIdx=0,tourSteps=new Array();
 let tourPauseT=null,tourSkipT=null,noteWinRef=null,airWinRef=null;
+const bagDefaults={
+  tk:"8 kg (55x40x23)|23-30 kg",
+  lh:"8 kg (55x40x23)|23 kg",
+  qr:"7 kg (50x37x25)|25-30 kg",
+  ek:"7 kg (55x38x20)|20-30 kg",
+  sq:"7 kg (Summe 115cm)|25-30 kg",
+  tg:"7 kg (56x45x25)|20-30 kg",
+  cx:"7 kg (56x36x23)|23 kg",
+  pr:"7 kg (56x36x23)|23 kg",
+  "5j":"7 kg (56x36x23)|0-20 kg (Tarif)",
+  tr:"10 kg (54x38x23)|0-20 kg (Tarif)",
+  pg:"5 kg (56x36x23)|20 kg",
+  vj:"7 kg (56x36x23)|0-20 kg (Tarif)",
+  ak:"7 kg (56x36x23)|0-20 kg (Tarif)",
+  gtg:"7-8 kg (Airline)|Tarif prüfen",
+  exp:"7-8 kg (Airline)|Tarif prüfen",
+  trp:"7-8 kg (Airline)|Tarif prüfen",
+  kwi:"7-8 kg (Airline)|Tarif prüfen",
+  sky:"7-8 kg (Airline)|Tarif prüfen",
+  kyk:"7-8 kg (Airline)|Tarif prüfen",
+  mom:"7-8 kg (Airline)|Tarif prüfen",
+  opo:"7-8 kg (Airline)|Tarif prüfen"
+};
 const guides={
   tk:"1. 'Buchung verwalten'|2. PNR eingeben|3. Nachname",
   lh:"1. 'Meine Buchungen'|2. Buchungscode|3. Nachname",
@@ -697,6 +883,55 @@ function isEn(){const r=byId("lang-en");return r&&r.checked;}
 function markNav(){
   navInProgress=true;
   try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
+}
+function closeFieldFocus(){
+  document.body.classList.remove("has-focus");
+  document.querySelectorAll(".f.is-focused").forEach(function(el){
+    el.classList.remove("is-focused");
+  });
+}
+function bindFieldFocus(){
+  keys.forEach(function(k){
+    const inp=byId(k);
+    if(!inp)return;
+    inp.addEventListener("focus",function(){
+      closeFieldFocus();
+      const box=inp.closest(".f");
+      if(box){
+        box.classList.add("is-focused");
+        document.body.classList.add("has-focus");
+      }
+    });
+  });
+}
+function applyAirlineBagDefaults(code){
+  if(!code)return;
+  const desc=Object.getOwnPropertyDescriptor(bagDefaults,code);
+  if(!desc)return;
+  const parts=desc.value.split("|");
+  const b1=byId("u_bag1"),b2=byId("u_bag2");
+  if(b1&&!b1.dataset.custom){
+    b1.value=parts.shift()||"";
+    resetSingleCpBtn("u_bag1");
+  }
+  if(b2&&!b2.dataset.custom){
+    b2.value=parts.shift()||"";
+    resetSingleCpBtn("u_bag2");
+  }
+}
+function openBagRules(){
+  const rawVal=byId("u5").value||"";
+  const parts=rawVal.split("|");
+  parts.shift();parts.shift();
+  const url=parts.join("|");
+  if(!url){
+    byId("ts").textContent=isEn()
+      ?"⚠️ Please select an airline first!"
+      :"⚠️ Bitte zuerst eine Airline auswählen!";
+    byId("ts").style.display="block";
+    return;
+  }
+  openAirlineTab(url);
 }
 function clearTourVisuals(){
   document.querySelectorAll(".next-req").forEach(function(el){
@@ -750,12 +985,8 @@ function buildTourSteps(){
     de:"Buchungs-E-Mail eingeben",en:"Enter booking email"
   });
   list.push({
-    box:"f_tk",inp:"u_tknr",opt:true,
-    de:"Ticketnummer (freiwillig)",en:"Ticket number (optional)"
-  });
-  list.push({
-    box:"f_pp",inp:"u_pp",opt:true,
-    de:"Reisepassnummer (freiwillig)",en:"Passport number (optional)"
+    box:"f_dep",inp:"u_dep",opt:true,
+    de:"Abflugzeit für Countdown",en:"Departure time for countdown"
   });
   list.push({
     box:"go",btn:true,
@@ -887,15 +1118,75 @@ function resetSingleCpBtn(inpId){
   }
 }
 function refreshCpBtnTexts(){
+  const smallIds="cpTk;cpPp;cpBag1;cpBag2".split(";");
   cpIds.forEach(function(cid){
     const b=byId(cid);
     if(!b)return;
+    const isSmall=smallIds.includes(cid);
     if(b.classList.contains("ok")){
-      b.textContent=isEn()?"✅ Copied":"✅ Kopiert";
+      b.textContent=isSmall?"✅":(isEn()?"✅ Copied":"✅ Kopiert");
     }else{
-      b.textContent=isEn()?"📋 Copy":"📋 Kopieren";
+      b.textContent=isSmall?"📋":(isEn()?"📋 Copy":"📋 Kopieren");
     }
   });
+}
+function pad2(n){return n<10?"0"+n:""+n;}
+function fmtDiff(ms){
+  const sec=Math.floor(ms/1000);
+  const d=Math.floor(sec/86400);
+  const h=Math.floor((sec%86400)/3600);
+  const m=Math.floor((sec%3600)/60);
+  const s=sec%60;
+  if(d>0)return d+"d "+pad2(h)+"h "+pad2(m)+"m";
+  return pad2(h)+"h "+pad2(m)+"m "+pad2(s)+"s";
+}
+function updClock(){
+  const now=new Date();
+  const dtEl=byId("dt");
+  if(dtEl){
+    dtEl.textContent=
+      pad2(now.getDate())+"."+pad2(now.getMonth()+1)+"."+
+      now.getFullYear()+" • "+pad2(now.getHours())+":"+
+      pad2(now.getMinutes())+":"+pad2(now.getSeconds());
+  }
+  const depVal=byId("u_dep")?byId("u_dep").value:"";
+  const tmDep=byId("tmDep"),tmChk=byId("tmChk"),tmAirp=byId("tmAirp");
+  if(!tmDep||!tmChk||!tmAirp)return;
+  if(!depVal){
+    tmDep.textContent="--";tmChk.textContent="--";
+    tmChk.classList.remove("ready");
+    tmAirp.textContent=isEn()
+      ?"🏢 Airport arrival: Select departure date above"
+      :"🏢 Empfohlene Ankunft am Flughafen: Datum oben wählen";
+    return;
+  }
+  const depMs=new Date(depVal).getTime();
+  if(isNaN(depMs))return;
+  const diffDep=depMs-now.getTime();
+  if(diffDep<=0){
+    tmDep.textContent=isEn()?"Departed / Boarding":"Gestartet / Boarding";
+  }else{
+    tmDep.textContent=fmtDiff(diffDep);
+  }
+  const chkMs=depMs-(24*3600*1000);
+  const diffChk=chkMs-now.getTime();
+  if(diffDep<=0){
+    tmChk.textContent=isEn()?"Closed":"Beendet";
+    tmChk.classList.remove("ready");
+  }else if(diffChk<=0){
+    tmChk.textContent=isEn()?"OPEN NOW!":"JETZT OFFEN!";
+    tmChk.classList.add("ready");
+  }else{
+    tmChk.textContent=fmtDiff(diffChk);
+    tmChk.classList.remove("ready");
+  }
+  const arrDate=new Date(depMs-(150*60*1000));
+  const arrStr=
+    pad2(arrDate.getDate())+"."+pad2(arrDate.getMonth()+1)+". "+
+    pad2(arrDate.getHours())+":"+pad2(arrDate.getMinutes());
+  tmAirp.textContent=isEn()
+    ?"🏢 Recommended at airport (-2.5h): "+arrStr
+    :"🏢 Spätestens am Flughafen (-2,5 Std.): "+arrStr;
 }
 function setLang(l){
   const isE=(l==="en");
@@ -909,7 +1200,7 @@ function setLang(l){
     ?"-- Please select Airline / Portal --"
     :"-- Bitte Airline / Portal wählen --";
   try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
-  refreshCpBtnTexts();sv();
+  refreshCpBtnTexts();sv();updClock();
   if(tourActive)renderCurrentStep(false);
   setTimeout(updBgmLabel,10);
 }
@@ -936,9 +1227,11 @@ function cp(id,label,btn){
   }else{
     el.select();try{document.execCommand("copy");}catch(e){}
   }
+  const smallIds="cpTk;cpPp;cpBag1;cpBag2".split(";");
   if(btn){
     btn.classList.add("ok");
-    btn.textContent=isEn()?"✅ Copied":"✅ Kopiert";
+    const isSmall=btn.id&&smallIds.includes(btn.id);
+    btn.textContent=isSmall?"✅":(isEn()?"✅ Copied":"✅ Kopiert");
   }
   byId("ts").textContent=isEn()
     ?"✅ "+label+" ("+val+") copied!"
@@ -1040,7 +1333,7 @@ function renderNoteInContainer(
     });
     boxTarget.appendChild(box);
   }
- const logoBadge=
+   const logoBadge=
     '<svg viewBox="0 0 90 36" width="42" height="17" '+
     'style="display:block;border-radius:2px">'+
     '<rect width="90" height="36" fill="#0a2a5e"/>'+
@@ -1124,7 +1417,7 @@ function renderNoteInContainer(
   }
 }
 function openSideBySide(){
-  sv();finishTour();
+  sv();finishTour();closeFieldFocus();
   const rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
   const code=parts.shift()||"";
@@ -1140,8 +1433,8 @@ function openSideBySide(){
   const stepTxt=code?Object.getOwnPropertyDescriptor(guides,code):null;
   const stepList=(stepTxt?stepTxt.value:"").split("|");
   const items=(
-    "PNR|u3;Vorname|u_fn;Nachname|u6;"+
-    "E-Mail|u4;Ticket-Nr.|u_tknr;Pass-Nr.|u_pp"
+    "PNR|u3;Vorname|u_fn;Nachname|u6;E-Mail|u4;"+
+    "Ticket-Nr.|u_tknr;Pass-Nr.|u_pp;Handgepäck|u_bag1;Gepäck|u_bag2"
   ).split(";");
   renderNoteInContainer(
     byId("dockPane"),document,stepList,items,true,url
@@ -1156,25 +1449,17 @@ function openSideBySide(){
   }
   openAirlineTab(url);
   byId("ts").textContent=isEn()
-    ?"✅ Sticky note pinned on the left & airline opened on the right!"
-    :"✅ Spickzettel links angedockt & Airline rechts geöffnet!";
+    ?"✅ Sticky note left & airline right opened!"
+    :"✅ Spickzettel links & Airline rechts geöffnet!";
   byId("ts").style.display="block";
 }
-function updClock(){
-  const e=isEn(),loc=e?"en-GB":"de-DE",now=new Date();
-  const dtEl=byId("dt");
-  if(!dtEl)return;
-  dtEl.textContent=
-    now.toLocaleDateString(loc)+" • "+now.toLocaleTimeString(loc);
-  const idx=ci++%cols.length;
-  const col=cols.slice(idx,idx+1).join("");
-  dtEl.style.setProperty("background-color",col,"important");
-}
 function sv(){
-  normCaps();updClock();
-  const e=isEn(),rawVal=byId("u5").value||"";
+  normCaps();
+  const e=isEn();
+  const rawVal=byId("u5").value||"";
   const parts=rawVal.split("|");
-  parts.shift();const mode=parts.shift()||"";
+  const code=parts.shift()||"";
+  const mode=parts.shift()||"";
   const reqPnr=(mode==="pnr_ln"||mode==="pnr_fn_ln"||mode==="mail_pnr");
   const reqFn=(mode==="pnr_fn_ln");
   const reqLn=(mode==="pnr_ln"||mode==="pnr_fn_ln");
@@ -1244,17 +1529,24 @@ function restoreState(){
     if(localStorage.getItem("pab_lang")==="en")setLang("en");
     if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
   }catch(e){}
-  refreshCpBtnTexts();sv();
+  refreshCpBtnTexts();sv();updClock();
   if(bgmPref==="off"){skipPortal();startFieldTour();}
   setInterval(updClock,1000);
 }
+bindFieldFocus();
 keys.forEach(function(k){
   byId(k).addEventListener("input",function(){
+    if(k==="u_bag1"||k==="u_bag2")byId(k).dataset.custom="1";
     if(k!=="u5")resetSingleCpBtn(k);
-    sv();if(k!=="u5")onTourInput(k);
+    sv();updClock();if(k!=="u5")onTourInput(k);
   });
   byId(k).addEventListener("change",function(){
-    sv();
+    if(k==="u5"){
+      const raw=byId("u5").value||"";
+      const code=raw.split("|").shift()||"";
+      applyAirlineBagDefaults(code);
+    }
+    sv();updClock();
     if(k==="u5"&&tourActive){
       if(byId("u5").value!=="")tourIdx=1;
       else tourIdx=0;
@@ -1269,7 +1561,6 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
-
 
 
 
