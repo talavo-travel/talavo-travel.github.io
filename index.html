@@ -705,36 +705,38 @@ body.unlocked .lock-ico{
 }
 .pw-row{
   display:flex;
-  justify-content:flex-end;
+  justify-content:center;
   align-items:center;
   gap:6px;
-  margin-top:5px;
+  margin-top:2px;
   flex-shrink:0;
-  flex-wrap:wrap
+  flex-wrap:wrap;
+  width:100%
 }
 .pw-msg{
-  font-size:.74rem;
+  font-size:.76rem;
   font-weight:bold;
-  color:#991b1b
+  color:#fca5a5
 }
 .pw-inp{
-  height:28px;
-  padding:0 8px;
-  border:1px solid #0284c7;
+  height:30px;
+  padding:0 10px;
+  border:1.5px solid #38bdf8;
   border-radius:6px;
-  font-size:.8rem;
+  font-size:.82rem;
   background:#fff;
-  width:130px
+  color:#0f172a;
+  width:140px
 }
 .pw-btn{
-  height:28px;
-  padding:0 10px;
+  height:30px;
+  padding:0 12px;
   background:#0284c7;
   color:#fff;
-  border:none;
+  border:1px solid #7dd3fc;
   border-radius:6px;
   font-weight:bold;
-  font-size:.76rem;
+  font-size:.78rem;
   cursor:pointer
 }
 .bn{
@@ -1042,6 +1044,15 @@ details p{
       </div>
     </div>
   </div>
+  <div class="pw-row">
+    <span class="pw-msg" id="pm"></span>
+    <input type="password" class="pw-inp" id="pi"
+      placeholder="Passwort..."
+      onkeydown="if(event.key==='Enter')checkPw()">
+    <button type="button" class="pw-btn" id="pb" onclick="checkPw()">
+      OK
+    </button>
+  </div>
   <div class="hdr-bot">
     <div class="cp">
       <a id="b1" href="meine-hotelsuche.html" class="seg locked">
@@ -1181,15 +1192,6 @@ details p{
           pages, please read the text inside urgently as it contains
           important information.
         </span>
-      </div>
-      <div class="pw-row">
-        <span class="pw-msg" id="pm"></span>
-        <input type="password" class="pw-inp" id="pi"
-          placeholder="Passwort..."
-          onkeydown="if(event.key==='Enter')checkPw()">
-        <button type="button" class="pw-btn" id="pb" onclick="checkPw()">
-          OK
-        </button>
       </div>
     </div>
     <div class="bn">
@@ -1514,7 +1516,7 @@ function unlock(){
   });
   const pm=document.getElementById("pm");
   if(pm){
-    pm.style.color="#15803d";
+    pm.style.color="#86efac";
     pm.textContent=isEn()?"✅ Unlocked":"✅ Freigeschaltet";
   }
   const pi=document.getElementById("pi");
@@ -1553,7 +1555,7 @@ function checkPw(){
   }else{
     const pm=document.getElementById("pm");
     if(pm){
-      pm.style.color="#991b1b";
+      pm.style.color="#fca5a5";
       pm.textContent=isEn()?"❌ Wrong password":"❌ Falsches Passwort";
     }
   }
@@ -1562,7 +1564,7 @@ function openNavTarget(el){
   if(!ok){
     const pm=document.getElementById("pm");
     if(pm){
-      pm.style.color="#991b1b";
+      pm.style.color="#fca5a5";
       pm.textContent=isEn()
         ?"🔒 Enter password first"
         :"🔒 Bitte zuerst Passwort eingeben";
