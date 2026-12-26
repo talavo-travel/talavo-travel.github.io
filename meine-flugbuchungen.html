@@ -45,8 +45,8 @@ body{
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
 .talavo-mini{
-  display:inline-block;width:24px;height:16px;vertical-align:-2px;
-  margin-right:6px;border-radius:3px;border:1px solid #bae6fd;
+  display:inline-block;width:36px;height:15px;vertical-align:-1px;
+  margin-right:5px;border-radius:3px;border:1px solid #bae6fd;
   box-shadow:0 1px 4px rgba(0,0,0,.45);flex-shrink:0
 }
 .talavo-mini.lg{
@@ -140,12 +140,12 @@ body{
   font-size:.69rem;padding:4px 8px;border-radius:6px;
   font-weight:bold;color:#fff;text-transform:uppercase;
   background:#0284c7;text-decoration:none;
-  border:1px solid #38bdf8;white-space:nowrap
+  border:1px solid #38bdf8;white-space:nowrap;
+  display:inline-flex;align-items:center
 }
-.seg.nav{background:#1e40af}
-.seg.upg{background:#0369a1}
+.seg.nav,.seg.upg{background:#0284c7;border:1px solid #38bdf8}
 .seg.act{
-  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
+  background:#1e3a8a;
   border:2px solid #e0f2fe;padding:3px 9px;cursor:default;
   display:inline-flex;align-items:center
 }
@@ -462,7 +462,7 @@ body.dock-mode #dockPane{display:block}
       </svg>
       <span>Meine Flugbuchungen!</span>
     </h2>
-   <p>
+    <p>
       Verwalte deine Buchungscodes und Check-in Links entspannt mit Musik.
       <span class="w-sub-en">
         Manage your booking codes and check-in links with relaxing music.
@@ -495,16 +495,29 @@ body.dock-mode #dockPane{display:block}
   <div class="cp">
     <div class="seg" id="dt">07.12.2026 • 15:42:00</div>
     <a href="flugsuche.html" class="seg upg" onclick="markNav()">
-      <span class="de-txt">✈️ Flugsuche ➡️</span>
-      <span class="en-txt">✈️ Flight Search ➡️</span>
+      <svg class="talavo-mini" viewBox="0 0 90 36" aria-hidden="true">
+        <rect width="90" height="36" fill="#0a2a5e"/>
+        <polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>
+        <text x="45" y="24" text-anchor="middle" fill="#fff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="17" letter-spacing="1">TALAVO</text>
+      </svg>
+      <span class="de-txt">Flugsuche ➡️</span>
+      <span class="en-txt">Flight Search ➡️</span>
     </a>
     <a href="meine-hotelsuche.html" class="seg upg" onclick="markNav()">
-      <span class="de-txt">🏨 Hotelsuche ➡️</span>
-      <span class="en-txt">🏨 Hotel Search ➡️</span>
+      <svg class="talavo-mini" viewBox="0 0 90 36" aria-hidden="true">
+        <rect width="90" height="36" fill="#0a2a5e"/>
+        <polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>
+        <text x="45" y="24" text-anchor="middle" fill="#fff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="17" letter-spacing="1">TALAVO</text>
+      </svg>
+      <span class="de-txt">Hotelsuche ➡️</span>
+      <span class="en-txt">Hotel Search ➡️</span>
     </a>
     <span class="seg act">
-      <svg class="talavo-mini" viewBox="0 0 90 36" aria-hidden="true"
-        style="width:36px;height:15px;vertical-align:-1px;margin-right:4px">
+      <svg class="talavo-mini" viewBox="0 0 90 36" aria-hidden="true">
         <rect width="90" height="36" fill="#0a2a5e"/>
         <polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>
         <text x="45" y="24" text-anchor="middle" fill="#fff"
@@ -515,8 +528,15 @@ body.dock-mode #dockPane{display:block}
       <span class="en-txt">FLIGHT BOOKINGS (ACTIVE)</span>
     </span>
     <a href="index.html" class="seg nav" onclick="markNav()">
-      <span class="de-txt">🏠 Zurück zur Startseite</span>
-      <span class="en-txt">🏠 Back to Home</span>
+      <svg class="talavo-mini" viewBox="0 0 90 36" aria-hidden="true">
+        <rect width="90" height="36" fill="#0a2a5e"/>
+        <polygon points="0,36 56,0 74,0 18,36" fill="#dc2626"/>
+        <text x="45" y="24" text-anchor="middle" fill="#fff"
+          font-family="Arial Black,Impact,sans-serif" font-weight="900"
+          font-size="17" letter-spacing="1">TALAVO</text>
+      </svg>
+      <span class="de-txt">Zurück zur Startseite</span>
+      <span class="en-txt">Back to Home</span>
     </a>
     <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
       🔇 Musik Aus
@@ -611,7 +631,7 @@ body.dock-mode #dockPane{display:block}
           <button type="button" class="focus-done-btn"
             onclick="closeFieldFocus()">✅ Fertig / Done</button>
         </div>
-         <div class="f" id="f_pnr">
+        <div class="f" id="f_pnr">
           <label for="u3">
             <span class="de-txt">Buchungscode (PNR)</span>
             <span class="en-txt">Booking Code (PNR)</span>
@@ -732,8 +752,8 @@ body.dock-mode #dockPane{display:block}
           🔍 Gepäckregeln auf Airline-Seite
         </button>
       </div>
-      </div>
-       <div class="timer-box" id="timerBox">
+    </div>
+    <div class="timer-box" id="timerBox">
       <div style="font-size:.74rem;font-weight:bold;color:#e0f2fe">
         <span class="de-txt">⏱️ Live-Reise-Countdown</span>
         <span class="en-txt">⏱️ Live Travel Countdown</span>
@@ -937,7 +957,7 @@ function buildTourSteps(){
       de:"Buchungscode eingeben",en:"Enter booking code"
     });
   }
-  if(reqFn){
+ if(reqFn){
     list.push({
       box:"f_fn",inp:"u_fn",
       de:"Vorname eingeben",en:"Enter first name"
@@ -1203,7 +1223,7 @@ function renderNoteInContainer(
     'white-space:nowrap">'+
     (isEn()?"Note":"Spickzettel")+'</span>';
   h.appendChild(leftH);
-   const rightH=doc.createElement("div");
+  const rightH=doc.createElement("div");
   rightH.style.display="flex";rightH.style.alignItems="center";
   rightH.style.gap="3px";rightH.style.flexShrink="0";
   const mBtn=doc.createElement("button");
@@ -1472,3 +1492,16 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
+
+
+
+  
+
+
+
+  
+
+  
+
+
+  
