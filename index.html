@@ -1031,7 +1031,7 @@ details p{
         <span class="en-txt">your hotel and your flight worldwide ✈️</span>
       </span>
     </h1>
-    <div class="hdr-tools">
+<div class="hdr-tools">
       <button type="button" class="inst-btn" id="instBtn"
         onclick="installTalavoApp()">
         <span class="de-txt">📲 App installieren</span>
@@ -1145,7 +1145,7 @@ details p{
       </div>
     </div>
   </div>
-   <div class="box">
+<div class="box">
     <div class="ct">
       <span>
         <span class="de-txt">🌟 Unsere Reiseempfehlung die Philippinen</span>
@@ -1658,6 +1658,27 @@ new Array("b1","b2","b3","b_feedback").forEach(function(id){
     if(l==="en")setLang("en");
   }catch(e){}
   updFbBadge();
+  let wantsBgm=true;
+  try{
+    if(localStorage.getItem("pab_bgm")==="off")wantsBgm=false;
+  }catch(e){}
+  if(wantsBgm){
+    startBgm();
+    const resumeAutoBgm=function(){
+      if(bgmOn&&audioCtx&&audioCtx.state==="suspended"){
+        audioCtx.resume().catch(function(){});
+      }
+      if(bgmOn&&audioBuf&&!audioSrcNode){
+        playWebAudioBuffer(audioBuf);
+      }
+      if(audioCtx&&audioCtx.state==="running"){
+        document.removeEventListener("pointerdown",resumeAutoBgm);
+        document.removeEventListener("keydown",resumeAutoBgm);
+      }
+    };
+    document.addEventListener("pointerdown",resumeAutoBgm);
+    document.addEventListener("keydown",resumeAutoBgm);
+  }
 })();
 let deferredPrompt=null;
 const instBtn=document.getElementById("instBtn");
@@ -1743,12 +1764,6 @@ if("serviceWorker" in navigator){
 </html>
 
 
-
-  
-
-
-  
-
   
 
 
@@ -1756,6 +1771,31 @@ if("serviceWorker" in navigator){
 
 
   
+
+  
+
+
+    
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
 
 
   
