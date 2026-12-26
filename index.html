@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>🌴 Suche mit TALAVO dein Hotel und deinen Flug weltweit</title>
 <link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
 <link rel="manifest" href="manifest.json">
@@ -102,7 +103,9 @@ body{
   inset:0;
   z-index:1;
   background:radial-gradient(
-    circle at center,rgba(7,25,48,.22) 0%,rgba(7,25,48,.76) 100%
+    circle at center,
+    rgba(7,25,48,.22) 0%,
+    rgba(7,25,48,.76) 100%
   )
 }
 @keyframes orbitSmooth{
@@ -231,6 +234,7 @@ body{
   gap:10px;
   width:100%;
   max-width:1140px;
+  margin:0 auto;
   padding-bottom:6px;
   border-bottom:1px solid rgba(125,211,252,.22)
 }
@@ -241,38 +245,31 @@ body{
   display:flex;
   justify-content:flex-start;
   align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
   font-size:clamp(1.02rem,1.95vw,1.48rem);
   line-height:1.15;
   letter-spacing:.03em;
   text-shadow:0 2px 10px rgba(56,189,248,.35)
 }
 .tit-left{
-  width:188px;
-  flex-shrink:0;
-  text-align:right;
-  padding-right:10px;
-  box-sizing:border-box;
   white-space:nowrap
 }
 .tit-right{
-  padding-left:126px;
   white-space:nowrap
 }
 .tit-logo-wrap{
-  position:absolute;
-  left:202px;
-  top:7px;
-  bottom:7px;
-  height:calc(100% - 14px);
+  height:36px;
   aspect-ratio:1.72/1;
   box-sizing:border-box;
   overflow:hidden;
-  border-radius:10px;
-  border:none;
-  box-shadow:none;
+  border-radius:8px;
+  border:1px solid rgba(125,211,252,.45);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);
   background:#0a2a5e;
-  z-index:5;
-  display:block;
+  display:inline-block;
+  vertical-align:middle;
+  flex-shrink:0;
   cursor:zoom-in;
   text-decoration:none
 }
@@ -337,33 +334,32 @@ body{
 .hdr-bot{
   display:flex;
   align-items:center;
-  justify-content:flex-start;
+  justify-content:center;
   gap:8px;
   width:100%;
-  max-width:1140px
+  max-width:1140px;
+  margin:0 auto
 }
 .cp{
   display:flex;
   gap:6px;
   align-items:center;
-  flex-wrap:nowrap;
-  justify-content:flex-start;
+  flex-wrap:wrap;
+  justify-content:center;
   width:100%;
-  padding-left:314px;
   box-sizing:border-box
 }
 @media(max-width:1140px){
   .hdr-top{flex-wrap:wrap;justify-content:center;max-width:100%}
   .tit{
-    flex-wrap:wrap;justify-content:center;
-    text-align:center;gap:8px;letter-spacing:.01em
+    justify-content:center;
+    text-align:center;
+    gap:8px;
+    letter-spacing:.01em
   }
-  .tit-left{width:auto;padding-right:0;text-align:center}
-  .tit-right{padding-left:0;white-space:normal}
-  .tit-logo-wrap{position:static;height:38px;width:68px;border-radius:8px}
+  .tit-right{white-space:normal}
   .hdr-tools{margin-left:0}
   .hdr-bot{justify-content:center;max-width:100%}
-  .cp{flex-wrap:wrap;justify-content:center;padding-left:0}
 }
 .seg{
   font-size:.74rem;
@@ -457,7 +453,10 @@ body.unlocked .lock-ico{
   position:absolute;
   inset:0;
   background:linear-gradient(
-    180deg,rgba(15,41,66,.72) 0%,rgba(15,41,66,.18) 50%,rgba(15,41,66,.75) 100%
+    180deg,
+    rgba(15,41,66,.72) 0%,
+    rgba(15,41,66,.18) 50%,
+    rgba(15,41,66,.75) 100%
   )
 }
 @keyframes xmasTwinkle{
@@ -945,12 +944,17 @@ details p{
   .w-stage p{font-size:.84rem}
   .wing-start-btn{font-size:.94rem;padding:12px 14px}
   .hdr{padding:6px 8px;gap:5px;margin:0;border-radius:0}
-  .tit{font-size:.95rem;gap:4px;padding-bottom:4px}
-  .tit-logo-wrap{height:28px;width:50px}
+  .tit{font-size:.95rem;gap:5px;padding-bottom:4px}
+  .tit-logo-wrap{height:28px}
   .seg{font-size:.66rem;padding:4px 7px}
   .bento{gap:0;padding:0;margin:0}
   .box{padding:7px;border-radius:0;border-left:none;border-right:none}
-  .pic{min-height:110px;padding:8px 10px;background-size:cover;border-radius:6px}
+  .pic{
+    min-height:110px;
+    padding:8px 10px;
+    background-size:cover;
+    border-radius:6px
+  }
   .gold-stars-sky{left:4px;right:4px;top:4px;bottom:4px}
   .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
   .fly-arrow{margin:6px 0 -8px 140px;width:120px}
@@ -1001,27 +1005,27 @@ details p{
   </div>
 </div>
 <div class="hdr">
-  <a href="#f_logo" class="tit-logo-wrap" title="Logo vergrößern">
-    <svg class="talavo-svg" viewBox="0 0 360 200"
-      preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
-      <rect width="360" height="200" fill="#0a2a5e"/>
-      <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
-      <text x="180" y="116" text-anchor="middle" fill="#ffffff"
-        font-family="Arial Black,Impact,sans-serif" font-weight="900"
-        font-size="68" letter-spacing="2">TALAVO</text>
-      <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
-        font-family="sans-serif" font-weight="bold" font-size="16">
-        <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
-        <tspan class="svg-en">Find your Hotel / Flight</tspan>
-      </text>
-    </svg>
-  </a>
   <div class="hdr-top">
     <h1 class="tit">
       <span class="tit-left">
         <span class="de-txt">Suche mit</span>
         <span class="en-txt">Search with</span>
       </span>
+      <a href="#f_logo" class="tit-logo-wrap" title="Logo vergrößern">
+        <svg class="talavo-svg" viewBox="0 0 360 200"
+          preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="68" letter-spacing="2">TALAVO</text>
+          <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+            font-family="sans-serif" font-weight="bold" font-size="16">
+            <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+            <tspan class="svg-en">Find your Hotel / Flight</tspan>
+          </text>
+        </svg>
+      </a>
       <span class="tit-right">
         <span class="de-txt">dein Hotel und deinen Flug weltweit ✈️</span>
         <span class="en-txt">your hotel and your flight worldwide ✈️</span>
@@ -1141,11 +1145,13 @@ details p{
       </div>
     </div>
   </div>
-  <div class="box">
+   <div class="box">
     <div class="ct">
       <span>
         <span class="de-txt">🌟 Unsere Reiseempfehlung die Philippinen</span>
-        <span class="en-txt">🌟 Our Travel Recommendation: The Philippines</span>
+        <span class="en-txt">
+          🌟 Our Travel Recommendation: The Philippines
+        </span>
       </span>
       <span class="ct-sub">
         <span class="de-txt">(Klicken zum Vergrößern)</span>
@@ -1505,6 +1511,7 @@ function enterPortal(){
   const c=document.getElementById("enter-chk");
   if(w)w.style.display="none";
   if(c)c.checked=true;
+  try{sessionStorage.setItem("talavo_entered","1");}catch(e){}
   startBgm();
 }
 function unlock(){
@@ -1635,9 +1642,14 @@ new Array("b1","b2","b3","b_feedback").forEach(function(id){
   }
   try{
     localStorage.removeItem("pab_ok");
-    const hasNav=sessionStorage.getItem("talavo_nav")==="1";
     sessionStorage.removeItem("talavo_nav");
-    if(hasNav&&sessionStorage.getItem("pab_ok")==="1"){
+    if(sessionStorage.getItem("talavo_entered")==="1"){
+      const w=document.getElementById("wOverlay");
+      const c=document.getElementById("enter-chk");
+      if(w)w.style.display="none";
+      if(c)c.checked=true;
+    }
+    if(sessionStorage.getItem("pab_ok")==="1"){
       unlock();
     }else{
       lockPortal();
@@ -1703,9 +1715,6 @@ function hardKillAudio(){
 }
 function handleAppHide(){
   hardKillAudio();
-  if(!navInProgress){
-    lockPortal();
-  }
 }
 window.addEventListener("pagehide",handleAppHide);
 window.addEventListener("beforeunload",handleAppHide);
@@ -1716,11 +1725,15 @@ document.addEventListener("visibilitychange",function(){
     handleAppHide();
   }
 });
-window.addEventListener("pageshow",function(e){
-  if(e.persisted){
-    lockPortal();
-    hardKillAudio();
-  }
+window.addEventListener("pageshow",function(){
+  hardKillAudio();
+  try{
+    if(sessionStorage.getItem("pab_ok")==="1"){
+      unlock();
+    }else{
+      lockPortal();
+    }
+  }catch(e){}
 });
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js");
@@ -1728,3 +1741,21 @@ if("serviceWorker" in navigator){
 </script>
 </body>
 </html>
+
+
+
+  
+
+
+  
+
+  
+
+
+  
+
+
+  
+
+
+  
