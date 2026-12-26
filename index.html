@@ -122,7 +122,7 @@ body{
   z-index:2;
   max-width:520px;
   width:100%;
-  padding:20px 20px;
+padding:20px 20px;
   border-radius:20px;
   text-align:center;
   background:rgba(10,34,66,.78);
@@ -246,7 +246,7 @@ body{
   justify-content:flex-start;
   align-items:center;
   flex-wrap:wrap;
-  gap:8px;
+ gap:8px;
   font-size:clamp(1.02rem,1.95vw,1.48rem);
   line-height:1.15;
   letter-spacing:.03em;
@@ -368,13 +368,33 @@ body{
   font-weight:bold;
   color:#fff;
   text-transform:uppercase;
-  background:#0284c7;
+ background:#0284c7;
   text-decoration:none;
   border:1px solid #38bdf8;
   white-space:nowrap;
   display:inline-flex;
   align-items:center;
-  gap:5px
+  gap:6px
+}
+.seg.active{
+  background:#1e3a8a;
+  border:2px solid #ffffff;
+  box-shadow:0 0 10px rgba(255,255,255,.45)
+}
+.tab-talavo{
+  display:inline-block;
+  width:34px;
+  height:18px;
+  border-radius:4px;
+  overflow:hidden;
+  border:1px solid rgba(186,230,253,.7);
+  background:#0a2a5e;
+  flex-shrink:0
+}
+.tab-talavo svg{
+  width:100%;
+  height:100%;
+  display:block
 }
 .fb-pill{
   display:none;
@@ -947,6 +967,7 @@ details p{
   .tit{font-size:.95rem;gap:5px;padding-bottom:4px}
   .tit-logo-wrap{height:28px}
   .seg{font-size:.66rem;padding:4px 7px}
+  .tab-talavo{width:28px;height:15px}
   .bento{gap:0;padding:0;margin:0}
   .box{padding:7px;border-radius:0;border-left:none;border-right:none}
   .pic{
@@ -956,7 +977,7 @@ details p{
     border-radius:6px
   }
   .gold-stars-sky{left:4px;right:4px;top:4px;bottom:4px}
-  .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
+.pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
   .fly-arrow{margin:6px 0 -8px 140px;width:120px}
   .mob-only{display:block}
   .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,110px)}
@@ -1031,7 +1052,7 @@ details p{
         <span class="en-txt">your hotel and your flight worldwide ✈️</span>
       </span>
     </h1>
-<div class="hdr-tools">
+    <div class="hdr-tools">
       <button type="button" class="inst-btn" id="instBtn"
         onclick="installTalavoApp()">
         <span class="de-txt">📲 App installieren</span>
@@ -1061,23 +1082,59 @@ details p{
     <div class="cp">
       <a id="b1" href="meine-hotelsuche.html" class="seg locked">
         <span class="lock-ico">🔒 </span>
-        <span class="de-txt">🏨 Hotelsuche</span>
-        <span class="en-txt">🏨 Hotel Search</span>
+        <span class="tab-talavo" aria-hidden="true">
+          <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+            <rect width="360" height="200" fill="#0a2a5e"/>
+            <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+            <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+              font-family="Arial Black,Impact,sans-serif" font-weight="900"
+              font-size="78" letter-spacing="2">TALAVO</text>
+          </svg>
+        </span>
+        <span class="de-txt">Hotelsuche</span>
+        <span class="en-txt">Hotel Search</span>
       </a>
-      <a id="b2" href="meine-flugbuchungen.html" class="seg locked">
+<a id="b2" href="meine-flugbuchungen.html" class="seg locked">
         <span class="lock-ico">🔒 </span>
-        <span class="de-txt">✈️ Meine Flugbuchungen ➡️</span>
-        <span class="en-txt">✈️ My Flight Bookings ➡️</span>
+        <span class="tab-talavo" aria-hidden="true">
+          <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+            <rect width="360" height="200" fill="#0a2a5e"/>
+            <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+            <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+              font-family="Arial Black,Impact,sans-serif" font-weight="900"
+              font-size="78" letter-spacing="2">TALAVO</text>
+          </svg>
+        </span>
+        <span class="de-txt">Meine Flugbuchungen ➡️</span>
+        <span class="en-txt">My Flight Bookings ➡️</span>
       </a>
       <a id="b3" href="flugsuche.html" class="seg locked">
         <span class="lock-ico">🔒 </span>
-        <span class="de-txt">✈️ Flugsuche ➡️</span>
-        <span class="en-txt">✈️ Flight Search ➡️</span>
+        <span class="tab-talavo" aria-hidden="true">
+          <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+            <rect width="360" height="200" fill="#0a2a5e"/>
+            <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+            <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+              font-family="Arial Black,Impact,sans-serif" font-weight="900"
+              font-size="78" letter-spacing="2">TALAVO</text>
+          </svg>
+        </span>
+        <span class="de-txt">Flugsuche ➡️</span>
+        <span class="en-txt">Flight Search ➡️</span>
       </a>
       <a id="b_feedback" href="#lb_feedback" class="seg locked">
         <span class="lock-ico">🔒 </span>
-        <span class="de-txt">💬 Lob, Hinweise &amp; Kritik</span>
-        <span class="en-txt">💬 Praise, Tips &amp; Feedback</span>
+        <span class="tab-talavo" aria-hidden="true">
+          <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+            <rect width="360" height="200" fill="#0a2a5e"/>
+            <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+            <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+              font-family="Arial Black,Impact,sans-serif" font-weight="900"
+              font-size="78" letter-spacing="2">TALAVO</text>
+          </svg>
+        </span>
+        <span class="de-txt">Lob, Hinweise &amp; Kritik</span>
+        <span class="en-txt">Praise, Tips &amp; Feedback</span>
         <span class="fb-pill" id="fbBadge">0</span>
       </a>
     </div>
@@ -1145,7 +1202,7 @@ details p{
       </div>
     </div>
   </div>
-<div class="box">
+ <div class="box">
     <div class="ct">
       <span>
         <span class="de-txt">🌟 Unsere Reiseempfehlung die Philippinen</span>
@@ -1374,7 +1431,7 @@ details p{
         Your email has been sent! Thank you for your message.
       </span>
     </div>
-    <p class="danke-sub">
+<p class="danke-sub">
       Du wirst in 5 Sekunden zur Startseite zurückgeleitet...
       <span class="danke-en-sub">
         You will be redirected to the start page in 5 seconds...
@@ -1498,7 +1555,7 @@ function startBgm(){
 function stopBgm(){
   bgmOn=false;
   try{
-    localStorage.setItem("pab_bgm","off");
+   localStorage.setItem("pab_bgm","off");
   }catch(e){}
   updBgmLabel();
   hardKillAudio();
@@ -1617,7 +1674,7 @@ new Array("b1","b2","b3","b_feedback").forEach(function(id){
   }
   const sky=document.getElementById("goldStarsSky");
   if(sky){
-    const pts=
+const pts=
       "2,18,16|3,62,20|6,85,15|9,36,22|12,12,17|15,74,19|18,48,15|"+
       "21,24,23|24,88,16|27,56,21|30,14,18|33,70,15|36,38,24|39,84,17|"+
       "42,20,16|45,52,21|48,78,18|51,12,16|54,42,23|57,66,19|60,26,22|"+
@@ -1764,20 +1821,23 @@ if("serviceWorker" in navigator){
 </html>
 
 
-  
-
-
-  
-
-
-  
-
-  
 
 
     
 
 
+    
+
+
+
+  
+
+  
+
+
+
+      
+
   
 
 
@@ -1785,17 +1845,5 @@ if("serviceWorker" in navigator){
 
 
   
-
-
-  
-
-
-  
-
-
-  
-
-
-
 
   
