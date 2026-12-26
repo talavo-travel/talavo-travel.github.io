@@ -138,6 +138,15 @@ body{
   font-weight:bold;cursor:pointer;white-space:nowrap
 }
 .mbtn.off{background:#1e3a8a;border-color:#60a5fa}
+.flg{
+  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;
+  border-radius:6px;padding:4px 8px;font-size:.75rem;
+  font-weight:bold;cursor:pointer;user-select:none
+}
+.flg.on{
+  background:#0284c7;border-color:#7dd3fc;
+  box-shadow:0 0 8px rgba(125,211,252,.5)
+}
 .row{
   display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;
   margin:0;padding:0;flex:1;min-height:0;
@@ -369,9 +378,13 @@ input,select{
     </div>
     <h1 class="tit" id="hTit">TALAVO Meine Hotelsuche PRO</h1>
   </div>
-<div class="cp">
+  <div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
+    <button type="button" class="flg on" id="flgDe"
+      onclick="setLang('de')">🇩🇪</button>
+    <button type="button" class="flg" id="flgEn"
+      onclick="setLang('en')">🇬🇧</button>
     <div class="seg" id="dt">29.11.2026</div>
     <div class="seg" id="nt">1 NACHT</div>
     <span class="seg act" id="navAct">
@@ -601,6 +614,12 @@ function readLang(){
 }
 readLang();
 function isEn(){return lang==="en";}
+function setLang(l){
+  lang=(l==="en")?"en":"de";
+  try{localStorage.setItem("pab_lang",lang);}catch(e){}
+  applyLang();
+  upd();
+}
 function iso(d){
   var m=String(d.getMonth()+1),t=String(d.getDate());
   if(m.length<2)m="0"+m;if(t.length<2)t="0"+t;
@@ -667,6 +686,8 @@ function checkAirbnbGo(){
 function applyLang(){
   readLang();var e=isEn();
   document.documentElement.lang=e?"en":"de";
+  if($("flgDe"))$("flgDe").classList.toggle("on",!e);
+  if($("flgEn"))$("flgEn").classList.toggle("on",e);
   $("pgTit").textContent=e
     ?"\uD83C\uDFE8 TALAVO My Hotel Search PRO"
     :"\uD83C\uDFE8 TALAVO Meine Hotelsuche PRO";
@@ -711,10 +732,10 @@ function applyLang(){
   $("rm1").textContent=e?"1 Room":"1 Zimmer";
   $("rm2").textContent=e?"2 Rooms":"2 Zimmer";
   $("rm3").textContent=e?"3 Rooms":"3 Zimmer";
-  $("abOpt0").textContent=e
+$("abOpt0").textContent=e
     ?"\u26A0\uFE0F Select: Private Room / Entire Place"
     :"\u26A0\uFE0F Bitte w\u00e4hlen: Zimmer / Gesamte Unterkunft";
-$("abOpt1").textContent=e
+  $("abOpt1").textContent=e
     ?"\uD83D\uDECF\uFE0F Private Room"
     :"\uD83D\uDECF\uFE0F Ein Zimmer (Privatzimmer)";
   $("abOpt2").textContent=e
@@ -947,7 +968,7 @@ function upd(){
         ?(e?"Private Room":"Ein Zimmer")
         :(e?"Entire Place":"Gesamte Unterkunft"))
       :(rm+(e?" Rm.":" Zi."));
-  $("info").textContent=e
+   $("info").textContent=e
       ?("Selection: "+(fullCity||"Destination")+" \u2022 "+n+
         (n===1?" Night":" Nights")+" \u2022 "+px+
         " Guests \u2022 "+unitTxt)
@@ -1145,12 +1166,4 @@ if("serviceWorker" in navigator){
 </html>
 
 
-    
-
-
-  
-
-
-
-  
   
