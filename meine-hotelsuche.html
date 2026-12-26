@@ -119,14 +119,19 @@ body{
   font-size:.69rem;padding:5px 8px;border-radius:6px;
   font-weight:bold;color:#fff;text-transform:uppercase;
   background:#0284c7;text-decoration:none;border:1px solid #38bdf8;
-  white-space:nowrap
+  white-space:nowrap;display:inline-flex;align-items:center;gap:6px
 }
-.seg.nav{background:#1e40af;padding:5px 8px}
-.seg.upg{background:#0369a1;padding:5px 8px}
+.seg.nav,.seg.upg{background:#0284c7;border:1px solid #38bdf8;padding:5px 8px}
 .seg.act{
-  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
+  background:#1e3a8a;
   border:2px solid #e0f2fe;padding:4px 9px;cursor:default
 }
+.tab-talavo{
+  display:inline-block;width:32px;height:17px;border-radius:4px;
+  overflow:hidden;border:1px solid rgba(186,230,253,.75);
+  background:#0a2a5e;flex-shrink:0
+}
+.tab-talavo svg{width:100%;height:100%;display:block}
 .mbtn{
   background:#0284c7;color:#fff;border:1px solid #7dd3fc;
   border-radius:6px;padding:5px 8px;font-size:.69rem;
@@ -364,21 +369,61 @@ input,select{
     </div>
     <h1 class="tit" id="hTit">TALAVO Meine Hotelsuche PRO</h1>
   </div>
-  <div class="cp">
+<div class="cp">
     <button type="button" class="mbtn off" id="mbtn"
       onclick="toggleBgm()">🎵 Musik An</button>
     <div class="seg" id="dt">29.11.2026</div>
     <div class="seg" id="nt">1 NACHT</div>
-    <span class="seg act" id="navAct">🏨 HOTELSUCHE (AKTIV)</span>
+    <span class="seg act" id="navAct">
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span id="navActTxt">HOTELSUCHE (AKTIV)</span>
+    </span>
     <a href="flugsuche.html" class="seg nav" id="navFlt"
-      onclick="markNav()">✈️ Flugsuche</a>
+      onclick="markNav()">
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span id="navFltTxt">Flugsuche</span>
+    </a>
     <a href="meine-flugbuchungen.html" class="seg upg" id="navBkg"
       onclick="markNav()">
-      ✈️ Meine aktuellen Buchungen ➡️
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span id="navBkgTxt">Meine aktuellen Buchungen ➡️</span>
     </a>
     <a href="./index.html" class="seg nav" id="navHome"
       onclick="markNav()">
-      🏠 Zurück zur Startseite
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span id="navHomeTxt">Zurück zur Startseite</span>
     </a>
   </div>
 </div>
@@ -468,7 +513,7 @@ input,select{
       <input type="hidden" name="ss" id="b_ss">
       <input type="hidden" name="ssne" id="b_ssne">
       <input type="hidden" name="ssne_untouched" id="b_ssu">
- <input type="hidden" name="dest_id" id="b_did" disabled>
+      <input type="hidden" name="dest_id" id="b_did" disabled>
       <input type="hidden" name="dest_type" id="b_dty" disabled>
       <input type="hidden" name="checkin" id="b_ci">
       <input type="hidden" name="checkout" id="b_co">
@@ -582,7 +627,7 @@ var AG_DB="seevetal:71402;bangkok:9395;mailand:4894;milan:4894;"+
   "manila:15644;cebu:4001;cebu city:4001;dumaguete:14925;"+
   "pagadian:85509;phuket:16056;singapur:4064;singapore:4064;"+
   "tokio:5085;tokyo:5085;london:233;new york:318";
-  var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
+var BK_DB="bangkok:-3414440;mailand:-121726;milan:-121726;"+
   "palermo:-123798;berlin:-1746443;hamburg:-1785434;"+
   "muenchen:-1829149;munich:-1829149;frankfurt:-1771148;"+
   "frankfurt am main:-1771148;koeln:-1810561;cologne:-1810561;"+
@@ -628,18 +673,18 @@ function applyLang(){
   $("hTit").textContent=e
     ?"TALAVO My Hotel Search PRO"
     :"TALAVO Meine Hotelsuche PRO";
-  $("navAct").textContent=e
-    ?"\uD83C\uDFE8 HOTELS (ACTIVE)"
-    :"\uD83C\uDFE8 HOTELSUCHE (AKTIV)";
-  $("navHome").textContent=e
-    ?"\uD83C\uDFE0 Back to Home"
-    :"\uD83C\uDFE0 Zur\u00fcck zur Startseite";
-  $("navFlt").textContent=e
-    ?"\u2708\uFE0F Flight Search"
-    :"\u2708\uFE0F Flugsuche";
-  $("navBkg").textContent=e
-    ?"\u2708\uFE0F My Current Bookings \u27A1\uFE0F"
-    :"\u2708\uFE0F Meine aktuellen Buchungen \u27A1\uFE0F";
+  $("navActTxt").textContent=e
+    ?"HOTELS (ACTIVE)"
+    :"HOTELSUCHE (AKTIV)";
+  $("navHomeTxt").textContent=e
+    ?"Back to Home"
+    :"Zur\u00fcck zur Startseite";
+  $("navFltTxt").textContent=e
+    ?"Flight Search"
+    :"Flugsuche";
+  $("navBkgTxt").textContent=e
+    ?"My Current Bookings \u27A1\uFE0F"
+    :"Meine aktuellen Buchungen \u27A1\uFE0F";
   $("c1Tit").textContent=e
     ?"\uD83D\uDCCD Destination & Travel Dates"
     :"\uD83D\uDCCD Zielort & Reisedaten";
@@ -669,7 +714,7 @@ function applyLang(){
   $("abOpt0").textContent=e
     ?"\u26A0\uFE0F Select: Private Room / Entire Place"
     :"\u26A0\uFE0F Bitte w\u00e4hlen: Zimmer / Gesamte Unterkunft";
-  $("abOpt1").textContent=e
+$("abOpt1").textContent=e
     ?"\uD83D\uDECF\uFE0F Private Room"
     :"\uD83D\uDECF\uFE0F Ein Zimmer (Privatzimmer)";
   $("abOpt2").textContent=e
@@ -691,7 +736,7 @@ function applyLang(){
   $("h2").textContent="Expedia Hotels";
   $("h3").textContent="Momondo";
   $("h8").textContent="Airbnb";
-var tMsg=e
+  var tMsg=e
     ?"Please urgently read the instructions below \u00A0\u2022\u00A0"
     :"Beachten Sie dringend die unten stehenden Hinweise "+
       "in dieser Suche \u00A0\u2022\u00A0";
@@ -902,7 +947,7 @@ function upd(){
         ?(e?"Private Room":"Ein Zimmer")
         :(e?"Entire Place":"Gesamte Unterkunft"))
       :(rm+(e?" Rm.":" Zi."));
-    $("info").textContent=e
+  $("info").textContent=e
       ?("Selection: "+(fullCity||"Destination")+" \u2022 "+n+
         (n===1?" Night":" Nights")+" \u2022 "+px+
         " Guests \u2022 "+unitTxt)
@@ -1100,6 +1145,12 @@ if("serviceWorker" in navigator){
 </html>
 
 
+    
+
+
   
 
-      
+
+
+  
+  
