@@ -4,410 +4,963 @@
 <meta charset="UTF-8">
 <meta name="viewport"
   content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>🌴 Suche mit TALAVO dein Hotel und deinen Flug weltweit</title>
 <link rel="preload" as="image" href="Flügel.jpg" fetchpriority="high">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2942">
 <link rel="apple-touch-icon" href="TALAVO-Logo.png">
-<title>✈️ TALAVO Flugsuche &amp; Flugkonfiguration</title>
 <style>
-:root{--r:#0369a1;--d:#0c4a6e;--t:#0f172a}
+:root{
+  --d:#0c4a6e;
+  --t:#0f172a;
+  --b:#bae6fd;
+  --v:#0284c7
+}
 html{
-  margin:0;padding:0;width:100%;max-width:100vw;
-  background:#0f2942;overflow-x:hidden
+  margin:0;
+  padding:0;
+  width:100%;
+  max-width:100vw;
+  background:#0f2942;
+  overflow-x:hidden
 }
 body{
-  margin:0;padding:0;width:100%;max-width:100vw;
-  min-height:100dvh;height:100dvh;
-  display:flex;flex-direction:column;
-  background:#ffffff;font-family:sans-serif;color:var(--t);
-  box-sizing:border-box;gap:0;overflow-x:hidden
+  margin:0;
+  padding:0;
+  width:100%;
+  max-width:100vw;
+  min-height:100dvh;
+  height:100dvh;
+  background:#ffffff;
+  font-family:sans-serif;
+  color:var(--t);
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden
 }
-.state-inp{position:fixed;opacity:0;pointer-events:none}
-#enter-chk:checked ~ .welcome{display:none}
-.en-txt,.svg-en{display:none}
+.state-inp{
+  position:fixed;
+  opacity:0;
+  pointer-events:none
+}
+#enter-chk:checked ~ .welcome{
+  display:none
+}
+.en-txt,.svg-en{
+  display:none
+}
 #lang-en:checked ~ .hdr .de-txt,
-#lang-en:checked ~ .row .de-txt,
-#lang-en:checked ~ .bb .de-txt,
+#lang-en:checked ~ .bento .de-txt,
+#lang-en:checked ~ .lb .de-txt,
 #lang-en:checked ~ .welcome .svg-de,
-#lang-en:checked ~ .hdr .svg-de{display:none}
+#lang-en:checked ~ .hdr .svg-de,
+#lang-en:checked ~ .bento .svg-de,
+#lang-en:checked ~ .lb .svg-de{
+  display:none
+}
 #lang-en:checked ~ .hdr .en-txt,
-#lang-en:checked ~ .row .en-txt,
-#lang-en:checked ~ .bb .en-txt,
+#lang-en:checked ~ .bento .en-txt,
+#lang-en:checked ~ .lb .en-txt,
 #lang-en:checked ~ .welcome .svg-en,
-#lang-en:checked ~ .hdr .svg-en{display:inline}
+#lang-en:checked ~ .hdr .svg-en,
+#lang-en:checked ~ .bento .svg-en,
+#lang-en:checked ~ .lb .svg-en{
+  display:inline
+}
 #lang-de:checked ~ .hdr .flg-de,
 #lang-en:checked ~ .hdr .flg-en{
-  background:#0284c7;border-color:#7dd3fc;
+  background:#0284c7;
+  border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
 .welcome{
-  position:fixed;inset:0;z-index:2000;
-  padding:20px 20px 18px 20px;box-sizing:border-box;
-  display:flex;align-items:flex-end;justify-content:center;
-  background:#071930;overflow:hidden
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  padding:20px 20px 18px 20px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  background:#071930;
+  overflow:hidden
 }
 .welcome-bg-img{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:35% center;z-index:0;
-  pointer-events:none;user-select:none
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:35% center;
+  z-index:0;
+  pointer-events:none;
+  user-select:none
 }
 .welcome::before{
-  content:"";position:absolute;inset:0;z-index:1;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
   background:radial-gradient(
-    circle at center,rgba(7,25,48,.22) 0%,rgba(7,25,48,.76) 100%
+    circle at center,
+    rgba(7,25,48,.22) 0%,
+    rgba(7,25,48,.76) 100%
   )
 }
 @keyframes orbitSmooth{
   0%{offset-distance:0%}
   100%{offset-distance:100%}
 }
-.talavo-svg{width:100%;height:100%;display:block}
+.talavo-svg{
+  width:100%;
+  height:100%;
+  display:block
+}
 .w-stage{
-  position:relative;z-index:2;max-width:540px;width:100%;
-  padding:20px 20px;border-radius:20px;text-align:center;
-  background:rgba(10,34,66,.78);border:2px solid #7dd3fc;
+  position:relative;
+  z-index:2;
+  max-width:520px;
+  width:100%;
+  padding:20px 20px;
+  border-radius:20px;
+  text-align:center;
+  background:rgba(10,34,66,.78);
+  border:2px solid #7dd3fc;
   box-shadow:0 18px 46px rgba(0,0,0,.75)
 }
 .w-logo-box{
-  width:180px;height:100px;margin:0 auto 12px auto;
-  border-radius:14px;overflow:hidden;border:2px solid #bae6fd;
-  box-shadow:0 6px 18px rgba(0,0,0,.6);background:#0a2a5e
+  width:180px;
+  height:100px;
+  margin:0 auto 12px auto;
+  border-radius:14px;
+  overflow:hidden;
+  border:2px solid #bae6fd;
+  box-shadow:0 6px 18px rgba(0,0,0,.6);
+  background:#0a2a5e
 }
 .w-stage h2{
-  margin:0 0 8px 0;color:#ffffff;font-size:1.5rem;font-weight:900;
+  margin:0 0 8px 0;
+  color:#ffffff;
+  font-size:1.5rem;
+  font-weight:900;
   text-shadow:0 2px 10px rgba(0,0,0,.85)
 }
 .w-stage p{
-  margin:0 0 16px 0;color:#e0f2fe;font-size:.94rem;
-  line-height:1.42;font-weight:bold;text-shadow:0 1px 6px rgba(0,0,0,.85)
+  margin:0 0 16px 0;
+  color:#e0f2fe;
+  font-size:.94rem;
+  line-height:1.42;
+  font-weight:bold;
+  text-shadow:0 1px 6px rgba(0,0,0,.85)
 }
-.w-sub-en{display:block;color:#7dd3fc;font-size:.86rem;margin-top:4px}
+.w-sub-en{
+  display:block;
+  color:#7dd3fc;
+  font-size:.86rem;
+  margin-top:4px
+}
 .wing-start-btn{
-  position:relative;overflow:hidden;display:flex;align-items:center;
-  justify-content:center;gap:10px;width:100%;max-width:480px;
-  min-height:60px;margin:0 auto;box-sizing:border-box;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  max-width:420px;
+  min-height:60px;
+  margin:0 auto;
+  box-sizing:border-box;
   background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;border:2.5px solid #7dd3fc;border-radius:16px;
-  padding:14px 20px;font-size:.86rem;font-weight:900;
-  cursor:pointer;text-align:center;font-family:inherit;
+  color:#fff;
+  border:2.5px solid #7dd3fc;
+  border-radius:16px;
+  padding:14px 22px;
+  font-size:1.05rem;
+  font-weight:900;
+  cursor:pointer;
+  text-align:center;
+  font-family:inherit;
   box-shadow:0 10px 26px rgba(2,132,199,.6);
-  touch-action:manipulation;user-select:none
+  touch-action:manipulation;
+  user-select:none
 }
-.wing-start-btn:hover{box-shadow:0 14px 30px rgba(56,189,248,.8)}
+.wing-start-btn:hover{
+  box-shadow:0 14px 30px rgba(56,189,248,.8)
+}
 .wing-btn-txt{
-  position:relative;z-index:3;pointer-events:none;
-  white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.6)
+  position:relative;
+  z-index:3;
+  pointer-events:none;
+  text-shadow:0 2px 6px rgba(0,0,0,.6)
 }
 .btn-p{
-  position:absolute;top:0;left:0;margin:0;font-size:.98rem;
-  pointer-events:none;user-select:none;offset-path:inset(5px round 12px);
-  offset-rotate:auto 45deg;opacity:.92;
-  animation:orbitSmooth 22s infinite linear;z-index:2
+  position:absolute;
+  top:0;
+  left:0;
+  margin:0;
+  font-size:.98rem;
+  pointer-events:none;
+  user-select:none;
+  offset-path:inset(5px round 12px);
+  offset-rotate:auto 45deg;
+  opacity:.92;
+  animation:orbitSmooth 22s infinite linear;
+  z-index:2
 }
 .btn-p.p1{animation-delay:0s}
 .btn-p.p2{animation-delay:-5.5s}
 .btn-p.p3{animation-delay:-11s}
 .btn-p.p4{animation-delay:-16.5s}
 .hdr{
-  display:flex;justify-content:space-between;align-items:center;
-  background:#0f2942;padding:8px 12px;border-radius:0;margin:0;
-  width:100%;box-sizing:border-box;border-bottom:2px solid #0284c7;
-  flex-wrap:wrap;gap:6px;flex-shrink:0
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  background:linear-gradient(180deg,#0f2942 0%,#0c2238 100%);
+  padding:9px 14px;
+  border-radius:0;
+  margin:0;
+  flex-shrink:0;
+  width:100%;
+  box-sizing:border-box;
+  border-bottom:2px solid #0284c7
+}
+.hdr-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  max-width:1140px;
+  margin:0 auto;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(125,211,252,.22)
 }
 .tit{
-  font-weight:bold;color:#fff;font-size:1.08rem;margin:0;
-  display:flex;align-items:center;gap:8px
+  font-weight:800;
+  color:#f0f9ff;
+  margin:0;
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:clamp(1.02rem,1.95vw,1.48rem);
+  line-height:1.15;
+  letter-spacing:.03em;
+  text-shadow:0 2px 10px rgba(56,189,248,.35)
 }
-.hdr-logo{
-  width:52px;height:29px;border-radius:5px;overflow:hidden;
-  border:1.5px solid #7dd3fc;box-shadow:0 2px 6px rgba(0,0,0,.45);
-  background:#0a2a5e;flex-shrink:0;display:inline-block
+.tit-left{
+  white-space:nowrap
 }
-.cp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.seg{
-  font-size:.69rem;padding:4px 8px;border-radius:6px;font-weight:bold;
-  color:#fff;text-transform:uppercase;background:#0284c7;
-  text-decoration:none;border:1px solid #38bdf8;white-space:nowrap
+.tit-right{
+  white-space:nowrap
 }
-.seg.nav{background:#1e40af}
-.seg.upg{background:#0369a1}
-.seg.act{
-  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
-  border:2px solid #e0f2fe;padding:3px 9px;cursor:default
+.tit-logo-wrap{
+  height:36px;
+  aspect-ratio:1.72/1;
+  box-sizing:border-box;
+  overflow:hidden;
+  border-radius:8px;
+  border:1px solid rgba(125,211,252,.45);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);
+  background:#0a2a5e;
+  display:inline-block;
+  vertical-align:middle;
+  flex-shrink:0;
+  cursor:zoom-in;
+  text-decoration:none
+}
+.hdr-tools{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+  margin-left:18px
+}
+.inst-btn{
+  background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);
+  color:#fff;
+  border:1px solid #86efac;
+  border-radius:6px;
+  padding:4px 9px;
+  font-size:.72rem;
+  font-weight:bold;
+  cursor:pointer;
+  white-space:nowrap;
+  display:none;
+  box-shadow:0 0 10px rgba(34,197,94,.45)
+}
+.inst-btn.show{
+  display:inline-flex;
+  align-items:center;
+  gap:4px
 }
 .mbtn{
-  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
-  padding:4px 8px;font-size:.72rem;font-weight:bold;
-  cursor:pointer;white-space:nowrap
+  background:#1e3a8a;
+  color:#fff;
+  border:1px solid #60a5fa;
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:.72rem;
+  font-weight:bold;
+  cursor:pointer;
+  white-space:nowrap
 }
 .mbtn.on{
-  background:#0284c7;border-color:#7dd3fc;
+  background:#0284c7;
+  border-color:#7dd3fc;
   box-shadow:0 0 8px rgba(125,211,252,.5)
 }
+.langs{
+  display:flex;
+  gap:4px;
+  align-items:center
+}
 .flg{
-  background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
-  padding:4px 8px;font-size:.75rem;font-weight:bold;
-  cursor:pointer;user-select:none
+  background:#1e3a8a;
+  color:#fff;
+  border:1px solid #60a5fa;
+  border-radius:6px;
+  padding:4px 8px;
+  font-size:.75rem;
+  font-weight:bold;
+  cursor:pointer;
+  white-space:nowrap;
+  user-select:none
 }
-.row{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;
-  margin:0;padding:0;flex:1;min-height:0;
-  align-items:stretch;background:#ffffff
+.hdr-bot{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  max-width:1140px;
+  margin:0 auto
 }
-@media(max-width:780px){
+.cp{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+  width:100%;
+  box-sizing:border-box
+}
+@media(max-width:1140px){
+  .hdr-top{flex-wrap:wrap;justify-content:center;max-width:100%}
+  .tit{
+    justify-content:center;
+    text-align:center;
+    gap:8px;
+    letter-spacing:.01em
+  }
+  .tit-right{white-space:normal}
+  .hdr-tools{margin-left:0}
+  .hdr-bot{justify-content:center;max-width:100%}
+}
+.seg{
+  font-size:.74rem;
+  padding:5px 10px;
+  border-radius:6px;
+  font-weight:bold;
+  color:#fff;
+  text-transform:uppercase;
+  background:#0284c7;
+  text-decoration:none;
+  border:1px solid #38bdf8;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:5px
+}
+.fb-pill{
+  display:none;
+  background:#dc2626;
+  color:#fff;
+  border:1px solid #fff;
+  border-radius:999px;
+  padding:1px 6px;
+  font-size:.7rem;
+  font-weight:900;
+  line-height:1.2
+}
+.fb-pill.show{
+  display:inline-block
+}
+.locked{
+  opacity:.55;
+  cursor:not-allowed
+}
+body.unlocked .lock-ico{
+  display:none
+}
+.bento{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto 1fr;
+  gap:0;
+  flex:1;
+  min-height:0;
+  width:100%;
+  padding:0;
+  margin:0;
+  box-sizing:border-box;
+  background:#ffffff
+}
+.box{
+  background:#ffffff;
+  border:1px solid #cbd5e1;
+  border-radius:0;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  box-sizing:border-box;
+  min-height:0;
+  margin:0
+}
+.box.wide{
+  grid-column:span 2;
+  border-top:none;
+  border-left:none;
+  border-right:none
+}
+@media(max-width:900px){
   body{height:auto}
-  .row{grid-template-columns:1fr;flex:0 0 auto}
+  .bento{grid-template-columns:1fr;grid-template-rows:auto}
+  .box{border-left:none;border-right:none}
+  .box.wide{grid-column:span 1}
 }
-.card{
-  box-sizing:border-box;border:1px solid #cbd5e1;border-top:none;
-  border-radius:0;padding:9px 12px;background:#ffffff;
-  display:flex;flex-direction:column;justify-content:space-between;
-  min-width:0
+.pic{
+  position:relative;
+  border-radius:8px;
+  overflow:hidden;
+  min-height:142px;
+  display:flex;
+  align-items:stretch;
+  padding:12px 14px;
+  background-color:#0f2942;
+  background-image:url("Flügel.jpg");
+  background-position:center 22%;
+  background-size:118%;
+  background-repeat:no-repeat
 }
-.card > div:first-child{
-  flex:1;display:flex;flex-direction:column;justify-content:space-around
+.pic::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(15,41,66,.72) 0%,
+    rgba(15,41,66,.18) 50%,
+    rgba(15,41,66,.75) 100%
+  )
 }
-@media(max-width:780px){
-  .card{border-left:none;border-right:none}
+@keyframes xmasTwinkle{
+  0%,100%{transform:scale(.4) rotate(0deg);opacity:.15}
+  50%{transform:scale(1.1) rotate(12deg);opacity:1}
 }
-.card-right{
-  background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);
-  border-left:2px solid #7dd3fc
+@keyframes floatAwayLogo{
+  0%,18%{transform:translateY(0) scale(1);opacity:1}
+  44%{transform:translateY(-4px) scale(0);opacity:0}
+  56%{transform:translateY(-4px) scale(0);opacity:0}
+  82%,100%{transform:translateY(0) scale(1);opacity:1}
 }
-.card-right .ct{
-  background:linear-gradient(90deg,#0f2942 0%,#0369a1 100%);
-  color:#ffffff;padding:6px 10px;border-radius:8px;
-  border-bottom:none;box-shadow:0 2px 6px rgba(15,41,66,.2)
+@keyframes implosionFlash{
+  0%,43.5%{transform:translate(-50%,-50%) scale(0);opacity:0}
+  45%{transform:translate(-50%,-50%) scale(1.25);opacity:1}
+  46.8%{transform:translate(-50%,-50%) scale(.15);opacity:0}
+  100%{transform:translate(-50%,-50%) scale(0);opacity:0}
 }
-.card-right-body{
-  flex:1;display:flex;flex-direction:column;
-  justify-content:space-around;gap:8px;
-  background:rgba(255,255,255,.78);border:1.5px solid #93c5fd;
-  border-radius:10px;padding:9px 10px;
-  box-shadow:inset 0 1px 4px rgba(2,132,199,.1)
+.gold-stars-sky{
+  position:absolute;
+  left:4px;
+  right:4px;
+  top:4px;
+  bottom:4px;
+  z-index:1;
+  pointer-events:none;
+  user-select:none
+}
+.g-star{
+  position:absolute;
+  transform-origin:center center;
+  filter:drop-shadow(0 0 5px rgba(254,243,199,.95))
+    drop-shadow(0 0 11px rgba(212,175,55,.85));
+  animation:xmasTwinkle 4.6s ease-in-out infinite
+}
+.pic-logo-slot{
+  position:absolute;
+  right:8px;
+  top:8px;
+  bottom:8px;
+  height:calc(100% - 16px);
+  aspect-ratio:1.8/1;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.pic-logo-wrap{
+  position:relative;
+  z-index:5;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border-radius:18px;
+  border:none;
+  box-shadow:none;
+  background:#0a2a5e;
+  display:block;
+  cursor:zoom-in;
+  text-decoration:none;
+  transform-origin:center center;
+  animation:floatAwayLogo 14s ease-in-out infinite
+}
+.pic-logo-slot:hover .pic-logo-wrap{
+  animation-play-state:paused
+}
+.wing-flash{
+  position:absolute;
+  left:50%;
+  top:50%;
+  z-index:12;
+  width:68px;
+  height:68px;
+  pointer-events:none;
+  user-select:none;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(0);
+  filter:drop-shadow(0 0 10px #ffffff)
+    drop-shadow(0 0 22px #facc15)
+    drop-shadow(0 0 36px #f59e0b);
+  animation:implosionFlash 14s linear infinite
+}
+.ptxt{
+  position:relative;
+  z-index:8;
+  color:#fff;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:4px
+}
+.ptxt h2{
+  margin:0;
+  font-size:clamp(1.2rem,2.3vw,1.8rem);
+  font-weight:800;
+  letter-spacing:.05em;
+  line-height:1.15;
+  text-shadow:0 2px 8px rgba(0,0,0,.55)
+}
+.fly-wide{
+  display:inline-block;
+  transform:scaleX(1.12);
+  transform-origin:left center
+}
+@keyframes arrowPulse{
+  0%,100%{
+    transform:translate(0,0);
+    filter:drop-shadow(0 0 4px rgba(185,28,28,.85))
+  }
+  50%{
+    transform:translate(-4px,4px);
+    filter:drop-shadow(0 0 13px rgba(239,68,68,1))
+  }
+}
+.fly-arrow{
+  display:block;
+  width:170px;
+  height:42px;
+  margin:10px 0 -12px 276px;
+  overflow:visible;
+  pointer-events:none;
+  user-select:none;
+  animation:arrowPulse 2.2s infinite ease-in-out
+}
+.fly-arrow polygon{
+  fill:#fff;
+  stroke:#dc2626;
+  stroke-width:3.5;
+  stroke-linejoin:round
+}
+.cta{
+  position:relative;
+  z-index:20;
+  display:inline-block;
+  background:#0284c7;
+  color:#fff;
+  font-weight:bold;
+  text-decoration:none;
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:.88rem;
+  border:1px solid #7dd3fc;
+  touch-action:manipulation;
+  pointer-events:auto;
+  font-family:inherit;
+  cursor:pointer
 }
 .ct{
-  font-weight:bold;font-size:.96rem;color:var(--d);
-  border-bottom:2px solid #e0f2fe;padding-bottom:4px;margin-bottom:6px;
-  display:flex;justify-content:space-between;align-items:center
+  font-weight:bold;
+  font-size:.96rem;
+  color:var(--d);
+  border-bottom:2px solid #e0f2fe;
+  padding-bottom:4px;
+  margin-bottom:6px;
+  flex-shrink:0
 }
-.iata-lnk{
-  font-size:.74rem;background:#0284c7;color:#fff;padding:3px 9px;
-  border-radius:5px;text-decoration:none;border:1px solid #0369a1;
-  font-weight:bold;cursor:pointer;font-family:inherit
+.ct-sub{
+  font-size:.52em;
+  font-weight:normal;
+  color:#475569;
+  margin-left:5px
 }
-.iata-lnk:hover{background:#0369a1}
-.f{margin-bottom:6px;display:flex;flex-direction:column;min-width:0}
-.f:last-child{margin-bottom:0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-@media(max-width:600px){
-  .grid2,.grid3{grid-template-columns:1fr}
+.gal-grid{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  grid-template-rows:repeat(3,1fr);
+  gap:7px;
+  flex:1;
+  min-height:0
 }
-label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
-.f.req label{color:#b91c1c}
-.txt-inp,.date-inp,.sel-inp{
-  height:32px;padding:0 9px;border:1px solid #93c5fd;border-radius:7px;
-  box-sizing:border-box;font-size:.86rem;background:#f8fafc;
-  color:var(--t);width:100%;max-width:100%;min-width:0
+.gitem{
+  position:relative;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid #bae6fd;
+  min-height:0;
+  background:#e0f2fe;
+  display:block;
+  text-decoration:none;
+  cursor:zoom-in
 }
-.date-inp{
-  cursor:pointer;background:#f0f9ff;font-weight:bold;color:#0c4a6e
+.gitem.tall{
+  grid-row:span 3
 }
-.f.req .txt-inp,.f.req .date-inp{
-  border:2px solid #dc2626;background:#fef2f2;
-  color:#7f1d1d;font-weight:bold
+.gitem img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block
 }
-.rng-row{display:flex;align-items:center;gap:10px}
-.rng-inp{flex:1;accent-color:#0284c7;cursor:pointer;height:20px}
-.rng-val{
-  min-width:94px;text-align:center;background:#e0f2fe;color:#0c4a6e;
-  border:1px solid #7dd3fc;border-radius:6px;padding:3px 7px;
-  font-size:.78rem;font-weight:bold;white-space:nowrap
+.gitem.tall img{
+  object-position:center 15%
 }
-.sw-box{
-  height:36px;padding:0 9px;border:1.5px solid #38bdf8;border-radius:9px;
-  background:linear-gradient(135deg,#0f2942 0%,#1e3a8a 100%);
-  display:flex;align-items:center;
-  justify-content:space-between;gap:5px;cursor:pointer;
-  user-select:none;box-sizing:border-box;
-  box-shadow:0 3px 7px rgba(15,41,66,.22);
-  transition:all .2s ease
+.gnum{
+  position:absolute;
+  top:5px;
+  left:5px;
+  z-index:2;
+  background:rgba(15,41,66,.85);
+  color:#fff;
+  font-weight:bold;
+  font-size:.75rem;
+  padding:2px 7px;
+  border-radius:5px;
+  border:1px solid #7dd3fc
 }
-.sw-box:hover{
-  border-color:#7dd3fc;box-shadow:0 4px 10px rgba(2,132,199,.38)
+.mob-only{
+  display:none
 }
-.sw-txt{
-  font-size:.74rem;font-weight:bold;color:#e0f2fe;white-space:nowrap
-}
-.sw-track{
-  position:relative;width:36px;height:18px;border-radius:999px;
-  background:#475569;border:1px solid #94a3b8;
-  transition:background .2s;flex-shrink:0
-}
-.sw-knob{
-  position:absolute;top:1.5px;left:2px;width:13px;height:13px;
-  border-radius:50%;background:#ffffff;
-  box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .2s
-}
-.sw-box.on{
-  background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);
-  border-color:#fde047;box-shadow:0 0 11px rgba(56,189,248,.6)
-}
-.sw-box.on .sw-txt{color:#fde047}
-.sw-box.on .sw-track{background:#16a34a;border-color:#86efac}
-.sw-box.on .sw-knob{transform:translateX(17px)}
-.lcc-note{
-  background:linear-gradient(135deg,#ffffff 0%,#e0f2fe 100%);
-  border:1.5px solid #38bdf8;border-left:5px solid #0284c7;
-  border-radius:8px;padding:8px 10px;font-size:.77rem;
-  color:#0f2942;line-height:1.38;
-  box-shadow:0 2px 6px rgba(2,132,199,.12)
-}
-.bn{
-  background:#eff6ff;border:1px solid #93c5fd;border-left:5px solid #0284c7;
-  border-radius:7px;padding:6px 10px;color:#1e3a8a;
-  font-weight:bold;font-size:.79rem;margin-top:6px
-}
-.port-grid{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:7px;flex-shrink:0
-}
-@media(max-width:960px){
-  .port-grid{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:520px){
-  .port-grid{grid-template-columns:repeat(2,1fr)}
-}
-.pbtn{
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;min-height:38px;border-radius:8px;
-  background:linear-gradient(135deg,#0284c7 0%,#1d4ed8 100%);
-  color:#fff;text-decoration:none;font-weight:bold;font-size:.84rem;
-  line-height:1.15;border:1px solid #38bdf8;text-align:center;
-  padding:3px 6px;box-shadow:0 3px 8px rgba(2,132,199,.25)
-}
-.pbtn small{font-size:.66rem;font-weight:bold;color:#fde047;display:block}
-.pbtn:hover{background:#0369a1}
-.cal-pop{
-  position:fixed;inset:0;background:rgba(15,41,66,.65);display:none;
-  align-items:center;justify-content:center;z-index:2500;padding:16px
-}
-.cal-pop.open{display:flex}
-.cal-box{
-  background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
-  border:2px solid #0284c7;border-radius:14px;width:100%;max-width:330px;
-  box-shadow:0 14px 34px rgba(15,41,66,.45);overflow:hidden
-}
-.iata-box{
-  background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);
-  border:2px solid #0284c7;border-radius:14px;width:100%;max-width:540px;
-  max-height:84vh;display:flex;flex-direction:column;
-  box-shadow:0 16px 40px rgba(15,41,66,.55);overflow:hidden
-}
-.iata-srch{
-  padding:10px 12px;background:#e0f2fe;border-bottom:1px solid #bae6fd
-}
-.iata-srch input{
-  width:100%;height:36px;padding:0 12px;border:2px solid #0284c7;
-  border-radius:8px;font-size:.92rem;font-weight:bold;
-  box-sizing:border-box;background:#fff;color:#0f172a
-}
-.iata-list{
-  flex:1;overflow-y:auto;padding:8px 12px;
-  display:flex;flex-direction:column;gap:6px
-}
-.iata-item{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:8px;background:#fff;border:1px solid #bae6fd;
-  border-radius:8px;padding:7px 10px
-}
-.iata-code{
-  background:#0f2942;color:#fde047;font-weight:900;font-size:.86rem;
-  padding:3px 7px;border-radius:5px;margin-right:7px
-}
-.iata-name{font-size:.84rem;font-weight:bold;color:#0f172a}
-.iata-acts{display:flex;gap:5px;flex-shrink:0}
-.iata-pick{
-  background:#0284c7;color:#fff;border:1px solid #38bdf8;border-radius:6px;
-  padding:4px 8px;font-size:.75rem;font-weight:bold;cursor:pointer
-}
-.iata-pick.dst{background:#1d4ed8}
-.iata-pick:hover{background:#0369a1}
-.cal-hdr{
-  background:linear-gradient(135deg,#0f2942 0%,#0369a1 100%);
-  color:#fff;padding:10px 12px;display:flex;align-items:center;
-  justify-content:space-between;font-weight:bold
-}
-.cal-nav{
-  background:#0284c7;color:#fff;border:1px solid #7dd3fc;border-radius:6px;
-  width:30px;height:28px;font-weight:bold;cursor:pointer;display:flex;
-  align-items:center;justify-content:center;user-select:none
-}
-.cal-sub{
-  background:#e0f2fe;color:#0c4a6e;font-size:.78rem;font-weight:bold;
-  text-align:center;padding:5px;border-bottom:1px solid #bae6fd
-}
-.cal-wk,.cal-days{
-  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 10px
-}
-.cal-wk span{
-  text-align:center;font-size:.75rem;font-weight:bold;color:#0369a1
-}
-.cal-day{
-  height:34px;border-radius:7px;border:1px solid #bae6fd;background:#fff;
-  color:#0f172a;font-weight:bold;font-size:.84rem;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;user-select:none
-}
-.cal-day:hover{background:#bae6fd;color:#0c4a6e}
-.cal-day.sel{
-  background:#0284c7;color:#fff;border-color:#0f2942;
-  box-shadow:0 0 8px rgba(2,132,199,.5)
-}
-.cal-day.dis{
-  background:#cbd5e1;color:#64748b;border-color:#94a3b8;
-  text-decoration:line-through;cursor:not-allowed;
-  pointer-events:none;opacity:.52
-}
-.cal-day.emp{border:none;background:transparent;pointer-events:none}
-.cal-ft{
-  display:flex;justify-content:space-between;gap:8px;
-  padding:8px 10px 10px 10px;border-top:1px solid #bae6fd
-}
-.cal-btn{
-  flex:1;height:30px;border-radius:6px;border:1px solid #38bdf8;
-  background:#0284c7;color:#fff;font-weight:bold;font-size:.78rem;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  user-select:none;text-decoration:none
-}
-.cal-btn.clr{background:#64748b;border-color:#94a3b8}
 @keyframes pulseHint{
   0%,100%{border-color:#7f1d1d;box-shadow:0 0 0 rgba(185,28,28,0)}
   50%{border-color:#dc2626;box-shadow:0 0 14px rgba(185,28,28,.7)}
 }
-.bb{
-  width:100%;box-sizing:border-box;flex-shrink:0;
-  display:flex;flex-direction:column;
-  border-top:1px solid #cbd5e1;background:#ffffff;
-  border-radius:0;padding:10px 12px;margin:0;gap:8px
-}
-.hintbox{
-  display:block;background:#0f2942;color:#f8fafc;
-  border:3px solid #991b1b;border-left:7px solid #dc2626;border-radius:8px;
-  padding:10px 14px;font-size:.92rem;line-height:1.42;
+.user-alert{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  border:3px solid #991b1b;
+  border-left:7px solid #991b1b;
+  border-radius:10px;
+  padding:8px 11px;
+  margin-bottom:6px;
+  background:#f0f9ff;
   animation:pulseHint 2.2s infinite ease-in-out
 }
-.h-warn{color:#fca5a5;font-weight:bold}
-.h-ok{color:#86efac}
-.h-act{color:#fde047}
-.h-info{color:#7dd3fc}
+.user-ct{
+  font-weight:bold;
+  font-size:.94rem;
+  color:var(--d);
+  border-bottom:1px solid #bae6fd;
+  padding-bottom:3px;
+  margin-bottom:5px;
+  flex-shrink:0
+}
+.note-space{
+  flex:1;
+  min-height:36px;
+  color:#0f172a;
+  font-size:.83rem;
+  font-weight:bold;
+  line-height:1.35
+}
+.pw-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  margin-top:2px;
+  flex-shrink:0;
+  flex-wrap:wrap;
+  width:100%
+}
+.pw-msg{
+  font-size:.76rem;
+  font-weight:bold;
+  color:#fca5a5
+}
+.pw-inp{
+  height:30px;
+  padding:0 10px;
+  border:1.5px solid #38bdf8;
+  border-radius:6px;
+  font-size:.82rem;
+  background:#fff;
+  color:#0f172a;
+  width:140px
+}
+.pw-btn{
+  height:30px;
+  padding:0 12px;
+  background:#0284c7;
+  color:#fff;
+  border:1px solid #7dd3fc;
+  border-radius:6px;
+  font-weight:bold;
+  font-size:.78rem;
+  cursor:pointer
+}
+.bn{
+  background:#0f2942;
+  border:2px solid #0284c7;
+  border-left:6px solid #0284c7;
+  border-radius:8px;
+  padding:6px 10px;
+  color:#fff;
+  font-weight:bold;
+  font-size:.75rem;
+  line-height:1.3;
+  margin-bottom:6px;
+  flex-shrink:0
+}
+.bottom-block{
+  margin-top:auto;
+  flex-shrink:0
+}
+.sub-ct{
+  font-weight:bold;
+  font-size:.86rem;
+  color:var(--d);
+  margin:0 0 4px 0
+}
+details{
+  background:#f0f9ff;
+  border:1px solid #bae6fd;
+  border-radius:8px;
+  padding:5px 9px;
+  margin-bottom:4px
+}
+details:last-child{
+  margin-bottom:0
+}
+summary{
+  font-weight:bold;
+  cursor:pointer;
+  color:var(--d);
+  font-size:.8rem
+}
+details p{
+  margin:3px 0 0 0;
+  font-size:.77rem;
+  line-height:1.3;
+  color:#1e293b
+}
+.lb{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.92);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  padding:20px
+}
+.lb:target{
+  display:flex
+}
+.lb img{
+  max-width:94vw;
+  max-height:88vh;
+  border-radius:10px;
+  border:2px solid #7dd3fc;
+  box-shadow:0 10px 30px rgba(0,0,0,.6);
+  object-fit:contain
+}
+.lb-logo-big{
+  width:min(88vw,620px);
+  aspect-ratio:1.8/1;
+  border-radius:18px;
+  border:3px solid #7dd3fc;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.6)
+}
+.lb-bg{
+  position:absolute;
+  inset:0;
+  cursor:zoom-out
+}
+.lb-x{
+  position:fixed;
+  top:16px;
+  right:20px;
+  z-index:1001;
+  background:#0284c7;
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+  padding:8px 14px;
+  border-radius:8px;
+  border:1px solid #7dd3fc;
+  font-size:.9rem
+}
+.fb-box{
+  position:relative;
+  z-index:1001;
+  max-width:440px;
+  width:100%;
+  margin:auto;
+  padding:20px;
+  background:#fff;
+  border-radius:12px
+}
+.fb-close{
+  top:10px;
+  right:10px;
+  position:absolute
+}
+.fb-form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:10px
+}
+.fb-inp{
+  height:32px;
+  padding:0 8px;
+  border:1px solid #0284c7;
+  border-radius:6px
+}
+.fb-txt{
+  height:100px;
+  padding:8px;
+  border:1px solid #0284c7;
+  border-radius:6px;
+  resize:none;
+  font-family:sans-serif
+}
+.fb-btn{
+  height:36px;
+  width:100%;
+  background:#0284c7;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer
+}
+.fb-reset{
+  margin-top:8px;
+  width:100%;
+  height:28px;
+  background:#f1f5f9;
+  color:#475569;
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  font-size:.75rem;
+  font-weight:bold;
+  cursor:pointer
+}
+.danke-box{
+  position:relative;
+  z-index:3001;
+  max-width:460px;
+  width:100%;
+  margin:auto;
+  padding:26px 20px;
+  background:#fff;
+  border-radius:12px;
+  text-align:center
+}
+.danke-ico{
+  font-size:2.4rem;
+  margin-bottom:8px
+}
+.danke-ct{
+  border:none;
+  font-size:1.05rem;
+  color:#15803d;
+  line-height:1.4
+}
+.danke-en-title{
+  display:block;
+  color:#0369a1;
+  font-size:.96rem;
+  margin-top:4px
+}
+.danke-sub{
+  font-size:.84rem;
+  color:#334155;
+  margin:10px 0 0 0;
+  line-height:1.4;
+  font-weight:bold
+}
+.danke-en-sub{
+  display:block;
+  color:#64748b;
+  font-size:.78rem;
+  margin-top:3px;
+  font-weight:normal
+}
+.hidden-frame{
+  display:none;
+  width:0;
+  height:0;
+  border:none
+}
 @media(max-width:600px){
+  html,body{padding:0;margin:0;overflow-x:hidden;max-width:100vw;width:100%}
   .welcome{padding:12px 12px 14px 12px}
   .w-stage{padding:16px 14px}
   .w-logo-box{width:136px;height:76px}
   .w-stage h2{font-size:1.22rem}
   .w-stage p{font-size:.84rem}
-  .wing-start-btn{font-size:.74rem;padding:12px 10px}
-  .hintbox{font-size:.86rem}
+  .wing-start-btn{font-size:.94rem;padding:12px 14px}
+  .hdr{padding:6px 8px;gap:5px;margin:0;border-radius:0}
+  .tit{font-size:.95rem;gap:5px;padding-bottom:4px}
+  .tit-logo-wrap{height:28px}
+  .seg{font-size:.66rem;padding:4px 7px}
+  .bento{gap:0;padding:0;margin:0}
+  .box{padding:7px;border-radius:0;border-left:none;border-right:none}
+  .pic{
+    min-height:110px;
+    padding:8px 10px;
+    background-size:cover;
+    border-radius:6px
+  }
+  .gold-stars-sky{left:4px;right:4px;top:4px;bottom:4px}
+  .pic-logo-slot{right:5px;top:5px;bottom:5px;height:calc(100% - 10px)}
+  .fly-arrow{margin:6px 0 -8px 140px;width:120px}
+  .mob-only{display:block}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,110px)}
+  .gitem.tall{grid-row:span 2}
 }
 </style>
 </head>
@@ -434,629 +987,475 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
         </text>
       </svg>
     </div>
-    <h2>✈️ TALAVO Flugsuche!</h2>
+    <h2>Willkommen bei TALAVO!</h2>
     <p>
-      Starte jetzt deine weltweite Flugkonfiguration mit Hintergrundmusik.
+      Dein persönliches Reise-Portal für weltweite Hotels und Flüge.
       <span class="w-sub-en">
-        Start your worldwide flight configuration with background music now.
+        Your personal travel portal for worldwide hotels and flights.
       </span>
     </p>
     <button type="button" class="wing-start-btn"
-      onclick="document.getElementById('wOverlay').style.display='none';
-        document.getElementById('enter-chk').checked=true;
-        if(window.startBgm)startBgm();">
+      id="wEnterBtn" onclick="enterPortal()">
       <span class="btn-p p1" aria-hidden="true">✈️</span>
       <span class="btn-p p2" aria-hidden="true">✈️</span>
       <span class="btn-p p3" aria-hidden="true">✈️</span>
       <span class="btn-p p4" aria-hidden="true">✈️</span>
-      <span class="wing-btn-txt">
-        Flugsuche starten / Start Flight Search ➡️
-      </span>
+      <span class="wing-btn-txt">Jetzt starten / Enter Portal ➡️</span>
     </button>
   </div>
 </div>
 <div class="hdr">
-  <h1 class="tit">
-    <span class="hdr-logo">
-      <svg class="talavo-svg" viewBox="0 0 360 200"
-        preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
-        <rect width="360" height="200" fill="#0a2a5e"/>
-        <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
-        <text x="180" y="132" text-anchor="middle" fill="#ffffff"
-          font-family="Arial Black,Impact,sans-serif" font-weight="900"
-          font-size="84" letter-spacing="2">TALAVO</text>
-      </svg>
-    </span>
-    <span class="de-txt">TALAVO Flugsuche &amp; Flugkonfiguration</span>
-    <span class="en-txt">TALAVO Flight Search &amp; Configuration</span>
-  </h1>
-  <div class="cp">
-    <span class="seg act">
-      <span class="de-txt">✈️ FLUGSUCHE (AKTIV)</span>
-      <span class="en-txt">✈️ FLIGHT SEARCH (ACTIVE)</span>
-    </span>
-    <a id="lnkHtl" href="meine-hotelsuche.html" class="seg upg"
-      onclick="markNav()">
-      <span class="de-txt">🏨 Hotelsuche ➡️</span>
-      <span class="en-txt">🏨 Hotel Search ➡️</span>
-    </a>
-    <a href="meine-flugbuchungen.html" class="seg nav"
-      onclick="markNav()">
-      <span class="de-txt">✈️ Meine Flugbuchungen</span>
-      <span class="en-txt">✈️ My Flight Bookings</span>
-    </a>
-    <a href="index.html" class="seg nav" onclick="markNav()">
-      <span class="de-txt">🏠 Zurück zur Startseite</span>
-      <span class="en-txt">🏠 Back to Home</span>
-    </a>
-    <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
-      🔇 Musik Aus
+  <div class="hdr-top">
+    <h1 class="tit">
+      <span class="tit-left">
+        <span class="de-txt">Suche mit</span>
+        <span class="en-txt">Search with</span>
+      </span>
+      <a href="#f_logo" class="tit-logo-wrap" title="Logo vergrößern">
+        <svg class="talavo-svg" viewBox="0 0 360 200"
+          preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="68" letter-spacing="2">TALAVO</text>
+          <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+            font-family="sans-serif" font-weight="bold" font-size="16">
+            <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+            <tspan class="svg-en">Find your Hotel / Flight</tspan>
+          </text>
+        </svg>
+      </a>
+      <span class="tit-right">
+        <span class="de-txt">dein Hotel und deinen Flug weltweit ✈️</span>
+        <span class="en-txt">your hotel and your flight worldwide ✈️</span>
+      </span>
+    </h1>
+    <div class="hdr-tools">
+      <button type="button" class="inst-btn" id="instBtn"
+        onclick="installTalavoApp()">
+        <span class="de-txt">📲 App installieren</span>
+        <span class="en-txt">📲 Install App</span>
+      </button>
+      <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
+        🔇 Musik Aus
+      </button>
+      <div class="langs">
+        <label for="lang-de" class="flg flg-de"
+          onclick="setLang('de')">🇩🇪</label>
+        <label for="lang-en" class="flg flg-en"
+          onclick="setLang('en')">🇬🇧</label>
+      </div>
+    </div>
+  </div>
+  <div class="pw-row">
+    <span class="pw-msg" id="pm"></span>
+    <input type="password" class="pw-inp" id="pi"
+      placeholder="Passwort..."
+      onkeydown="if(event.key==='Enter')checkPw()">
+    <button type="button" class="pw-btn" id="pb" onclick="checkPw()">
+      OK
     </button>
-    <label for="lang-de" class="flg flg-de" onclick="setLang('de')">🇩🇪</label>
-    <label for="lang-en" class="flg flg-en" onclick="setLang('en')">🇬🇧</label>
+  </div>
+  <div class="hdr-bot">
+    <div class="cp">
+      <a id="b1" href="meine-hotelsuche.html" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">🏨 Hotelsuche</span>
+        <span class="en-txt">🏨 Hotel Search</span>
+      </a>
+      <a id="b2" href="meine-flugbuchungen.html" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">✈️ Meine Flugbuchungen ➡️</span>
+        <span class="en-txt">✈️ My Flight Bookings ➡️</span>
+      </a>
+      <a id="b3" href="flugsuche.html" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">✈️ Flugsuche ➡️</span>
+        <span class="en-txt">✈️ Flight Search ➡️</span>
+      </a>
+      <a id="b_feedback" href="#lb_feedback" class="seg locked">
+        <span class="lock-ico">🔒 </span>
+        <span class="de-txt">💬 Lob, Hinweise &amp; Kritik</span>
+        <span class="en-txt">💬 Praise, Tips &amp; Feedback</span>
+        <span class="fb-pill" id="fbBadge">0</span>
+      </a>
+    </div>
   </div>
 </div>
-<datalist id="iataList">
-  <option value="FRA">FRA - Frankfurt am Main (Deutschland)</option>
-  <option value="MUC">MUC - München (Deutschland)</option>
-  <option value="BER">BER - Berlin Brandenburg (Deutschland)</option>
-  <option value="DUS">DUS - Düsseldorf (Deutschland)</option>
-  <option value="HAM">HAM - Hamburg (Deutschland)</option>
-  <option value="LEJ">LEJ - Leipzig/Halle (Deutschland)</option>
-  <option value="FMO">FMO - Münster / Osnabrück (Deutschland)</option>
-  <option value="DTM">DTM - Dortmund (Deutschland)</option>
-  <option value="CGN">CGN - Köln / Bonn (Deutschland)</option>
-  <option value="STR">STR - Stuttgart (Deutschland)</option>
-  <option value="HAJ">HAJ - Hannover (Deutschland)</option>
-  <option value="BRE">BRE - Bremen (Deutschland)</option>
-  <option value="NUE">NUE - Nürnberg (Deutschland)</option>
-  <option value="VIE">VIE - Wien (Österreich)</option>
-  <option value="ZRH">ZRH - Zürich (Schweiz)</option>
-  <option value="AMS">AMS - Amsterdam (Niederlande)</option>
-  <option value="PFO">PFO - Paphos (Zypern / Cyprus)</option>
-  <option value="LCA">LCA - Larnaka (Zypern / Cyprus)</option>
-  <option value="IST">IST - Istanbul (Türkei)</option>
-  <option value="DXB">DXB - Dubai (VAE)</option>
-  <option value="DOH">DOH - Doha (Katar)</option>
-  <option value="MNL">MNL - Manila (Philippinen)</option>
- <option value="CEB">CEB - Cebu (Philippinen)</option>
-  <option value="PAG">PAG - Pagadian (Philippinen)</option>
-  <option value="DGT">DGT - Dumaguete (Philippinen)</option>
-  <option value="CRK">CRK - Clark (Philippinen)</option>
-  <option value="MPH">MPH - Boracay Caticlan (Philippinen)</option>
-  <option value="PPS">PPS - Puerto Princesa Palawan (Philippinen)</option>
-  <option value="ENI">ENI - El Nido Palawan (Philippinen)</option>
-  <option value="USU">USU - Coron Busuanga (Philippinen)</option>
-  <option value="TAG">TAG - Panglao Bohol (Philippinen)</option>
-  <option value="DVO">DVO - Davao (Philippinen)</option>
-  <option value="ZAM">ZAM - Zamboanga (Philippinen)</option>
-  <option value="GES">GES - General Santos (Philippinen)</option>
-  <option value="BXU">BXU - Butuan (Philippinen)</option>
-  <option value="TAC">TAC - Tacloban (Philippinen)</option>
-  <option value="IAO">IAO - Siargao (Philippinen)</option>
-  <option value="ILO">ILO - Iloilo (Philippinen)</option>
-  <option value="BCD">BCD - Bacolod (Philippinen)</option>
-  <option value="BKK">BKK - Bangkok (Thailand)</option>
-  <option value="UTP">UTP - Pattaya / U-Tapao (Thailand)</option>
-  <option value="HKT">HKT - Phuket (Thailand)</option>
-  <option value="CNX">CNX - Chiang Mai (Thailand)</option>
-  <option value="USM">USM - Koh Samui (Thailand)</option>
-  <option value="SGN">SGN - Ho-Chi-Minh-Stadt (Vietnam)</option>
-  <option value="HAN">HAN - Hanoi (Vietnam)</option>
-  <option value="DAD">DAD - Da Nang (Vietnam)</option>
-  <option value="PQC">PQC - Phu Quoc (Vietnam)</option>
-  <option value="SIN">SIN - Singapur (Singapur)</option>
-  <option value="KUL">KUL - Kuala Lumpur (Malaysia)</option>
-  <option value="HKG">HKG - Hongkong (China)</option>
-</datalist>
-<div class="row">
-  <div class="card">
-    <div>
-      <div class="ct">
-        <span>
-          <span class="de-txt">🛫 Strecke &amp; Reisedaten</span>
-          <span class="en-txt">🛫 Route &amp; Travel Dates</span>
-        </span>
-        <button type="button" class="iata-lnk" onclick="openIataPop()">
-          <span class="de-txt">🔎 Alle IATA-Codes</span>
-          <span class="en-txt">🔎 All IATA Codes</span>
+<div class="bento">
+  <div class="box wide">
+    <div class="pic">
+      <div class="gold-stars-sky" id="goldStarsSky" aria-hidden="true"></div>
+      <div class="pic-logo-slot">
+        <svg class="wing-flash" viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <radialGradient id="goldWingFlare" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="22%" stop-color="#fef08a" stop-opacity="1"/>
+              <stop offset="55%" stop-color="#facc15" stop-opacity=".85"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="40" cy="40" r="32" fill="url(#goldWingFlare)"/>
+          <line x1="4" y1="40" x2="76" y2="40"
+            stroke="#fef9c3" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="40" y1="8" x2="40" y2="72"
+            stroke="#fef9c3" stroke-width="2" stroke-linecap="round"/>
+          <line x1="18" y1="18" x2="62" y2="62"
+            stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="62" y1="18" x2="18" y2="62"
+            stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="5" fill="#ffffff"/>
+        </svg>
+        <a href="#f_logo" class="pic-logo-wrap" title="Logo vergrößern">
+          <svg class="talavo-svg" viewBox="0 0 360 200"
+            preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+            <rect width="360" height="200" fill="#0a2a5e"/>
+            <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+            <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+              font-family="Arial Black,Impact,sans-serif" font-weight="900"
+              font-size="68" letter-spacing="2">TALAVO</text>
+            <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+              font-family="sans-serif" font-weight="bold" font-size="16">
+              <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+              <tspan class="svg-en">Find your Hotel / Flight</tspan>
+            </text>
+          </svg>
+        </a>
+      </div>
+      <div class="ptxt">
+        <h2>
+          <span class="de-txt">
+            <span class="fly-wide">Du willst fliegen? Dann klicke hier</span>
+          </span>
+          <span class="en-txt">
+            <span class="fly-wide">Want to fly? Click here</span>
+          </span>
+        </h2>
+        <svg class="fly-arrow" viewBox="0 0 170 42" aria-hidden="true">
+          <polygon points="163,3 167,13 38,31 44,40 2,39 30,15 35,23"/>
+        </svg>
+        <button type="button" id="b4" data-href="flugsuche.html"
+          class="cta locked" onclick="openNavTarget(this)">
+          <span class="lock-ico">🔒 </span>
+          <span class="de-txt">✈️ Flugkonfiguration öffnen ➡️</span>
+          <span class="en-txt">✈️ Open Flight Search ➡️</span>
         </button>
       </div>
-      <div class="grid2">
-        <div class="f req">
-          <label for="von">
-            <span class="de-txt">Abflughafen (Stadt oder Code)</span>
-            <span class="en-txt">Departure Airport (City or Code)</span>
-          </label>
-          <input type="text" id="von" class="txt-inp" list="iataList"
-            placeholder="z.B. Münster, FRA, Paphos" oninput="updLinks()">
-        </div>
-        <div class="f req">
-          <label for="nach">
-            <span class="de-txt">Zielflughafen (Stadt oder Code)</span>
-            <span class="en-txt">Destination Airport (City or Code)</span>
-          </label>
-          <input type="text" id="nach" class="txt-inp" list="iataList"
-            placeholder="z.B. Pattaya, Pagadian" oninput="updLinks()">
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="f req">
-          <label for="hinDisp">
-            <span class="de-txt">📅 Hinflug-Datum</span>
-            <span class="en-txt">📅 Departure Date</span>
-          </label>
-          <input type="text" id="hinDisp" class="date-inp" readonly
-            placeholder="Datum wählen..." onclick="openCal('hin')">
-          <input type="hidden" id="hin">
-        </div>
-        <div class="f">
-          <label for="rueckDisp">
-            <span class="de-txt">📅 Rückflug-Datum (leer = Hinflug)</span>
-            <span class="en-txt">📅 Return Date (empty = One-way)</span>
-          </label>
-          <input type="text" id="rueckDisp" class="date-inp" readonly
-            placeholder="Optional wählen..." onclick="openCal('rueck')">
-          <input type="hidden" id="rueck">
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="f">
-          <label for="pax">
-            <span class="de-txt">Personenzahl</span>
-            <span class="en-txt">Passengers</span>
-          </label>
-          <select id="pax" class="sel-inp" onchange="updLinks()">
-            <option value="1">1 Erwachsener / Adult</option>
-            <option value="2">2 Erwachsene / Adults</option>
-            <option value="3">3 Personen / Passengers</option>
-            <option value="4">4 Personen / Passengers</option>
-            <option value="5">5 Personen / Passengers</option>
-            <option value="6">6 Personen / Passengers</option>
-          </select>
-        </div>
-        <div class="f">
-          <label for="cls">
-            <span class="de-txt">Reiseklasse</span>
-            <span class="en-txt">Cabin Class</span>
-          </label>
-          <select id="cls" class="sel-inp" onchange="updLinks()">
-            <option value="economy">Economy</option>
-            <option value="premium">Premium Economy</option>
-            <option value="business">Business Class</option>
-            <option value="first">First Class</option>
-          </select>
-        </div>
-      </div>
-      <div class="f">
-        <label for="durRng">
-          <span class="de-txt">⏱️ Maximale Reisezeit (Schieberegler)</span>
-          <span class="en-txt">⏱️ Maximum Travel Duration (Slider)</span>
-        </label>
-        <div class="rng-row">
-          <input type="range" id="durRng" class="rng-inp"
-            min="6" max="60" step="1" value="60"
-            oninput="updDurLabel();updLinks()">
-          <span id="durVal" class="rng-val">60 Std. (Max)</span>
-        </div>
-      </div>
-    </div>
-    <div class="bn" id="statusBox">
-      <span class="de-txt">
-        🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben.
-      </span>
-      <span class="en-txt">
-        🔴 Please enter departure, destination and date.
-      </span>
     </div>
   </div>
- <div class="card card-right">
+   <div class="box">
     <div class="ct">
-      <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
-      <span class="en-txt">✈️ Layovers &amp; Airlines</span>
+      <span>
+        <span class="de-txt">🌟 Unsere Reiseempfehlung die Philippinen</span>
+        <span class="en-txt">
+          🌟 Our Travel Recommendation: The Philippines
+        </span>
+      </span>
+      <span class="ct-sub">
+        <span class="de-txt">(Klicken zum Vergrößern)</span>
+        <span class="en-txt">(Click to enlarge)</span>
+      </span>
     </div>
-    <div class="card-right-body">
-      <div class="grid3">
-        <div class="f">
-          <label>
-            <span class="de-txt">Nonstop (Direkt)</span>
-            <span class="en-txt">Nonstop (Direct)</span>
-          </label>
-          <div id="btnNonStop" class="sw-box" tabindex="0"
-            onclick="toggleOpt('nonstop')">
-            <span id="txtNonStop" class="sw-txt">Nonstop: AUS</span>
-            <span class="sw-track"><span class="sw-knob"></span></span>
-          </div>
-        </div>
-        <div class="f">
-          <label>
-            <span class="de-txt">Zwischenstopp 1</span>
-            <span class="en-txt">Stopover 1</span>
-          </label>
-          <div id="btnStop1" class="sw-box" tabindex="0"
-            onclick="toggleOpt('stop1')">
-            <span id="txtStop1" class="sw-txt">1 Stopp: AUS</span>
-            <span class="sw-track"><span class="sw-knob"></span></span>
-          </div>
-        </div>
-        <div class="f">
-          <label>
-            <span class="de-txt">Zwischenstopp 2</span>
-            <span class="en-txt">Stopover 2</span>
-          </label>
-          <div id="btnStop2" class="sw-box" tabindex="0"
-            onclick="toggleOpt('stop2')">
-            <span id="txtStop2" class="sw-txt">2 Stopps: AUS</span>
-            <span class="sw-track"><span class="sw-knob"></span></span>
-          </div>
-        </div>
+    <div class="gal-grid">
+      <a href="#f1" class="gitem tall">
+        <span class="gnum">1</span>
+        <img src="LiS.jpg" alt="Empfehlung 1">
+      </a>
+      <a href="#f5" class="gitem mob-only">
+        <span class="gnum">5</span>
+        <img src="infinityPool.jpg" alt="Empfehlung 5">
+      </a>
+      <a href="#f2" class="gitem sm">
+        <span class="gnum">2</span>
+        <img src="Strand.jpg" alt="Empfehlung 2">
+      </a>
+      <a href="#f3" class="gitem sm">
+        <span class="gnum">3</span>
+        <img src="Strand2.jpg" alt="Empfehlung 3">
+      </a>
+      <a href="#f4" class="gitem sm">
+        <span class="gnum">4</span>
+        <img src="20250205_181003.jpg" alt="Empfehlung 4">
+      </a>
+    </div>
+  </div>
+  <div class="box">
+    <div class="user-alert">
+      <div class="user-ct">
+        <span class="de-txt">⚠️ Wichtige Hinweise für Nutzer dieser Seite</span>
+        <span class="en-txt">⚠️ Important Notes for Users of this Site</span>
       </div>
-      <div class="f">
-        <label>
-          <span class="de-txt">💸 Low-Cost Airlines einbeziehen</span>
-          <span class="en-txt">💸 Include Low-Cost Airlines</span>
-        </label>
-        <div id="btnLowCost" class="sw-box" tabindex="0"
-          onclick="toggleOpt('lowcost')">
-          <span id="txtLowCost" class="sw-txt">Low-Cost: AUS</span>
-          <span class="sw-track"><span class="sw-knob"></span></span>
-        </div>
-      </div>
-      <div class="lcc-note">
+      <div class="note-space">
         <span class="de-txt">
-          🛫 <b>Sichere Low-Cost-Airlines (bei EIN auf Kayak &amp; Momondo):</b>
-          Inkl. Ryanair, easyJet, Wizz Air, Eurowings, AirAsia-Gruppe, Cebu
-          Pacific, VietJet Air, Scoot &amp; geprüfte Regional-Carrier.
+          Immer wenn Sie auf den nachfolgenden Seiten einen solchen roten
+          blinkenden Rahmen sehen, dann lesen Sie den Text darin bitte
+          dringend, weil er wichtige Hinweise enthält.
         </span>
         <span class="en-txt">
-          🛫 <b>Safe Low-Cost Airlines (when ON at Kayak &amp; Momondo):</b>
-          Incl. Ryanair, easyJet, Wizz Air, Eurowings, AirAsia Group, Cebu
-          Pacific, VietJet Air, Scoot &amp; verified regional carriers.
+          Whenever you see a red blinking border like this on the following
+          pages, please read the text inside urgently as it contains
+          important information.
         </span>
       </div>
     </div>
+    <div class="bn">
+      <span class="de-txt">
+        ℹ️ Hinweis: Beim Klick auf Flug- oder Hotelsuche wirst du zu
+        geprüften Partnerseiten weitergeleitet.
+      </span>
+      <span class="en-txt">
+        ℹ️ Note: Clicking on flight or hotel search redirects you to
+        verified partner sites.
+      </span>
+    </div>
+    <div class="bottom-block">
+      <div class="sub-ct">
+        <span class="de-txt">ℹ️ Wichtige Reise-Hinweise (Klicken)</span>
+        <span class="en-txt">ℹ️ Important Travel Tips (Click)</span>
+      </div>
+      <details>
+        <summary>
+          <span class="de-txt">🛃 Einreise &amp; Dokumente weltweit</span>
+          <span class="en-txt">🛃 Entry &amp; Documents Worldwide</span>
+        </summary>
+        <p>
+          <span class="de-txt">
+            Prüfe vor Abflug Reisepass-Gültigkeit (meist 6 Monate) und
+            Visabestimmungen.
+          </span>
+          <span class="en-txt">
+            Check passport validity (usually 6 months) and visa rules
+            before departure.
+          </span>
+        </p>
+      </details>
+      <details>
+        <summary>
+          <span class="de-txt">🧳 Gepäck &amp; Check-in Regeln</span>
+          <span class="en-txt">🧳 Baggage &amp; Check-in Rules</span>
+        </summary>
+        <p>
+          <span class="de-txt">
+            Nutze den Online-Check-in 24h vorher und beachte die
+            Handgepäckmaße der Airline.
+          </span>
+          <span class="en-txt">
+            Use online check-in 24h in advance and observe airline cabin
+            baggage limits.
+          </span>
+        </p>
+      </details>
+      <details>
+        <summary>
+          <span class="de-txt">🩺 Gesundheit &amp; Reiseversicherung</span>
+          <span class="en-txt">🩺 Health &amp; Travel Insurance</span>
+        </summary>
+        <p>
+          <span class="de-txt">
+            Eine Auslandskrankenversicherung und Reiseapotheke gehören
+            in jedes Gepäck.
+          </span>
+          <span class="en-txt">
+            International health insurance and a basic travel medical
+            kit are essential.
+          </span>
+        </p>
+      </details>
+    </div>
   </div>
 </div>
-<div class="bb">
-  <div class="port-grid">
-    <a id="lnkSky" href="#" class="pbtn" onclick="return goPortal('sky')">
-      🔍 Skyscanner
-    </a>
-    <a id="lnkKyk" href="#" class="pbtn" onclick="return goPortal('kyk')">
-      🔍 Kayak
-      <small>
-        <span class="de-txt">Low-Cost Airline wählbar</span>
-        <span class="en-txt">Low-Cost airline selectable</span>
-      </small>
-    </a>
-    <a id="lnkMom" href="#" class="pbtn" onclick="return goPortal('mom')">
-      🔍 Momondo
-      <small>
-        <span class="de-txt">Low-Cost Airline wählbar</span>
-        <span class="en-txt">Low-Cost airline selectable</span>
-      </small>
-    </a>
-    <a id="lnkTrp" href="#" class="pbtn" onclick="return goPortal('trp')">
-      🔍 Trip.com
-    </a>
-    <a id="lnkKwi" href="#" class="pbtn" onclick="return goPortal('kwi')">
-      🔍 Kiwi.com
-    </a>
-    <a id="lnkExp" href="#" class="pbtn" onclick="return goPortal('exp')">
-      🔍 Expedia
-    </a>
-  </div>
-  <div class="hintbox">
-    <span class="de-txt">
-      <span class="h-warn">ℹ️ Unbedingt Lesen!</span><br>
-      <span class="h-ok">Aus unserer Suche werden Direkt übernommen:</span>
-      Abflug, Ziel (auch kleinere Orte wie Münster oder Pattaya über den
-      Zielflughafen) Reisedaten, Personen, Reiseklasse sowie Nonstop &amp;
-      Stopps (bei Kayak/Momondo zudem sichere Low-Cost-Airlines inkl.
-      AirAsia-Gruppe, Philippinen, Vietnam &amp; China).<br>
-      <span class="h-act">Bitte auf der Zielseite immer selbst auswählen:</span><br>
-      Die genaue Gepäckauswahl sowie spezielle Stopp-Filter<br>
-      <span class="h-info">Begründung &amp; Entschuldigung:</span><br>
-      Aus technischen Sicherheits- und Tarifgründen blockieren externe
-      Flugportale eine automatische Vorbelegung von Gepäck- und
-      Detailfiltern per Link. Wir bitten diese kleinen Unannehmlichkeiten
-      vielmals zu entschuldigen!
-    </span>
-    <span class="en-txt">
-      <span class="h-warn">ℹ️ Must Read!</span><br>
-      <span class="h-ok">Directly transferred from our search:</span>
-      Departure, destination (also smaller towns like Münster or Pattaya via
-      the destination airport) travel dates, passengers, cabin class as well as
-      Nonstop &amp; Stops (on Kayak/Momondo also safe Low-Cost airlines incl.
-      AirAsia Group, Philippines, Vietnam &amp; China).<br>
-      <span class="h-act">Please always select yourself on the target page:</span><br>
-      The exact baggage selection as well as special stop filters<br>
-      <span class="h-info">Reason &amp; Apology:</span><br>
-      For technical security and fare reasons, external flight portals block
-      automatic pre-selection of baggage and detail filters via link. We
-      sincerely apologize for these minor inconveniences!
-    </span>
+<div id="f_logo" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <div class="lb-logo-big">
+    <svg class="talavo-svg" viewBox="0 0 360 200"
+      preserveAspectRatio="none" role="img" aria-label="TALAVO Logo">
+      <rect width="360" height="200" fill="#0a2a5e"/>
+      <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+      <text x="180" y="116" text-anchor="middle" fill="#ffffff"
+        font-family="Arial Black,Impact,sans-serif" font-weight="900"
+        font-size="68" letter-spacing="2">TALAVO</text>
+      <text x="344" y="184" text-anchor="end" fill="#e0f2fe"
+        font-family="sans-serif" font-weight="bold" font-size="16">
+        <tspan class="svg-de">Finde dein(en) Hotel / Flug</tspan>
+        <tspan class="svg-en">Find your Hotel / Flight</tspan>
+      </text>
+    </svg>
   </div>
 </div>
-<div id="calPop" class="cal-pop"
-  onclick="if(event.target===this)closeCal()"></div>
-<div id="iataPop" class="cal-pop"
-  onclick="if(event.target===this)closeIataPop()"></div>
+<div id="f1" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="LiS.jpg" alt="1">
+</div>
+<div id="f2" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="Strand.jpg" alt="2">
+</div>
+<div id="f3" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="Strand2.jpg" alt="3">
+</div>
+<div id="f4" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="20250205_181003.jpg" alt="4">
+</div>
+<div id="f5" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <a href="#_" class="lb-x">
+    <span class="de-txt">✖ Schließen</span>
+    <span class="en-txt">✖ Close</span>
+  </a>
+  <img src="infinityPool.jpg" alt="5">
+</div>
+<iframe name="fbTarget" class="hidden-frame" title="Mail-Versand"></iframe>
+<div id="lb_feedback" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <div class="fb-box">
+    <a href="#_" class="lb-x fb-close">
+      <span class="de-txt">✖ Schließen</span>
+      <span class="en-txt">✖ Close</span>
+    </a>
+    <div class="ct">
+      <span class="de-txt">💬 Lob, Hinweise &amp; Kritik</span>
+      <span class="en-txt">💬 Praise, Tips &amp; Feedback</span>
+    </div>
+    <form id="fbForm" method="POST" target="fbTarget"
+      class="fb-form" onsubmit="handleFbSubmit(this)">
+      <input type="hidden" name="_subject"
+        value="TALAVO Feedback: Lob, Hinweise &amp; Kritik">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="name" required
+        placeholder="Name" class="fb-inp">
+      <input type="email" name="email" required
+        placeholder="Ihre E-mail Adresse / Your email:" class="fb-inp">
+      <textarea name="message" required
+        placeholder="Lob, Hinweise oder Kritik / Feedback..."
+        class="fb-txt"></textarea>
+      <button type="submit" class="fb-btn">
+        <span class="de-txt">✉️ Absenden</span>
+        <span class="en-txt">✉️ Submit</span>
+      </button>
+    </form>
+    <button type="button" class="fb-reset" onclick="resetFbCount()">
+      <span class="de-txt">🔄 Zähler zurücksetzen (0)</span>
+      <span class="en-txt">🔄 Reset counter (0)</span>
+    </button>
+  </div>
+</div>
+<div id="lb_danke" class="lb">
+  <a href="#_" class="lb-bg"></a>
+  <div class="danke-box">
+    <a href="#_" class="lb-x fb-close">✖ Close</a>
+    <div class="danke-ico">✅</div>
+    <div class="ct danke-ct">
+      Ihre E-Mail wurde versandt! Vielen Dank für deine Nachricht.
+      <span class="danke-en-title">
+        Your email has been sent! Thank you for your message.
+      </span>
+    </div>
+    <p class="danke-sub">
+      Du wirst in 5 Sekunden zur Startseite zurückgeleitet...
+      <span class="danke-en-sub">
+        You will be redirected to the start page in 5 seconds...
+      </span>
+    </p>
+  </div>
+</div>
 <script>
-let calMode="hin",calY=2026,calM=11;
-let optNonStop=false,optStop1=false,optStop2=false,optLowCost=false;
+const PASS="123";
+let ok=false;
 let bgmOn=false;
+let dankeTimer=null;
 let navInProgress=false;
 let audioCtx=null;
 let audioSrcNode=null;
 let audioBuf=null;
-const SAFE_LCC=(
-  "FR,U2,W6,EW,VY,DY,HV,PC,FZ,G9,"+
-  "AK,D7,Z2,FD,XJ,QZ,KT,"+
-  "5J,DG,2R,VJ,BL,VU,QH,"+
-  "TR,JQ,3K,MM,ZG,7C,LJ,TW,BX,6E,QP,"+
-  "9C,HO,KN,8L,JD,GS,PN,AQ,UQ"
-).split(",");
-const WORLD_RAW=
-  "FRA|Frankfurt am Main (Deutschland);"+
-  "MUC|München (Deutschland);"+
-  "BER|Berlin Brandenburg (Deutschland);"+
-  "DUS|Düsseldorf (Deutschland);"+
-  "HAM|Hamburg (Deutschland);"+
-  "LEJ|Leipzig / Halle (Deutschland);"+
-  "FMO|Münster / Osnabrück (Deutschland);"+
-  "DTM|Dortmund (Deutschland);"+
-  "CGN|Köln / Bonn (Deutschland);"+
-  "STR|Stuttgart (Deutschland);"+
-  "HAJ|Hannover (Deutschland);"+
-  "BRE|Bremen (Deutschland);"+
-  "NUE|Nürnberg (Deutschland);"+
-  "DRS|Dresden (Deutschland);"+
-  "FMM|Memmingen / Allgäu (Deutschland);"+
-  "VIE|Wien / Vienna (Österreich);"+
-  "SZG|Salzburg (Österreich);"+
-  "INN|Innsbruck (Österreich);"+
-  "ZRH|Zürich (Schweiz);"+
-  "GVA|Genf / Geneva (Schweiz);"+
-  "BSL|Basel / Mulhouse (Schweiz);"+
-  "AMS|Amsterdam (Niederlande);"+
-  "BRU|Brüssel (Belgien);"+
-  "LHR|London Heathrow (Großbritannien);"+
-  "LGW|London Gatwick (Großbritannien);"+
-  "MAN|Manchester (Großbritannien);"+
-  "DUB|Dublin (Irland);"+
-  "CDG|Paris Charles de Gaulle (Frankreich);"+
-  "NCE|Nizza / Côte d'Azur (Frankreich);"+
-  "MAD|Madrid (Spanien);"+
-  "BCN|Barcelona (Spanien);"+
-  "PMI|Palma de Mallorca (Spanien);"+
-  "IBZ|Ibiza (Spanien);"+
-  "AGP|Málaga / Costa del Sol (Spanien);"+
-  "ALC|Alicante (Spanien);"+
-  "LPA|Gran Canaria (Kanaren);"+
-  "TFS|Teneriffa Süd (Kanaren);"+
-  "ACE|Lanzarote (Kanaren);"+
-  "FUE|Fuerteventura (Kanaren);"+
-  "LIS|Lissabon (Portugal);"+
-  "OPO|Porto (Portugal);"+
-  "FAO|Faro / Algarve (Portugal);"+
-  "FNC|Funchal / Madeira (Portugal);"+
-  "FCO|Rom Fiumicino (Italien);"+
-  "MXP|Mailand Malpensa (Italien);"+
-  "VCE|Venedig (Italien);"+
-  "NAP|Neapel (Italien);"+
-  "CTA|Catania / Sizilien (Italien);"+
-  "OLB|Olbia / Sardinien (Italien);"+
-  "ATH|Athen (Griechenland);"+
-  "HER|Heraklion / Kreta (Griechenland);"+
-  "RHO|Rhodos (Griechenland);"+
-  "KGS|Kos (Griechenland);"+
-  "CFU|Korfu (Griechenland);"+
-  "JTR|Santorin (Griechenland);"+
-  "PFO|Paphos (Zypern);"+
-  "LCA|Larnaka (Zypern);"+
-  "MLA|Malta (Malta);";
-const MORE_RAW=
-  "IST|Istanbul (Türkei);"+
-  "AYT|Antalya (Türkei);"+
-  "ADB|Izmir (Türkei);"+
-  "CPH|Kopenhagen (Dänemark);"+
-  "ARN|Stockholm Arlanda (Schweden);"+
-  "OSL|Oslo (Norwegen);"+
-  "HEL|Helsinki (Finnland);"+
-  "WAW|Warschau (Polen);"+
-  "PRG|Prag (Tschechien);"+
-  "BUD|Budapest (Ungarn);"+
-  "SPU|Split (Kroatien);"+
-  "DBV|Dubrovnik (Kroatien);"+
-  "DXB|Dubai (VAE);"+
-  "AUH|Abu Dhabi (VAE);"+
-  "DOH|Doha (Katar);"+
-  "MCT|Maskat (Oman);"+
-  "MNL|Manila Ninoy Aquino (Philippinen);"+
-  "CRK|Clark / Angeles (Philippinen);"+
-  "CEB|Cebu Mactan (Philippinen);"+
-  "PAG|Pagadian (Philippinen);"+
-  "DGT|Dumaguete (Philippinen);"+
-  "MPH|Boracay / Caticlan (Philippinen);"+
-  "KLO|Kalibo / Boracay (Philippinen);"+
-  "PPS|Puerto Princesa / Palawan (Philippinen);"+
-  "ENI|El Nido / Palawan (Philippinen);"+
-  "USU|Coron / Busuanga (Philippinen);"+
-  "TAG|Panglao / Bohol (Philippinen);"+
-  "DVO|Davao (Philippinen);"+
-  "ZAM|Zamboanga (Philippinen);"+
-  "GES|General Santos (Philippinen);"+
-  "BXU|Butuan (Philippinen);"+
-  "CGY|Cagayan de Oro (Philippinen);"+
-  "TAC|Tacloban (Philippinen);"+
-  "IAO|Siargao (Philippinen);"+
-  "ILO|Iloilo (Philippinen);"+
-  "BCD|Bacolod (Philippinen);"+
-  "BKK|Bangkok Suvarnabhumi (Thailand);"+
-  "DMK|Bangkok Don Mueang (Thailand);"+
-  "UTP|Pattaya / U-Tapao (Thailand);"+
-  "HKT|Phuket (Thailand);"+
-  "CNX|Chiang Mai (Thailand);"+
-  "USM|Koh Samui (Thailand);"+
-  "KBV|Krabi (Thailand);"+
-  "SGN|Ho-Chi-Minh-Stadt / Saigon (Vietnam);"+
-  "HAN|Hanoi (Vietnam);"+
-  "DAD|Da Nang (Vietnam);"+
-  "PQC|Phu Quoc (Vietnam);"+
-  "CXR|Nha Trang (Vietnam);"+
-  "SIN|Singapur Changi (Singapur);"+
-  "KUL|Kuala Lumpur (Malaysia);"+
-  "PEN|Penang (Malaysia);"+
-  "LGK|Langkawi (Malaysia);"+
-  "CGK|Jakarta (Indonesien);"+
-  "DPS|Denpasar / Bali (Indonesien);"+
-  "LOP|Lombok (Indonesien);"+
-  "PNH|Phnom Penh (Kambodscha);"+
-  "SAI|Siem Reap / Angkor (Kambodscha);";
-const EXTRA_RAW=
-  "HKG|Hongkong (China);"+
-  "MFM|Macau (China);"+
-  "PEK|Peking Capital (China);"+
-  "PKX|Peking Daxing (China);"+
-  "PVG|Shanghai Pudong (China);"+
-  "CAN|Guangzhou / Kanton (China);"+
-  "SZX|Shenzhen (China);"+
-  "CTU|Chengdu (China);"+
-  "CKG|Chongqing (China);"+
-  "XIY|Xi'an (China);"+
-  "SYX|Sanya / Hainan (China);"+
-  "TPE|Taipeh Taoyuan (Taiwan);"+
-  "HND|Tokio Haneda (Japan);"+
-  "NRT|Tokio Narita (Japan);"+
-  "KIX|Osaka Kansai (Japan);"+
-  "ICN|Seoul Incheon (Südkorea);"+
-  "PUS|Busan (Südkorea);"+
-  "DEL|Neu-Delhi (Indien);"+
-  "BOM|Mumbai / Bombay (Indien);"+
-  "GOI|Goa (Indien);"+
-  "CMB|Colombo (Sri Lanka);"+
-  "MLE|Malé (Malediven);"+
-  "KTM|Kathmandu (Nepal);"+
-  "JFK|New York JFK (USA);"+
-  "EWR|New York Newark (USA);"+
-  "LAX|Los Angeles (USA);"+
-  "SFO|San Francisco (USA);"+
-  "MIA|Miami (USA);"+
-  "MCO|Orlando (USA);"+
-  "LAS|Las Vegas (USA);"+
-  "ORD|Chicago (USA);"+
-  "BOS|Boston (USA);"+
-  "IAD|Washington (USA);"+
-  "HNL|Honolulu / Hawaii (USA);"+
-  "YYZ|Toronto (Kanada);"+
-  "YVR|Vancouver (Kanada);"+
-  "YUL|Montreal (Kanada);"+
-  "YYC|Calgary (Kanada);"+
-  "CUN|Cancún (Mexiko);"+
-  "MEX|Mexiko-Stadt (Mexiko);"+
-  "PUJ|Punta Cana (Dom. Republik);"+
-  "HAV|Havanna (Kuba);"+
-  "GRU|São Paulo (Brasilien);"+
-  "GIG|Rio de Janeiro (Brasilien);"+
-  "EZE|Buenos Aires (Argentinien);"+
-  "BOG|Bogotá (Kolumbien);"+
-  "LIM|Lima (Peru);"+
-  "SCL|Santiago de Chile (Chile);"+
-  "CPT|Kapstadt (Südafrika);"+
-  "JNB|Johannesburg (Südafrika);"+
-  "CAI|Kairo (Ägypten);"+
-  "HRG|Hurghada (Ägypten);"+
-  "RMF|Marsa Alam (Ägypten);"+
-  "RAK|Marrakesch (Marokko);"+
-  "NBO|Nairobi (Kenia);"+
-  "ZNZ|Sansibar (Tansania);"+
-  "MRU|Mauritius (Mauritius);"+
-  "SEZ|Seychellen (Seychellen);"+
-  "SYD|Sydney (Australien);"+
-  "MEL|Melbourne (Australien);"+
-  "BNE|Brisbane (Australien);"+
-  "PER|Perth (Australien);"+
-  "AKL|Auckland (Neuseeland);"+
-  "NAN|Nadi / Fidschi (Fidschi)";
-const ALL_AIRPORTS=(WORLD_RAW+MORE_RAW+EXTRA_RAW).split(";");
-const CITY_TO_IATA={
-  "frankfurt":"FRA","muenchen":"MUC","munchen":"MUC","munich":"MUC",
-  "berlin":"BER","duesseldorf":"DUS","dusseldorf":"DUS","hamburg":"HAM",
-  "leipzig":"LEJ","halle":"LEJ","muenster":"FMO","munster":"FMO",
-  "osnabrueck":"FMO","osnabruck":"FMO","dortmund":"DTM","koeln":"CGN",
-  "koln":"CGN","cologne":"CGN","bonn":"CGN","stuttgart":"STR",
-  "hannover":"HAJ","hanover":"HAJ","bremen":"BRE","nuernberg":"NUE",
-  "nurnberg":"NUE","nuremberg":"NUE","dresden":"DRS","memmingen":"FMM",
-  "wien":"VIE","vienna":"VIE","salzburg":"SZG","innsbruck":"INN",
-  "zuerich":"ZRH","zurich":"ZRH","genf":"GVA","basel":"BSL",
-  "amsterdam":"AMS","bruessel":"BRU","brussel":"BRU","london":"LHR",
-  "manchester":"MAN","dublin":"DUB","paris":"CDG","nizza":"NCE",
-  "madrid":"MAD","barcelona":"BCN","mallorca":"PMI","palma":"PMI",
-  "ibiza":"IBZ","malaga":"AGP","alicante":"ALC","gran canaria":"LPA",
-  "teneriffa":"TFS","tenerife":"TFS","lanzarote":"ACE",
-  "fuerteventura":"FUE","lissabon":"LIS","lisbon":"LIS","porto":"OPO",
-  "faro":"FAO","algarve":"FAO","madeira":"FNC","rom":"FCO","rome":"FCO",
-  "mailand":"MXP","milan":"MXP","venedig":"VCE","neapel":"NAP",
-  "sizilien":"CTA","sardinien":"OLB","athen":"ATH","athens":"ATH",
-  "kreta":"HER","heraklion":"HER","rhodos":"RHO","kos":"KGS",
-  "korfu":"CFU","santorin":"JTR","paphos":"PFO","larnaka":"LCA",
-  "larnaca":"LCA","zypern":"LCA","cyprus":"LCA","malta":"MLA",
-  "istanbul":"IST","antalya":"AYT","izmir":"ADB","kopenhagen":"CPH",
-  "stockholm":"ARN","oslo":"OSL","helsinki":"HEL","warschau":"WAW",
-  "prag":"PRG","budapest":"BUD","split":"SPU","dubrovnik":"DBV",
-  "dubai":"DXB","abu dhabi":"AUH","doha":"DOH","maskat":"MCT",
-  "manila":"MNL","cebu":"CEB","pagadian":"PAG","dumaguete":"DGT",
-  "clark":"CRK","angeles":"CRK","boracay":"MPH","caticlan":"MPH",
-  "kalibo":"KLO","palawan":"PPS","puerto princesa":"PPS",
-  "el nido":"ENI","elnido":"ENI","coron":"USU","busuanga":"USU",
-  "bohol":"TAG","panglao":"TAG","davao":"DVO","zamboanga":"ZAM",
-  "general santos":"GES","butuan":"BXU","cagayan de oro":"CGY",
-  "tacloban":"TAC","siargao":"IAO","iloilo":"ILO","bacolod":"BCD"
-};
-const MORE_CITIES={
-  "bangkok":"BKK","pattaya":"UTP","rayong":"UTP","koh chang":"UTP",
-  "phuket":"HKT","chiang mai":"CNX","koh samui":"USM","samui":"USM",
-  "krabi":"KBV","saigon":"SGN","ho chi minh":"SGN","hanoi":"HAN",
-  "da nang":"DAD","danang":"DAD","phu quoc":"PQC","nha trang":"CXR",
-  "singapur":"SIN","singapore":"SIN","kuala lumpur":"KUL",
-  "penang":"PEN","langkawi":"LGK","jakarta":"CGK","bali":"DPS",
-  "denpasar":"DPS","lombok":"LOP","phnom penh":"PNH","siem reap":"SAI",
-  "hongkong":"HKG","hong kong":"HKG","macau":"MFM","peking":"PEK",
-  "beijing":"PEK","shanghai":"PVG","guangzhou":"CAN","kanton":"CAN",
-  "shenzhen":"SZX","chengdu":"CTU","chongqing":"CKG","xian":"XIY",
-  "sanya":"SYX","hainan":"SYX","taipeh":"TPE","taipei":"TPE",
-  "tokio":"HND","tokyo":"HND","osaka":"KIX","kyoto":"KIX",
-  "seoul":"ICN","busan":"PUS","delhi":"DEL","mumbai":"BOM","goa":"GOI",
-  "colombo":"CMB","sri lanka":"CMB","male":"MLE","malediven":"MLE",
-  "maldives":"MLE","kathmandu":"KTM","new york":"JFK",
-  "los angeles":"LAX","san francisco":"SFO","miami":"MIA",
-  "orlando":"MCO","las vegas":"LAS","chicago":"ORD","boston":"BOS",
-  "washington":"IAD","hawaii":"HNL","honolulu":"HNL","toronto":"YYZ",
-  "vancouver":"YVR","montreal":"YUL","calgary":"YYC","cancun":"CUN",
-  "mexiko":"MEX","punta cana":"PUJ","havanna":"HAV","sao paulo":"GRU",
-  "rio":"GIG","buenos aires":"EZE","bogota":"BOG","lima":"LIM",
-  "santiago":"SCL","kapstadt":"CPT","cape town":"CPT",
-  "johannesburg":"JNB","kairo":"CAI","cairo":"CAI","hurghada":"HRG",
-  "marsa alam":"RMF","marrakesch":"RAK","nairobi":"NBO",
-  "sansibar":"ZNZ","zanzibar":"ZNZ","mauritius":"MRU",
-  "seychellen":"SEZ","sydney":"SYD","melbourne":"MEL",
-  "brisbane":"BNE","perth":"PER","auckland":"AKL","fidschi":"NAN"
-};
-Object.assign(CITY_TO_IATA,MORE_CITIES);
-function byId(id){return document.getElementById(id);}
-function isEn(){const r=byId("lang-en");return r&&r.checked;}
-function markNav(){
-  navInProgress=true;
-  try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
+function getFbCount(){
+  let n=0;
+  try{
+    n=parseInt(localStorage.getItem("talavo_fb_count")||"0",10)||0;
+  }catch(e){}
+  return n;
+}
+function updFbBadge(){
+  const n=getFbCount();
+  const b=document.getElementById("fbBadge");
+  if(!b)return;
+  b.textContent=String(n);
+  b.classList.toggle("show",n>0);
+}
+function incFbCount(){
+  const next=getFbCount()+1;
+  try{
+    localStorage.setItem("talavo_fb_count",String(next));
+  }catch(e){}
+  updFbBadge();
+}
+function resetFbCount(){
+  try{
+    localStorage.setItem("talavo_fb_count","0");
+  }catch(e){}
+  updFbBadge();
+}
+function handleFbSubmit(formEl){
+  incFbCount();
+  setTimeout(function(){
+    if(formEl)formEl.reset();
+    window.location.hash="#lb_danke";
+    if(dankeTimer)clearTimeout(dankeTimer);
+    dankeTimer=setTimeout(function(){
+      window.location.hash="#_";
+    },5000);
+  },150);
+}
+function isEn(){
+  const r=document.getElementById("lang-en");
+  return r&&r.checked;
+}
+function setLang(l){
+  const isE=(l==="en");
+  const rEn=document.getElementById("lang-en");
+  const rDe=document.getElementById("lang-de");
+  if(rEn)rEn.checked=isE;
+  if(rDe)rDe.checked=!isE;
+  document.documentElement.lang=isE?"en":"de";
+  const pi=document.getElementById("pi");
+  if(pi)pi.placeholder=isE?"Password...":"Passwort...";
+  try{
+    localStorage.setItem("pab_lang",isE?"en":"de");
+  }catch(e){}
+  setTimeout(updBgmLabel,10);
 }
 function updBgmLabel(){
-  const b=byId("mbtn");
+  const b=document.getElementById("mbtn");
   if(!b)return;
   b.classList.toggle("on",bgmOn);
-  b.textContent=bgmOn
-    ?(isEn()?"🔇 Music Off":"🔇 Musik Aus")
-    :(isEn()?"🎵 Music On":"🎵 Musik An");
+  if(bgmOn){
+    b.textContent=isEn()?"🔇 Music Off":"🔇 Musik Aus";
+  }else{
+    b.textContent=isEn()?"🎵 Music On":"🎵 Musik An";
+  }
 }
 function playWebAudioBuffer(buf){
   if(!bgmOn||!audioCtx||!buf)return;
@@ -1073,7 +1472,9 @@ function playWebAudioBuffer(buf){
 }
 function startBgm(){
   bgmOn=true;
-  try{localStorage.setItem("pab_bgm","on");}catch(e){}
+  try{
+    localStorage.setItem("pab_bgm","on");
+  }catch(e){}
   updBgmLabel();
   const Ctx=window.AudioContext||window.webkitAudioContext;
   if(!Ctx)return;
@@ -1096,522 +1497,263 @@ function startBgm(){
 }
 function stopBgm(){
   bgmOn=false;
-  try{localStorage.setItem("pab_bgm","off");}catch(e){}
+  try{
+    localStorage.setItem("pab_bgm","off");
+  }catch(e){}
   updBgmLabel();
   hardKillAudio();
 }
-function toggleBgm(){if(bgmOn){stopBgm();}else{startBgm();}}
+function toggleBgm(){
+  if(bgmOn){stopBgm();}else{startBgm();}
+}
 function enterPortal(){
-  const w=byId("wOverlay"),c=byId("enter-chk");
+  const w=document.getElementById("wOverlay");
+  const c=document.getElementById("enter-chk");
   if(w)w.style.display="none";
   if(c)c.checked=true;
+  try{sessionStorage.setItem("talavo_entered","1");}catch(e){}
   startBgm();
 }
-function skipPortal(){
-  const w=byId("wOverlay"),c=byId("enter-chk");
-  if(w)w.style.display="none";
-  if(c)c.checked=true;
-  bgmOn=false;
-  updBgmLabel();
-}
-function setLang(l){
-  const isE=(l==="en");
-  byId("lang-en").checked=isE;
-  byId("lang-de").checked=!isE;
-  document.documentElement.lang=isE?"en":"de";
-  try{localStorage.setItem("pab_lang",isE?"en":"de");}catch(e){}
-  updDateDisplays();
-  updOptButtons();
-  updDurLabel();
-  updLinks();
-  setTimeout(updBgmLabel,10);
-}
-function updDurLabel(){
-  const rng=byId("durRng"),lbl=byId("durVal");
-  if(!rng||!lbl)return;
-  const v=parseInt(rng.value,10),e=isEn();
-  lbl.textContent=(v>=60)
-    ?(e?"60 hrs (Max)":"60 Std. (Max)")
-    :(v+(e?" hrs":" Std."));
-}
-function updOptButtons(){
-  const e=isEn();
-  const elNon=byId("btnNonStop"),txNon=byId("txtNonStop");
-  const elS1=byId("btnStop1"),txS1=byId("txtStop1");
-  const elS2=byId("btnStop2"),txS2=byId("txtStop2");
-  const elLc=byId("btnLowCost"),txLc=byId("txtLowCost");
-  if(elNon&&txNon){
-    elNon.classList.toggle("on",optNonStop);
-    txNon.textContent=optNonStop
-      ?(e?"Nonstop: ON":"Nonstop: EIN")
-      :(e?"Nonstop: OFF":"Nonstop: AUS");
+function unlock(){
+  ok=true;
+  document.body.classList.add("unlocked");
+  new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+    const el=document.getElementById(id);
+    if(el)el.classList.remove("locked");
+  });
+  const pm=document.getElementById("pm");
+  if(pm){
+    pm.style.color="#86efac";
+    pm.textContent=isEn()?"✅ Unlocked":"✅ Freigeschaltet";
   }
-  if(elS1&&txS1){
-    elS1.classList.toggle("on",optStop1);
-    txS1.textContent=optStop1
-      ?(e?"1 Stop: ON":"1 Stopp: EIN")
-      :(e?"1 Stop: OFF":"1 Stopp: AUS");
-  }
-  if(elS2&&txS2){
-    elS2.classList.toggle("on",optStop2);
-    txS2.textContent=optStop2
-      ?(e?"2 Stops: ON":"2 Stopps: EIN")
-      :(e?"2 Stop: OFF":"2 Stopps: AUS");
-  }
-  if(elLc&&txLc){
-    elLc.classList.toggle("on",optLowCost);
-    txLc.textContent=optLowCost
-      ?(e?"Low-Cost: ON":"Low-Cost: EIN")
-      :(e?"Low-Cost: OFF":"Low-Cost: AUS");
-  }
-}
-function toggleOpt(w){
-  if(w==="nonstop"){
-    optNonStop=!optNonStop;
-    if(optNonStop){optStop1=false;optStop2=false;}
-  }
-  if(w==="stop1"){optStop1=!optStop1;if(optStop1)optNonStop=false;}
-  if(w==="stop2"){optStop2=!optStop2;if(optStop2)optNonStop=false;}
-  if(w==="lowcost")optLowCost=!optLowCost;
-  updOptButtons();
-  updLinks();
-}
-function pad2(n){return n<10?"0"+n:""+n;}
-function todayIso(){
-  const d=new Date();
-  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
-}
-function fmtDisp(iso){
-  if(!iso)return "";
-  const p=iso.split("-");
-  return p.length===3?(p.at(2)+"."+p.at(1)+"."+p.at(0)):iso;
-}
-function updDateDisplays(){
-  byId("hinDisp").value=fmtDisp(byId("hin").value);
-  byId("rueckDisp").value=fmtDisp(byId("rueck").value);
-}
-function buildCalDom(){
-  const pop=byId("calPop");
-  if(!pop||pop.firstChild)return;
-  pop.innerHTML=
-    '<div class="cal-box"><div class="cal-hdr">'+
-    '<span class="cal-nav" onclick="stepMonth(-1)">◀</span>'+
-    '<span id="calTitle"></span>'+
-    '<span class="cal-nav" onclick="stepMonth(1)">▶</span>'+
-    '</div><div class="cal-sub" id="calSub"></div>'+
-    '<div class="cal-wk" id="calWk"></div>'+
-    '<div class="cal-days" id="calDays"></div>'+
-    '<div class="cal-ft">'+
-    '<span class="cal-btn clr" onclick="clearCal()">🗑️ Clear</span>'+
-    '<span class="cal-btn" onclick="closeCal()">✖ OK</span>'+
-    '</div></div>';
-}
-function openCal(mode){
-  buildCalDom();
-  calMode=mode;
-  const base=(byId(mode).value||byId("hin").value||todayIso());
-  const p=base.split("-");
-  calY=parseInt(p.at(0),10);
-  calM=parseInt(p.at(1),10)-1;
-  renderCal();
-  byId("calPop").classList.add("open");
-}
-function closeCal(){byId("calPop").classList.remove("open");}
-function stepMonth(d){
-  calM+=d;
-  if(calM>11){calM=0;calY++;}
-  if(calM<0){calM=11;calY--;}
-  renderCal();
-}
-function clearCal(){
-  byId(calMode).value="";
-  if(calMode==="hin")byId("rueck").value="";
-  updDateDisplays();
-  updLinks();
-  closeCal();
-}
-function pickDate(iso){
-  if(calMode==="hin"){
-    if(iso<todayIso())return;
-    byId("hin").value=iso;
-    if(byId("rueck").value&&byId("rueck").value<iso)byId("rueck").value="";
-  }else{
-    const minRet=(byId("hin").value||todayIso());
-    if(iso<minRet)return;
-    byId("rueck").value=iso;
-  }
-  updDateDisplays();
-  updLinks();
-  closeCal();
-}
-function renderCal(){
-  const e=isEn();
-  const mStr=e
-    ?"January,February,March,April,May,June,July,August,"+
-     "September,October,November,December"
-    :"Januar,Februar,März,April,Mai,Juni,Juli,August,"+
-     "September,Oktober,November,Dezember";
-  byId("calTitle").textContent=mStr.split(",").at(calM)+" "+calY;
-  byId("calSub").textContent=(calMode==="hin")
-    ?(e?"Select Departure Date":"Hinflug-Datum wählen")
-    :(e?"Select Return Date":"Rückflug-Datum wählen");
-  const wk=byId("calWk");
-  wk.textContent="";
-  (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So")
-    .split(",").forEach(function(w){
-      const s=document.createElement("span");
-      s.textContent=w;
-      wk.appendChild(s);
-    });
-  const daysBox=byId("calDays");
-  daysBox.textContent="";
-  const firstDow=(new Date(calY,calM,1).getDay()+6)%7;
-  const maxDays=new Date(calY,calM+1,0).getDate();
-  const minIso=(calMode==="rueck")
-    ?(byId("hin").value||todayIso())
-    :todayIso();
-  const selIso=byId(calMode).value;
-  for(let i=0;i<firstDow;i++){
-    const emp=document.createElement("span");
-    emp.className="cal-day emp";
-    daysBox.appendChild(emp);
-  }
-  for(let d=1;d<=maxDays;d++){
-    const iso=calY+"-"+pad2(calM+1)+"-"+pad2(d);
-    const btn=document.createElement("span");
-    btn.className="cal-day";
-    btn.textContent=""+d;
-    if(iso<minIso){
-      btn.classList.add("dis");
-    }else{
-      if(iso===selIso)btn.classList.add("sel");
-      btn.onclick=function(){pickDate(iso);};
-    }
-    daysBox.appendChild(btn);
-  }
-}
-function openIataPop(){
-  const pop=byId("iataPop");
-  if(!pop)return;
-  const e=isEn();
-  const wacUrl="https"+":"+"https://world-airport-codes.com";
-  pop.innerHTML=
-    '<div class="iata-box"><div class="cal-hdr">'+
-    '<span>'+(e?'🔎 Global Airport Finder':'🔎 Weltweite IATA-Suche')+
-    '</span><span class="cal-nav" onclick="closeIataPop()">✖</span>'+
-    '</div><div class="iata-srch">'+
-    '<input type="text" id="iataInp" placeholder="'+
-    (e?'City, island, country or code...':'Stadt, Insel, Land, Code...')+
-    '" oninput="filterIataList()">'+
-    '</div><div class="iata-list" id="iataRes"></div>'+
-    '<div class="cal-ft">'+
-    '<a class="cal-btn" href="'+wacUrl+'" '+
-    'target="_blank" rel="noopener">'+
-    (e?'🌐 More Airfields':'🌐 Weitere Flugplätze')+'</a>'+
-    '<span class="cal-btn clr" onclick="closeIataPop()">✖ '+
-    (e?'Close':'Schließen')+'</span></div></div>';
-  pop.classList.add("open");
-  filterIataList();
-  setTimeout(function(){
-    const inp=byId("iataInp");
-    if(inp)inp.focus();
-  },30);
-}
-function closeIataPop(){
-  const pop=byId("iataPop");
-  if(pop)pop.classList.remove("open");
-}
-function pickIata(target,code,label){
-  const el=byId(target);
-  if(el)el.value=code+" - "+label;
-  updLinks();
-  closeIataPop();
-}
-function filterIataList(){
-  const res=byId("iataRes");
-  if(!res)return;
-  const q=normTxt(byId("iataInp")?byId("iataInp").value:"");
-  const e=isEn();
-  res.textContent="";
-  let count=0;
-  for(let i=0;i<ALL_AIRPORTS.length;i++){
-    const entry=ALL_AIRPORTS.at(i);
-    if(!entry)continue;
-    const parts=entry.split("|");
-    const code=parts.at(0),name=parts.at(1);
-    if(!q||normTxt(code+" "+name).indexOf(q)!==-1){
-      const row=document.createElement("div");
-      row.className="iata-item";
-      const left=document.createElement("div");
-      const bCode=document.createElement("span");
-      bCode.className="iata-code";
-      bCode.textContent=code;
-      const bName=document.createElement("span");
-      bName.className="iata-name";
-      bName.textContent=name;
-      left.appendChild(bCode);
-      left.appendChild(bName);
-      const acts=document.createElement("div");
-      acts.className="iata-acts";
-      const btnVon=document.createElement("button");
-      btnVon.type="button";
-      btnVon.className="iata-pick";
-      btnVon.textContent=e?"🛫 From":"🛫 Abflug";
-      btnVon.onclick=function(){pickIata("von",code,name);};
-      const btnNach=document.createElement("button");
-      btnNach.type="button";
-      btnNach.className="iata-pick dst";
-      btnNach.textContent=e?"🛬 To":"🛬 Ziel";
-      btnNach.onclick=function(){pickIata("nach",code,name);};
-      acts.appendChild(btnVon);
-      acts.appendChild(btnNach);
-      row.appendChild(left);
-      row.appendChild(acts);
-      res.appendChild(row);
-      count++;
-      if(count>=80)break;
-    }
-  }
-  if(count===0){
-    const emp=document.createElement("div");
-    emp.style.padding="12px";
-    emp.style.textAlign="center";
-    emp.style.fontWeight="bold";
-    emp.style.color="#0c4a6e";
-    emp.textContent=e
-      ?"No airport found – use button below."
-      :"Kein Treffer – nutze den Button unten.";
-    res.appendChild(emp);
-  }
-}
-function normTxt(s){
-  return (s||"").trim().toLowerCase()
-    .replace(/ä/g,"ae").replace(/ö/g,"oe")
-    .replace(/ü/g,"ue").replace(/ß/g,"ss");
-}
-function cleanIata(val){
-  const raw=(val||"").trim();
-  if(!raw)return "";
-  const mCode=raw.match(/^([A-Za-z]{3})(?:\b|\s|-)/);
-  if(mCode&&raw.length===3)return mCode.at(1).toUpperCase();
-  if(mCode&&raw.indexOf("-")>0)return mCode.at(1).toUpperCase();
-  const norm=normTxt(raw);
-  const exact=Object.getOwnPropertyDescriptor(CITY_TO_IATA,norm);
-  if(exact)return exact.value;
-  const keys=Object.keys(CITY_TO_IATA);
-  for(let i=0;i<keys.length;i++){
-    const k=keys.at(i);
-    if(norm.indexOf(k)!==-1){
-      return Object.getOwnPropertyDescriptor(CITY_TO_IATA,k).value;
-    }
-  }
-  const letters=raw.replace(/[^A-Za-z]/g,"").toUpperCase();
-  return letters.length===3?letters:"";
-}
-function cleanCityLabel(val){
-  const raw=(val||"").trim();
-  if(!raw)return "";
-  const mFull=raw.match(/^[A-Za-z]{3}\s*-\s*([^(]+)/);
-  if(mFull)return mFull.at(1).trim();
-  return raw;
-}
-function skyDate(d){return d?d.replace(/-/g,"").slice(2):"";}
-function deDate(d){
-  if(!d)return "";
-  const p=d.split("-");
-  return p.length===3?(p.at(2)+"/"+p.at(1)+"/"+p.at(0)):"";
-}
-function enDate(d){
-  if(!d)return "";
-  const p=d.split("-");
-  return p.length===3?(p.at(1)+"/"+p.at(2)+"/"+p.at(0)):"";
-}
-function buildUrl(type,von,nach,hin,rueck,pax,cls){
-  const e=isEn();
-  const vLow=von.toLowerCase(),nLow=nach.toLowerCase();
-  const sHin=skyDate(hin),sRueck=skyDate(rueck);
-  const maxDur=parseInt(byId("durRng").value||"60",10);
-  const directOnly=optNonStop;
-  const pfx="https"+":"+"//";
-  if(type==="sky"){
-    const sDom=e
-      ?("www."+"skyscanner."+"net")
-      :("www."+"skyscanner."+"de");
-    const sCls=(cls==="premium")?"premiumeconomy":cls;
-    let u=pfx+sDom+"/transport/flights/"+vLow+"/"+nLow+"/"+sHin+"/";
-    if(sRueck)u+=sRueck+"/";
-    u+="?adultsv2="+pax+"&cabinclass="+sCls+"&children=0&infants=0";
-    u+="&rtn="+(rueck?"1":"0")+"&preferdirects="+(directOnly?"true":"false");
-    return u+(e
-      ?"&market=US&locale=en-US&currency=USD"
-      :"&market=DE&locale=de-DE&currency=EUR");
-  }
-  if(type==="kyk"||type==="mom"){
-    const h=(type==="kyk")
-      ?(e?("www."+"kayak."+"com/flights/"):("www."+"kayak."+"de/flights/"))
-      :(e
-        ?("www."+"momondo."+"com/flight-search/")
-        :("www."+"momondo."+"de/flight-search/"));
-    let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
-  u+="/"+pax+"adults?sort=bestflight_a";
-    const fs=new Array();
-    if(directOnly)fs.push("stops=0");
-    else if(optStop1&&!optStop2)fs.push("stops=1");
-    else if(optStop2&&!optStop1)fs.push("stops=2");
-    if(!optLowCost){
-      const excl=SAFE_LCC.map(function(c){return "-"+c;}).join(",");
-      fs.push("airlines="+excl);
-    }
-    if(fs.length>0)u+="&fs="+fs.join(";");
-    if(maxDur<60)u+="&dur="+(maxDur*60);
-    return u;
-  }
-  if(type==="trp"){
-    const tHost=e?("www."+"trip."+"com"):("de."+"trip."+"com");
-    const tCls=(cls==="premium")?"Y_S"
-      :(cls==="business")?"C"
-      :(cls==="first")?"F":"Y";
-    let u=pfx+tHost+"/flights/"+vLow+"-to-"+nLow;
-    u+="/tickets-"+vLow+"-"+nLow;
-    u+="?dcity="+vLow+"&acity="+nLow+"&ddate="+hin;
-    u+="&adult="+pax+"&class="+tCls;
-    if(e)u+="&locale=en-XX";
-    if(directOnly)u+="&nonstoponly=on";
-    return rueck?(u+"&rdate="+rueck+"&flighttype=rt"):(u+"&flighttype=ow");
-  }
-  if(type==="kwi"){
-    let u=pfx+"www."+"kiwi."+"com"+(e?"/en":"")+"/deep?from="+von;
-    u+="&to="+nach+"&departure="+hin;
-    if(rueck)u+="&return="+rueck;
-    u+="&adults="+pax;
-    if(directOnly)u+="&stopNumber=0";
-    else if(optStop1&&!optStop2)u+="&stopNumber=1";
-    else if(optStop2&&!optStop1)u+="&stopNumber=2";
-    return u;
-  }
-  const eDom=e?("www."+"expedia."+"com"):("www."+"expedia."+"de");
-  const eHin=e?enDate(hin):deDate(hin);
-  const eRueck=e?enDate(rueck):deDate(rueck);
-  let u=pfx+eDom+"/Flights-Search?trip="+(rueck?"roundtrip":"oneway");
-  u+="&leg1=from:"+von+",to:"+nach+",departure:"+eHin+"TANYT";
-  if(rueck)u+="&leg2=from:"+nach+",to:"+von+",departure:"+eRueck+"TANYT";
-  if(directOnly)u+="&options=maxhops:0";
-  else if(optStop1&&!optStop2)u+="&options=maxhops:1";
-  else if(optStop2&&!optStop1)u+="&options=maxhops:2";
-  return u+"&passengers=adults:"+pax+"&mode=search";
-}
-function updLinks(){
-  const vonRaw=byId("von").value||"",nachRaw=byId("nach").value||"";
-  const von=cleanIata(vonRaw),nach=cleanIata(nachRaw);
-  const nachOrt=cleanCityLabel(nachRaw)||nach;
-  let hin=byId("hin").value||"",rueck=byId("rueck").value||"";
-  if(hin&&hin<todayIso()){
-    hin="";byId("hin").value="";rueck="";byId("rueck").value="";
-    updDateDisplays();
-  }
-  if(hin&&rueck&&rueck<hin){
-    rueck="";byId("rueck").value="";updDateDisplays();
-  }
-  const pax=byId("pax").value||"1",cls=byId("cls").value||"economy";
+  const pi=document.getElementById("pi");
+  const pb=document.getElementById("pb");
+  if(pi)pi.style.display="none";
+  if(pb)pb.style.display="none";
   try{
-    localStorage.setItem("fyt_von",vonRaw.trim());
-    localStorage.setItem("fyt_nach",nachRaw.trim());
-    localStorage.setItem("fyt_hin",hin);
-    localStorage.setItem("fyt_rueck",rueck);
-    localStorage.setItem("fyt_pax",pax);
+    sessionStorage.setItem("pab_ok","1");
   }catch(e){}
-  byId("lnkHtl").href="meine-hotelsuche.html?ziel="+
-    encodeURIComponent(nachOrt)+"&hin="+encodeURIComponent(hin)+
-    "&rueck="+encodeURIComponent(rueck)+"&pax="+encodeURIComponent(pax);
-  const sb=byId("statusBox");
-  if(von.length===3&&nach.length===3&&hin){
-    byId("lnkSky").href=buildUrl("sky",von,nach,hin,rueck,pax,cls);
-    byId("lnkKyk").href=buildUrl("kyk",von,nach,hin,rueck,pax,cls);
-    byId("lnkMom").href=buildUrl("mom",von,nach,hin,rueck,pax,cls);
-    byId("lnkTrp").href=buildUrl("trp",von,nach,hin,rueck,pax,cls);
-    byId("lnkKwi").href=buildUrl("kwi",von,nach,hin,rueck,pax,cls);
-    byId("lnkExp").href=buildUrl("exp",von,nach,hin,rueck,pax,cls);
-    if(sb){
-      sb.style.borderColor="#16a34a";
-      sb.style.background="#f0fdf4";
-      sb.style.color="#166534";
-      sb.innerHTML=isEn()
-        ?("🟢 Route ready: <strong>"+von+" ➡️ "+nach+"</strong>")
-        :("🟢 Strecke bereit: <strong>"+von+" ➡️ "+nach+"</strong>");
+}
+function lockPortal(){
+  ok=false;
+  document.body.classList.remove("unlocked");
+  new Array("b1","b2","b3","b4","b_feedback").forEach(function(id){
+    const el=document.getElementById(id);
+    if(el)el.classList.add("locked");
+  });
+  const pm=document.getElementById("pm");
+  if(pm)pm.textContent="";
+  const pi=document.getElementById("pi");
+  const pb=document.getElementById("pb");
+  if(pi){
+    pi.value="";
+    pi.style.display="inline-block";
+  }
+  if(pb)pb.style.display="inline-block";
+  try{
+    sessionStorage.removeItem("pab_ok");
+    localStorage.removeItem("pab_ok");
+  }catch(e){}
+}
+function checkPw(){
+  const val=(document.getElementById("pi").value||"").trim();
+  if(val===PASS){
+    unlock();
+  }else{
+    const pm=document.getElementById("pm");
+    if(pm){
+      pm.style.color="#fca5a5";
+      pm.textContent=isEn()?"❌ Wrong password":"❌ Falsches Passwort";
     }
-  }else if(sb){
-    sb.style.borderColor="#0284c7";
-    sb.style.background="#eff6ff";
-    sb.style.color="#1e3a8a";
-    sb.innerHTML=isEn()
-      ?"🔴 Please enter departure, destination and date."
-      :"🔴 Bitte Abflug, Ziel und Hinflug-Datum eingeben.";
   }
 }
-function goPortal(type){
-  updLinks();
-  const von=cleanIata(byId("von").value),nach=cleanIata(byId("nach").value);
-  const hin=byId("hin").value||"",rueck=byId("rueck").value||"";
-  const pax=byId("pax").value||"1",cls=byId("cls").value||"economy";
-  if(von.length!==3||nach.length!==3||!hin){
-    const sb=byId("statusBox");
-    if(sb){
-      sb.style.borderColor="#dc2626";
-      sb.style.background="#fef2f2";
-      sb.style.color="#991b1b";
+function openNavTarget(el){
+  if(!ok){
+    const pm=document.getElementById("pm");
+    if(pm){
+      pm.style.color="#fca5a5";
+      pm.textContent=isEn()
+        ?"🔒 Enter password first"
+        :"🔒 Bitte zuerst Passwort eingeben";
     }
+    const pi=document.getElementById("pi");
+    if(pi)pi.focus();
     return false;
   }
-  window.open(buildUrl(type,von,nach,hin,rueck,pax,cls),"_blank");
+  const dest=el.getAttribute("data-href")||el.getAttribute("href");
+  if(dest&&dest.charAt(0)!=="#"){
+    navInProgress=true;
+    try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
+    window.location.assign("./"+dest);
+  }
   return false;
 }
+new Array("b1","b2","b3","b_feedback").forEach(function(id){
+  const el=document.getElementById(id);
+  if(el){
+    el.addEventListener("click",function(e){
+      if(!ok){
+        e.preventDefault();
+        openNavTarget(el);
+        return;
+      }
+      const dest=el.getAttribute("href");
+      if(dest&&dest.charAt(0)!=="#"){
+        e.preventDefault();
+        navInProgress=true;
+        try{sessionStorage.setItem("talavo_nav","1");}catch(e){}
+        window.location.assign("./"+dest);
+      }
+    });
+  }
+});
+(function(){
+  const fbf=document.getElementById("fbForm");
+  if(fbf){
+    const u="https://formsubmit.co";
+    const s="/";
+    const m="talavo"+"@"+"gmx.de";
+    fbf.action=u+s+m;
+  }
+  const sky=document.getElementById("goldStarsSky");
+  if(sky){
+    const pts=
+      "2,18,16|3,62,20|6,85,15|9,36,22|12,12,17|15,74,19|18,48,15|"+
+      "21,24,23|24,88,16|27,56,21|30,14,18|33,70,15|36,38,24|39,84,17|"+
+      "42,20,16|45,52,21|48,78,18|51,12,16|54,42,23|57,66,19|60,26,22|"+
+      "63,86,15|66,48,20|69,16,18|72,72,19|75,34,22|78,86,15|81,12,17|"+
+      "84,56,20|87,28,16|89,78,22|92,10,18|93,48,15|96,22,21|96,66,17|"+
+      "97,88,19|64,88,14|49,88,16";
+    let html="";
+    pts.split("|").forEach(function(item,idx){
+      const p=item.split(",");
+      const dur=(4.3+(idx%5)*0.3).toFixed(1);
+      const del=(-0.4*(idx%11)).toFixed(1);
+      html+=
+        '<svg class="g-star" style="left:'+p.at(0)+'%;top:'+p.at(1)+
+        '%;width:'+p.at(2)+'px;height:'+p.at(2)+
+        'px;animation-duration:'+dur+'s;animation-delay:'+del+
+        's" viewBox="0 0 40 40">'+
+        '<path d="M20,1 L23,17 L39,20 L23,23 L20,39 L17,23 L1,20 '+
+        'L17,17 Z" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/>'+
+        '</svg>';
+    });
+    sky.innerHTML=html;
+  }
+  try{
+    localStorage.removeItem("pab_ok");
+    sessionStorage.removeItem("talavo_nav");
+    if(sessionStorage.getItem("talavo_entered")==="1"){
+      const w=document.getElementById("wOverlay");
+      const c=document.getElementById("enter-chk");
+      if(w)w.style.display="none";
+      if(c)c.checked=true;
+    }
+    if(sessionStorage.getItem("pab_ok")==="1"){
+      unlock();
+    }else{
+      lockPortal();
+    }
+    const l=localStorage.getItem("pab_lang");
+    if(l==="en")setLang("en");
+  }catch(e){}
+  updFbBadge();
+})();
+let deferredPrompt=null;
+const instBtn=document.getElementById("instBtn");
+const isStandalone=(
+  window.matchMedia("(display-mode: standalone)").matches||
+  window.navigator.standalone===true
+);
+if(!isStandalone&&instBtn){
+  instBtn.classList.add("show");
+}
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  if(!isStandalone&&instBtn)instBtn.classList.add("show");
+});
+window.addEventListener("appinstalled",function(){
+  deferredPrompt=null;
+  if(instBtn)instBtn.classList.remove("show");
+});
+function installTalavoApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(res){
+      if(res&&res.outcome==="accepted"&&instBtn){
+        instBtn.classList.remove("show");
+      }
+      deferredPrompt=null;
+    });
+    return;
+  }
+  const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIos){
+    alert(isEn()
+      ?"To install TALAVO on iPhone/iPad: Tap the Share icon at the bottom of Safari and choose 'Add to Home Screen'."
+      :"So installierst du TALAVO auf iPhone/iPad: Tippe unten in Safari auf das Teilen-Symbol und wähle 'Zum Home-Bildschirm'."
+    );
+  }else{
+    alert(isEn()
+      ?"To install TALAVO in this browser: Tap the menu icon (three dots) and select 'Install' or 'Add to Home screen'."
+      :"So installierst du TALAVO in diesem Browser (z.B. Firefox): Tippe auf das Drei-Punkte-Menü und wähle 'Installieren' oder 'Zum Startbildschirm hinzufügen'."
+    );
+  }
+}
 function hardKillAudio(){
-  if(audioSrcNode){try{audioSrcNode.stop();}catch(e){}audioSrcNode=null;}
-  if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}
+  if(audioSrcNode){
+    try{audioSrcNode.stop();}catch(e){}
+    audioSrcNode=null;
+  }
+  if(audioCtx){
+    try{audioCtx.close();}catch(e){}
+    audioCtx=null;
+  }
   bgmOn=false;
   updBgmLabel();
 }
 function handleAppHide(){
   hardKillAudio();
-  if(!navInProgress){
-    try{
-      sessionStorage.removeItem("pab_ok");
-      localStorage.removeItem("pab_ok");
-    }catch(e){}
-  }
 }
 window.addEventListener("pagehide",handleAppHide);
 window.addEventListener("beforeunload",handleAppHide);
 window.addEventListener("freeze",handleAppHide);
 window.addEventListener("blur",handleAppHide);
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden)handleAppHide();
+  if(document.hidden){
+    handleAppHide();
+  }
 });
-function restoreState(){
-  let bgmPref="on";
+window.addEventListener("pageshow",function(){
+  hardKillAudio();
   try{
-    if(localStorage.getItem("pab_lang")==="en")setLang("en");
-    if(localStorage.getItem("pab_bgm")==="off")bgmPref="off";
-    "von;nach;hin;rueck;pax".split(";").forEach(function(k){
-      const v=localStorage.getItem("fyt_"+k);
-      if(v&&byId(k))byId(k).value=v;
-    });
+    if(sessionStorage.getItem("pab_ok")==="1"){
+      unlock();
+    }else{
+      lockPortal();
+    }
   }catch(e){}
-  if(bgmPref==="off")skipPortal();
-  const rng=byId("durRng");
-  if(rng)rng.value="60";
-  updDurLabel();
-  updOptButtons();
-  updDateDisplays();
-  updLinks();
+});
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js");
 }
-restoreState();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
 </html>
+
+
+
   
+
+
   
+
+  
+
+
+  
+
 
   
 
