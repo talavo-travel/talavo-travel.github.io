@@ -127,14 +127,20 @@ body{
 .seg{
   font-size:.69rem;padding:4px 8px;border-radius:6px;font-weight:bold;
   color:#fff;text-transform:uppercase;background:#0284c7;
-  text-decoration:none;border:1px solid #38bdf8;white-space:nowrap
+  text-decoration:none;border:1px solid #38bdf8;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px
 }
-.seg.nav{background:#1e40af}
-.seg.upg{background:#0369a1}
+.seg.nav,.seg.upg{background:#0284c7;border:1px solid #38bdf8}
 .seg.act{
-  background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);
+  background:#1e3a8a;
   border:2px solid #e0f2fe;padding:3px 9px;cursor:default
 }
+.tab-talavo{
+  display:inline-block;width:32px;height:17px;border-radius:4px;
+  overflow:hidden;border:1px solid rgba(186,230,253,.75);
+  background:#0a2a5e;flex-shrink:0
+}
+.tab-talavo svg{width:100%;height:100%;display:block}
 .mbtn{
   background:#1e3a8a;color:#fff;border:1px solid #60a5fa;border-radius:6px;
   padding:4px 8px;font-size:.72rem;font-weight:bold;
@@ -472,22 +478,58 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   </h1>
   <div class="cp">
     <span class="seg act">
-      <span class="de-txt">✈️ FLUGSUCHE (AKTIV)</span>
-      <span class="en-txt">✈️ FLIGHT SEARCH (ACTIVE)</span>
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span class="de-txt">FLUGSUCHE (AKTIV)</span>
+      <span class="en-txt">FLIGHT SEARCH (ACTIVE)</span>
     </span>
     <a id="lnkHtl" href="meine-hotelsuche.html" class="seg upg"
       onclick="markNav()">
-      <span class="de-txt">🏨 Hotelsuche ➡️</span>
-      <span class="en-txt">🏨 Hotel Search ➡️</span>
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span class="de-txt">Hotelsuche ➡️</span>
+      <span class="en-txt">Hotel Search ➡️</span>
     </a>
     <a href="meine-flugbuchungen.html" class="seg nav"
       onclick="markNav()">
-      <span class="de-txt">✈️ Meine Flugbuchungen</span>
-      <span class="en-txt">✈️ My Flight Bookings</span>
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span class="de-txt">Meine Flugbuchungen</span>
+      <span class="en-txt">My Flight Bookings</span>
     </a>
     <a href="index.html" class="seg nav" onclick="markNav()">
-      <span class="de-txt">🏠 Zurück zur Startseite</span>
-      <span class="en-txt">🏠 Back to Home</span>
+      <span class="tab-talavo" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <rect width="360" height="200" fill="#0a2a5e"/>
+          <polygon points="0,200 230,0 305,0 75,200" fill="#dc2626"/>
+          <text x="180" y="128" text-anchor="middle" fill="#ffffff"
+            font-family="Arial Black,Impact,sans-serif" font-weight="900"
+            font-size="78" letter-spacing="2">TALAVO</text>
+        </svg>
+      </span>
+      <span class="de-txt">Zurück zur Startseite</span>
+      <span class="en-txt">Back to Home</span>
     </a>
     <button type="button" class="mbtn" id="mbtn" onclick="toggleBgm()">
       🔇 Musik Aus
@@ -519,7 +561,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   <option value="DXB">DXB - Dubai (VAE)</option>
   <option value="DOH">DOH - Doha (Katar)</option>
   <option value="MNL">MNL - Manila (Philippinen)</option>
- <option value="CEB">CEB - Cebu (Philippinen)</option>
+  <option value="CEB">CEB - Cebu (Philippinen)</option>
   <option value="PAG">PAG - Pagadian (Philippinen)</option>
   <option value="DGT">DGT - Dumaguete (Philippinen)</option>
   <option value="CRK">CRK - Clark (Philippinen)</option>
@@ -537,7 +579,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
   <option value="ILO">ILO - Iloilo (Philippinen)</option>
   <option value="BCD">BCD - Bacolod (Philippinen)</option>
   <option value="BKK">BKK - Bangkok (Thailand)</option>
-  <option value="UTP">UTP - Pattaya / U-Tapao (Thailand)</option>
+   <option value="UTP">UTP - Pattaya / U-Tapao (Thailand)</option>
   <option value="HKT">HKT - Phuket (Thailand)</option>
   <option value="CNX">CNX - Chiang Mai (Thailand)</option>
   <option value="USM">USM - Koh Samui (Thailand)</option>
@@ -650,7 +692,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
       </span>
     </div>
   </div>
- <div class="card card-right">
+  <div class="card card-right">
     <div class="ct">
       <span class="de-txt">✈️ Zwischenstopps &amp; Airlines</span>
       <span class="en-txt">✈️ Layovers &amp; Airlines</span>
@@ -662,7 +704,7 @@ label{font-weight:bold;font-size:.77rem;margin-bottom:2px;color:#0c4a6e}
             <span class="de-txt">Nonstop (Direkt)</span>
             <span class="en-txt">Nonstop (Direct)</span>
           </label>
-          <div id="btnNonStop" class="sw-box" tabindex="0"
+ <div id="btnNonStop" class="sw-box" tabindex="0"
             onclick="toggleOpt('nonstop')">
             <span id="txtNonStop" class="sw-txt">Nonstop: AUS</span>
             <span class="sw-track"><span class="sw-knob"></span></span>
@@ -1255,7 +1297,7 @@ function renderCal(){
   byId("calSub").textContent=(calMode==="hin")
     ?(e?"Select Departure Date":"Hinflug-Datum wählen")
     :(e?"Select Return Date":"Rückflug-Datum wählen");
-  const wk=byId("calWk");
+ const wk=byId("calWk");
   wk.textContent="";
   (e?"Mo,Tu,We,Th,Fr,Sa,Su":"Mo,Di,Mi,Do,Fr,Sa,So")
     .split(",").forEach(function(w){
@@ -1294,7 +1336,7 @@ function openIataPop(){
   const pop=byId("iataPop");
   if(!pop)return;
   const e=isEn();
-  const wacUrl="https"+":"+"https://world-airport-codes.com";
+  const wacUrl="https"+":"+"//www."+"world-airport-codes."+"com";
   pop.innerHTML=
     '<div class="iata-box"><div class="cal-hdr">'+
     '<span>'+(e?'🔎 Global Airport Finder':'🔎 Weltweite IATA-Suche')+
@@ -1453,7 +1495,7 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
         ?("www."+"momondo."+"com/flight-search/")
         :("www."+"momondo."+"de/flight-search/"));
     let u=pfx+h+von+"-"+nach+"/"+hin+(rueck?("/"+rueck):"");
-  u+="/"+pax+"adults?sort=bestflight_a";
+    u+="/"+pax+"adults?sort=bestflight_a";
     const fs=new Array();
     if(directOnly)fs.push("stops=0");
     else if(optStop1&&!optStop2)fs.push("stops=1");
@@ -1489,7 +1531,7 @@ function buildUrl(type,von,nach,hin,rueck,pax,cls){
     else if(optStop2&&!optStop1)u+="&stopNumber=2";
     return u;
   }
-  const eDom=e?("www."+"expedia."+"com"):("www."+"expedia."+"de");
+ const eDom=e?("www."+"expedia."+"com"):("www."+"expedia."+"de");
   const eHin=e?enDate(hin):deDate(hin);
   const eRueck=e?enDate(rueck):deDate(rueck);
   let u=pfx+eDom+"/Flights-Search?trip="+(rueck?"roundtrip":"oneway");
@@ -1610,10 +1652,16 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
 </html>
-  
+
+
   
 
   
+
+
+
+          
+
 
 
   
